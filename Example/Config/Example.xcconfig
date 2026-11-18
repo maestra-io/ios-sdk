@@ -1,0 +1,15 @@
+// Build settings for the Example targets: signing and the SDK endpoint.
+// Override them in a git-ignored Local.xcconfig (see Local.xcconfig.example)
+// to run on a device with your own team or against your own project.
+
+DEVELOPMENT_TEAM =
+MAESTRA_EXAMPLE_BUNDLE_ID = io.maestra.example.iOS
+
+// The SDK resolves its App Group as "group.io.maestra." + host app bundle id,
+// so the group must follow the bundle id, not be configured separately.
+MAESTRA_EXAMPLE_APP_GROUP = group.io.maestra.$(MAESTRA_EXAMPLE_BUNDLE_ID)
+
+MAESTRA_EXAMPLE_ENDPOINT = YourProject.IosApp
+MAESTRA_EXAMPLE_DOMAIN = api.maestra.io
+
+#include? "Local.xcconfig"

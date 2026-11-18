@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>MaestraDomain</key>
+	<string>$(MAESTRA_EXAMPLE_DOMAIN)</string>
+	<key>MaestraEndpoint</key>
+	<string>$(MAESTRA_EXAMPLE_ENDPOINT)</string>
+	<key>MaestraAppGroup</key>
+	<string>$(MAESTRA_EXAMPLE_APP_GROUP)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
