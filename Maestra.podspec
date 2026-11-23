@@ -5,7 +5,7 @@ Pod::Spec.new do |spec|
   spec.description  = "This library allows you to integrate data transfer to Maestra"
   spec.homepage     = "https://github.com/maestra-io/ios-sdk"
   spec.author       = { "Maestra" => "support@maestra.io" }
-  spec.platform     = :ios, "12.0"
+  spec.platform     = :ios, "15.0"
   spec.source       = { :git => "https://github.com/maestra-io/ios-sdk.git", :tag => spec.version }
   spec.source_files  = "Maestra/**/*.{swift}", "SDKVersionProvider/**/*.{swift}"
   spec.exclude_files = "Classes/Exclude"

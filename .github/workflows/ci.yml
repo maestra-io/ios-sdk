@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# macOS minutes are expensive: drop superseded runs of the same PR/branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned so a runner image update can't silently change the toolchain.
+  XCODE_PATH: /Applications/Xcode_26.6.app
+  DESTINATION: platform=iOS Simulator,name=iPhone 17
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: sudo xcode-select -s "$XCODE_PATH"
+
+      - name: Unit tests
+        run: >
+          xcodebuild test
+          -project Maestra.xcodeproj
+          -scheme Maestra
+          -testPlan Maestra
+          -destination "$DESTINATION"
+          CODE_SIGNING_ALLOWED=NO
+
+      # Integrators consume the SDK through Package.swift, not Maestra.xcodeproj;
+      # the Example app pulls it in as a local package, so this checks the manifest.
+      - name: Build Example app via SPM
+        run: >
+          xcodebuild build
+          -project Example/Example.xcodeproj
+          -scheme Example
+          -destination "generic/platform=iOS Simulator"
+          CODE_SIGNING_ALLOWED=NO
