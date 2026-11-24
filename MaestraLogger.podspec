@@ -5,6 +5,7 @@ Pod::Spec.new do |spec|
   spec.description  = "-"
   spec.homepage     = "https://github.com/maestra-io/ios-sdk"
   spec.author       = { "Maestra" => "support@maestra.io" }
+  spec.license      = { :type => "Proprietary", :file => "LICENSE" }
   spec.platform     = :ios, "15.0"
   spec.source       = { :git => "https://github.com/maestra-io/ios-sdk.git", :tag => "#{spec.version}" }
   spec.source_files  = "MaestraLogger/**/*.{swift}", "SDKVersionProvider/**/*.{swift}"
