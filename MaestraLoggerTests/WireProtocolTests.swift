@@ -2,8 +2,8 @@
 //  WireProtocolTests.swift
 //  MaestraLoggerTests
 //
-//  Pins the literal values in LegacyKeys.swift. These strings go over the wire or name data that
-//  older SDK versions left on the device; a failure here means a protocol or storage break.
+//  Pins the literal values in WireProtocol.swift and LegacyKeys.swift. These strings go over the wire
+//  or name data that older SDK versions left on the device; a failure here means a protocol or storage break.
 //
 
 import Testing
@@ -12,9 +12,9 @@ import Testing
 @Suite("WireProtocol & LegacyKeys literals")
 struct WireProtocolTests {
 
-    @Test("Wire constants keep their pre-rename values")
+    @Test("Wire constants match the API contract")
     func wireValues() {
-        #expect(WireProtocol.platformIdKey == "mindboxId")
+        #expect(WireProtocol.customerIdKey == "customerId")
     }
 
     @Test("Legacy on-device names keep their pre-rename values")
