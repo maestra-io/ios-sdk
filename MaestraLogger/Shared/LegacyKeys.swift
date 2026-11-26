@@ -4,11 +4,11 @@
 //
 //  The only place in the SDK sources that keeps the pre-rename brand name.
 //  Do not move these strings elsewhere and do not rename them: they name on-device data
-//  left by earlier versions and fields of the API contract.
+//  left by earlier versions.
 //
-//  Both enums are SPI: the Maestra module and the test targets reach them with
+//  The enum is SPI: the Maestra module and the test targets reach it with
 //  `@_spi(Internal) import MaestraLogger`, while a plain `import MaestraLogger` from a host app
-//  does not see them, so they never become part of the public SDK surface.
+//  does not see it, so it never becomes part of the public SDK surface.
 //
 
 import Foundation
@@ -27,11 +27,4 @@ import Foundation
 
     /// Caches sub-directory of the in-app WebView HTML URLCache.
     public static let webViewHTMLCacheDirectory = "cloud.Mindbox.InAppWebViewHTML"
-}
-
-/// Keys of the API request/response bodies. Changing any of them is an API change, not a rename.
-@_spi(Internal) public enum WireProtocol {
-
-    /// Customer id key inside `ids` that the API reads and returns.
-    public static let platformIdKey = "mindboxId"
 }

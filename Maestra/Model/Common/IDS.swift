@@ -16,10 +16,10 @@ public struct IDS: Codable {
 
     private var value: [String: String] = [:]
 
-    public init(_ value: [String: String]? = nil, maestraId: Int? = nil) {
+    public init(_ value: [String: String]? = nil, customerId: Int? = nil) {
         self.value = value ?? [:]
-        if let maestraId = maestraId {
-            self.value[WireProtocol.platformIdKey] = String(maestraId)
+        if let customerId = customerId {
+            self.value[WireProtocol.customerIdKey] = String(customerId)
         }
     }
 
