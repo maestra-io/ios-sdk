@@ -55,11 +55,20 @@ final class ShownInAppsDictionaryMigrationTests: XCTestCase {
         persistenceStorageMock = nil
         super.tearDown()
     }
+
+    /// Logs are written on the logger's serial queue (`create`, `debugWriteBufferToCD()`), so a fixed
+    /// sleep races with it on slow runners. Draining also guarantees bootstrap finished before `deleteAll()`.
+    private func drainLoggerQueue() {
+        let drained = expectation(description: "Logger queue drained")
+        mbLoggerCDManager.debugSerialQueue.async { drained.fulfill() }
+        wait(for: [drained], timeout: 10)
+    }
     
     // MARK: - Scenarios
 
     @available(*, deprecated, message: "Suppress `deprecated` shownInappsDictionary warning")
     func test_ShownInAppsDictionaryMigration_withIsNeededTrue_shouldPerformSuccessfully() throws {
+        drainLoggerQueue()
         try mbLoggerCDManager.deleteAll()
 
         let migrationExpectation = XCTestExpectation(description: "Migration completed")
@@ -92,6 +101,7 @@ final class ShownInAppsDictionaryMigrationTests: XCTestCase {
         }
 
         wait(for: [migrationExpectation], timeout: 5)
+        drainLoggerQueue()
 
         let lastLog = try mbLoggerCDManager.getLastLog()
         let expectedLogMessage = "[Migrations] Migrations have been successful\n"
@@ -100,6 +110,7 @@ final class ShownInAppsDictionaryMigrationTests: XCTestCase {
 
     @available(*, deprecated, message: "Suppress `deprecated` shownInappsDictionary warning")
     func test_ShownInAppsDictionaryMigration_withIsNeededFalse_shouldHaveBeenSkipped() throws {
+        drainLoggerQueue()
         try mbLoggerCDManager.deleteAll()
 
         let migrationExpectation = XCTestExpectation(description: "Migration completed")
@@ -142,6 +153,7 @@ final class ShownInAppsDictionaryMigrationTests: XCTestCase {
         }
 
         wait(for: [migrationExpectation], timeout: 5)
+        drainLoggerQueue()
 
         let lastLog = try mbLoggerCDManager.getLastLog()
         let expectedLogMessage = "[Migrations] Migrations have been skipped\n"
@@ -149,17 +161,12 @@ final class ShownInAppsDictionaryMigrationTests: XCTestCase {
     }
 
     func test_ShownInAppsDictionaryMigration_withDoubleCall_shouldBePerformedOnlyTheFirstTime() throws {
+        drainLoggerQueue()
         try mbLoggerCDManager.deleteAll()
 
         migrationManager.migrate()
         mbLoggerCDManager.debugWriteBufferToCD()
-
-        let migrationExpectation = XCTestExpectation(description: "Migration completed")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            migrationExpectation.fulfill()
-        }
-
-        wait(for: [migrationExpectation], timeout: 5)
+        drainLoggerQueue()
 
         let firstLog = try mbLoggerCDManager.getLastLog()
         let firstExpectedMessage = "[Migrations] Migrations have been successful\n"
@@ -167,14 +174,8 @@ final class ShownInAppsDictionaryMigrationTests: XCTestCase {
 
         migrationManager.migrate()
         mbLoggerCDManager.debugWriteBufferToCD()
+        drainLoggerQueue()
 
-        let migrationExpectationTwo = XCTestExpectation(description: "Migration 2 completed")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            migrationExpectationTwo.fulfill()
-        }
-
-        wait(for: [migrationExpectationTwo], timeout: 5)
-        
         let secondLog = try mbLoggerCDManager.getLastLog()
         let secondExpectedMessage = "[Migrations] Migrations have been skipped\n"
         XCTAssertEqual(secondLog?.message, secondExpectedMessage)
