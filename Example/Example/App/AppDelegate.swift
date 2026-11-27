@@ -19,13 +19,17 @@ final class AppDelegate: MaestraAppDelegate {
     ) -> Bool {
         super.application(application, didFinishLaunchingWithOptions: launchOptions)
 
+        // Endpoint and domain come from Config/Example.xcconfig; set your own in Config/Local.xcconfig,
+        // more details in the readme. You can run the application on the simulator to see In-Apps
+        guard let endpoint = Bundle.main.object(forInfoDictionaryKey: "MaestraEndpoint") as? String,
+              let domain = Bundle.main.object(forInfoDictionaryKey: "MaestraDomain") as? String else {
+            fatalError("MaestraEndpoint/MaestraDomain are missing from Info.plist; check Config/Example.xcconfig.")
+        }
+
         do {
-            // Replace the endpoint with your own one before running the application
-            // You should also change the application bundle ID in all targets, more details in the readme
-            // You can run the application on the simulator to see In-Apps
             let maestraSdkConfig = try MBConfiguration(
-                endpoint: "YourProject.IosApp",
-                domain: "api.maestra.io",
+                endpoint: endpoint,
+                domain: domain,
                 subscribeCustomerIfCreated: true,
                 shouldCreateCustomer: true
             )

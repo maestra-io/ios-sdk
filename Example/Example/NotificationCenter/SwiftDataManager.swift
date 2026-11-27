@@ -64,7 +64,10 @@ public struct SwiftDataManager {
     
     private static func createDirectoryForSwiftData() {
         let fileManager = FileManager.default
-        let appGroupIdentifier = "group.io.maestra.io.maestra.example.iOS"
+        // Injected from Config/Example.xcconfig so it follows the bundle id set in Local.xcconfig.
+        guard let appGroupIdentifier = Bundle.main.object(forInfoDictionaryKey: "MaestraAppGroup") as? String else {
+            fatalError("MaestraAppGroup is missing from Info.plist; check MAESTRA_EXAMPLE_APP_GROUP in Config/Example.xcconfig.")
+        }
         if let appGroupURL = fileManager.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier) {
             let applicationSupportURL = appGroupURL.appendingPathComponent("Library/Application Support")
             

@@ -51,6 +51,7 @@
 /* Begin PBXFileReference section */
 		0AD271CF2BB9D81D00750279 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
 		0AD271D12BB9D81E00750279 /* UserNotificationsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotificationsUI.framework; path = System/Library/Frameworks/UserNotificationsUI.framework; sourceTree = SDKROOT; };
+		47F7FE102F87D0000058A954 /* Example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Example.xcconfig; sourceTree = "<group>"; };
 		47F7FFDA2F87C02A0058A954 /* Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		47F7FFDB2F87C02A0058A954 /* MaestraNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MaestraNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		47F7FFDC2F87C02A0058A954 /* MaestraNotificationContentExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MaestraNotificationContentExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -154,6 +155,7 @@
 		0AEDBC6D2BB6F8F200EE8722 = {
 			isa = PBXGroup;
 			children = (
+				47F7FE112F87D0000058A954 /* Config */,
 				47F7FC402F87B9580058A954 /* Samples */,
 				47F7FC2B2F87B94A0058A954 /* Example */,
 				47F7FC442F87B99B0058A954 /* MaestraNotificationServiceExtension */,
@@ -171,6 +173,14 @@
 				47F7FFDC2F87C02A0058A954 /* MaestraNotificationContentExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		47F7FE112F87D0000058A954 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				47F7FE102F87D0000058A954 /* Example.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		52C896E46FFA4E326FC946A8 /* Frameworks */ = {
@@ -367,11 +377,11 @@
 /* Begin XCBuildConfiguration section */
 		0A0DE34E2BB8455A00812E73 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 47F7FE102F87D0000058A954 /* Example.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = MaestraNotificationServiceExtension/MaestraNotificationServiceExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MaestraNotificationServiceExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MaestraNotificationServiceExtension;
@@ -383,7 +393,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.example.iOS.MaestraNotificationServiceExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MAESTRA_EXAMPLE_BUNDLE_ID).MaestraNotificationServiceExtension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -394,11 +404,11 @@
 		};
 		0A0DE34F2BB8455A00812E73 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 47F7FE102F87D0000058A954 /* Example.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = MaestraNotificationServiceExtension/MaestraNotificationServiceExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MaestraNotificationServiceExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MaestraNotificationServiceExtension;
@@ -410,7 +420,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.example.iOS.MaestraNotificationServiceExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MAESTRA_EXAMPLE_BUNDLE_ID).MaestraNotificationServiceExtension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -421,11 +431,11 @@
 		};
 		0AD271DD2BB9D81E00750279 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 47F7FE102F87D0000058A954 /* Example.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = MaestraNotificationContentExtension/MaestraNotificationContentExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MaestraNotificationContentExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MaestraNotificationContentExtension;
@@ -437,7 +447,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.example.iOS.MaestraNotificationContentExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MAESTRA_EXAMPLE_BUNDLE_ID).MaestraNotificationContentExtension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -448,11 +458,11 @@
 		};
 		0AD271DE2BB9D81E00750279 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 47F7FE102F87D0000058A954 /* Example.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = MaestraNotificationContentExtension/MaestraNotificationContentExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MaestraNotificationContentExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MaestraNotificationContentExtension;
@@ -464,7 +474,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.example.iOS.MaestraNotificationContentExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MAESTRA_EXAMPLE_BUNDLE_ID).MaestraNotificationContentExtension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -594,13 +604,13 @@
 		};
 		0AEDBC8B2BB6F8F400EE8722 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 47F7FE102F87D0000058A954 /* Example.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Example/Example.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Example/Info.plist;
@@ -617,7 +627,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.example.iOS;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MAESTRA_EXAMPLE_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -627,13 +637,13 @@
 		};
 		0AEDBC8C2BB6F8F400EE8722 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 47F7FE102F87D0000058A954 /* Example.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Example/Example.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Example/Info.plist;
@@ -650,7 +660,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.example.iOS;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MAESTRA_EXAMPLE_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;

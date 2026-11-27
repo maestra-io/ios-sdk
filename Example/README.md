@@ -10,7 +10,7 @@ The app uses SPM to integrate the Maestra SDK from this checkout: the package is
 
 1. [Clone ios-sdk repository](https://github.com/maestra-io/ios-sdk).
 2. Open `ios-sdk/Example/Example.xcodeproj`.
-3. [Configure your endpoints](https://developers.maestra.io/docs/add-ios-integration) and replace the placeholder endpoint `YourProject.IosApp` in `AppDelegate.swift` with your own.
+3. [Configure your endpoints](https://developers.maestra.io/docs/add-ios-integration), copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` (git-ignored) and set your endpoint (`MAESTRA_EXAMPLE_ENDPOINT`) and API domain (`MAESTRA_EXAMPLE_DOMAIN`) there.
 4. Build and run.
 
 Now you can test the in-apps configured in your account on the simulator.
@@ -18,12 +18,8 @@ To run the application on a real device and try push notifications, follow the i
 
 ### Setting up the Example application with your personal account (to run on a real device)
 
-1. Change [team](https://developers.maestra.io/docs/ios-get-keys) and bundle identifiers and App Group name for next targets:
-   - ExampleApp
-   - MaestraNotificationServiceExtension
-   - MaestraNotificationContentExtension
-2. [Configure your endpoints](https://developers.maestra.io/docs/add-ios-integration).
-3. Change domain and endpoints in the `AppDelegate.swift` to yours.
+1. In `Config/Local.xcconfig` (copy it from `Config/Local.xcconfig.example` if you haven't yet) set your [team](https://developers.maestra.io/docs/ios-get-keys) (`DEVELOPMENT_TEAM`), app bundle id (`MAESTRA_EXAMPLE_BUNDLE_ID`), and the endpoint (`MAESTRA_EXAMPLE_ENDPOINT`) and API domain (`MAESTRA_EXAMPLE_DOMAIN`) [configured in your account](https://developers.maestra.io/docs/add-ios-integration). The extension bundle ids and the App Group are derived from the bundle id.
+2. In your team, register the App IDs `<bundle id>`, `<bundle id>.MaestraNotificationServiceExtension`, `<bundle id>.MaestraNotificationContentExtension` and the App Group `group.io.maestra.<bundle id>`.
 
 ### SDK functionality testing
 
