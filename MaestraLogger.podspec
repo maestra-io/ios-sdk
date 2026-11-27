@@ -2,7 +2,7 @@ Pod::Spec.new do |spec|
   spec.name         = "MaestraLogger"
   spec.version      = "3.0.0"
   spec.summary      = "SDK for utilities to work with Maestra"
-  spec.description  = "Logging and shared utilities used by the Maestra SDK and MaestraNotifications"
+  spec.description  = "Logging and shared utilities used by the Maestra SDK"
   spec.homepage     = "https://github.com/maestra-io/ios-sdk"
   spec.author       = { "Maestra" => "support@maestra.io" }
   spec.license      = { :type => "Proprietary", :file => "LICENSE" }
