@@ -10,7 +10,6 @@ import Foundation
 
 open class ContentResponse: Codable {
     public let type: String?
-    public let promotion: PromotionResponse?
     public let message: String?
     public let possibleDiscounts: PossibleDiscountsResponse?
 }
