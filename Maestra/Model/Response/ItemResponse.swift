@@ -13,6 +13,5 @@ open class ItemResponse: Codable {
     public let basePricePerItem: Double?
     public let minPricePerItem: Double?
     public let priceForCustomer: Double?
-    public let appliedPromotions: [AppliedPromotionResponse]?
     public let placeholders: [PlaceholderResponse]?
 }

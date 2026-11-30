@@ -73,18 +73,15 @@
 		334F3ADF264C199900A6AC00 /* SubViewProductRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AB6264C199900A6AC00 /* SubViewProductRequest.swift */; };
 		334F3AE0264C199900A6AC00 /* ViewProductCategoryRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AB7264C199900A6AC00 /* ViewProductCategoryRequest.swift */; };
 		334F3AE1264C199900A6AC00 /* PromoCodeRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AB8264C199900A6AC00 /* PromoCodeRequest.swift */; };
-		334F3AE2264C199900A6AC00 /* CouponRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AB9264C199900A6AC00 /* CouponRequest.swift */; };
 		334F3AE7264C199900A6AC00 /* CatalogProductListRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3ABE264C199900A6AC00 /* CatalogProductListRequest.swift */; };
 		334F3AE8264C199900A6AC00 /* ItemRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3ABF264C199900A6AC00 /* ItemRequest.swift */; };
 		334F3AE9264C199900A6AC00 /* OrderRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AC0264C199900A6AC00 /* OrderRequest.swift */; };
 		334F3AEA264C199900A6AC00 /* CustomerRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AC1264C199900A6AC00 /* CustomerRequest.swift */; };
 		334F3AEB264C199900A6AC00 /* DiscountCardRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AC2264C199900A6AC00 /* DiscountCardRequest.swift */; };
-		334F3AEC264C199900A6AC00 /* RequestedPromotionRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AC3264C199900A6AC00 /* RequestedPromotionRequest.swift */; };
 		334F3AED264C199900A6AC00 /* SubscriptionRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AC4264C199900A6AC00 /* SubscriptionRequest.swift */; };
 		334F3AEE264C199900A6AC00 /* SegmentationRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AC5264C199900A6AC00 /* SegmentationRequest.swift */; };
 		334F3AEF264C199900A6AC00 /* DiscountPromoCodeRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AC6264C199900A6AC00 /* DiscountPromoCodeRequest.swift */; };
 		334F3AF0264C199900A6AC00 /* DiscountRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AC7264C199900A6AC00 /* DiscountRequest.swift */; };
-		334F3AF1264C199900A6AC00 /* PoolRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AC8264C199900A6AC00 /* PoolRequest.swift */; };
 		334F3AF2264C199900A6AC00 /* LineRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3AC9264C199900A6AC00 /* LineRequest.swift */; };
 		334F3AF3264C199900A6AC00 /* AreaRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3ACA264C199900A6AC00 /* AreaRequest.swift */; };
 		334F3AF4264C199900A6AC00 /* ProductRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334F3ACB264C199900A6AC00 /* ProductRequest.swift */; };
@@ -276,18 +273,13 @@
 		6F1EAA16266A670E007A335B /* ProductListItemsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1EAA15266A670E007A335B /* ProductListItemsResponse.swift */; };
 		6FDD143B266F7BD900A50C35 /* ProcessingStatusResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD143A266F7BD900A50C35 /* ProcessingStatusResponse.swift */; };
 		6FDD143D266F7BEB00A50C35 /* ItemResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD143C266F7BEB00A50C35 /* ItemResponse.swift */; };
-		6FDD143F266F7BF900A50C35 /* AppliedPromotionResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD143E266F7BF900A50C35 /* AppliedPromotionResponse.swift */; };
-		6FDD1441266F7C0600A50C35 /* AppliedPromotionTypeResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD1440266F7C0600A50C35 /* AppliedPromotionTypeResponse.swift */; };
 		6FDD1443266F7C1600A50C35 /* BalanceTypeReponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD1442266F7C1600A50C35 /* BalanceTypeReponse.swift */; };
-		6FDD1445266F7C2200A50C35 /* CouponResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD1444266F7C2200A50C35 /* CouponResponse.swift */; };
 		6FDD1447266F7C2B00A50C35 /* LimitResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD1446266F7C2B00A50C35 /* LimitResponse.swift */; };
 		6FDD1449266F7C4E00A50C35 /* LimitTypeResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD1448266F7C4E00A50C35 /* LimitTypeResponse.swift */; };
 		6FDD144B266F7C5A00A50C35 /* AmountResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD144A266F7C5A00A50C35 /* AmountResponse.swift */; };
 		6FDD144D266F7C6600A50C35 /* AmountTypeResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD144C266F7C6600A50C35 /* AmountTypeResponse.swift */; };
 		6FDD144F266F7C7000A50C35 /* UsedResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD144E266F7C7000A50C35 /* UsedResponse.swift */; };
 		6FDD1451266F7C8000A50C35 /* UsageServiceStatusResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD1450266F7C8000A50C35 /* UsageServiceStatusResponse.swift */; };
-		6FDD1453266F7C8B00A50C35 /* PromotionResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD1452266F7C8B00A50C35 /* PromotionResponse.swift */; };
-		6FDD1455266F7C9A00A50C35 /* PromotionTypeResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD1454266F7C9A00A50C35 /* PromotionTypeResponse.swift */; };
 		6FDD1457266F7CAB00A50C35 /* PlaceholderResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD1456266F7CAB00A50C35 /* PlaceholderResponse.swift */; };
 		6FDD1459266F7CB700A50C35 /* ContentResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD1458266F7CB700A50C35 /* ContentResponse.swift */; };
 		6FDD145B266F7CC300A50C35 /* ContentTypeResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDD145A266F7CC300A50C35 /* ContentTypeResponse.swift */; };
@@ -865,18 +857,15 @@
 		334F3AB6264C199900A6AC00 /* SubViewProductRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SubViewProductRequest.swift; sourceTree = "<group>"; };
 		334F3AB7264C199900A6AC00 /* ViewProductCategoryRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewProductCategoryRequest.swift; sourceTree = "<group>"; };
 		334F3AB8264C199900A6AC00 /* PromoCodeRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PromoCodeRequest.swift; sourceTree = "<group>"; };
-		334F3AB9264C199900A6AC00 /* CouponRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CouponRequest.swift; sourceTree = "<group>"; };
 		334F3ABE264C199900A6AC00 /* CatalogProductListRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CatalogProductListRequest.swift; sourceTree = "<group>"; };
 		334F3ABF264C199900A6AC00 /* ItemRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ItemRequest.swift; sourceTree = "<group>"; };
 		334F3AC0264C199900A6AC00 /* OrderRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OrderRequest.swift; sourceTree = "<group>"; };
 		334F3AC1264C199900A6AC00 /* CustomerRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomerRequest.swift; sourceTree = "<group>"; };
 		334F3AC2264C199900A6AC00 /* DiscountCardRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DiscountCardRequest.swift; sourceTree = "<group>"; };
-		334F3AC3264C199900A6AC00 /* RequestedPromotionRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RequestedPromotionRequest.swift; sourceTree = "<group>"; };
 		334F3AC4264C199900A6AC00 /* SubscriptionRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SubscriptionRequest.swift; sourceTree = "<group>"; };
 		334F3AC5264C199900A6AC00 /* SegmentationRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SegmentationRequest.swift; sourceTree = "<group>"; };
 		334F3AC6264C199900A6AC00 /* DiscountPromoCodeRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DiscountPromoCodeRequest.swift; sourceTree = "<group>"; };
 		334F3AC7264C199900A6AC00 /* DiscountRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DiscountRequest.swift; sourceTree = "<group>"; };
-		334F3AC8264C199900A6AC00 /* PoolRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PoolRequest.swift; sourceTree = "<group>"; };
 		334F3AC9264C199900A6AC00 /* LineRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LineRequest.swift; sourceTree = "<group>"; };
 		334F3ACA264C199900A6AC00 /* AreaRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AreaRequest.swift; sourceTree = "<group>"; };
 		334F3ACB264C199900A6AC00 /* ProductRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductRequest.swift; sourceTree = "<group>"; };
@@ -1067,18 +1056,13 @@
 		6F1EAA15266A670E007A335B /* ProductListItemsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductListItemsResponse.swift; sourceTree = "<group>"; };
 		6FDD143A266F7BD900A50C35 /* ProcessingStatusResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessingStatusResponse.swift; sourceTree = "<group>"; };
 		6FDD143C266F7BEB00A50C35 /* ItemResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemResponse.swift; sourceTree = "<group>"; };
-		6FDD143E266F7BF900A50C35 /* AppliedPromotionResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppliedPromotionResponse.swift; sourceTree = "<group>"; };
-		6FDD1440266F7C0600A50C35 /* AppliedPromotionTypeResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppliedPromotionTypeResponse.swift; sourceTree = "<group>"; };
 		6FDD1442266F7C1600A50C35 /* BalanceTypeReponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BalanceTypeReponse.swift; sourceTree = "<group>"; };
-		6FDD1444266F7C2200A50C35 /* CouponResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponResponse.swift; sourceTree = "<group>"; };
 		6FDD1446266F7C2B00A50C35 /* LimitResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitResponse.swift; sourceTree = "<group>"; };
 		6FDD1448266F7C4E00A50C35 /* LimitTypeResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitTypeResponse.swift; sourceTree = "<group>"; };
 		6FDD144A266F7C5A00A50C35 /* AmountResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountResponse.swift; sourceTree = "<group>"; };
 		6FDD144C266F7C6600A50C35 /* AmountTypeResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountTypeResponse.swift; sourceTree = "<group>"; };
 		6FDD144E266F7C7000A50C35 /* UsedResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsedResponse.swift; sourceTree = "<group>"; };
 		6FDD1450266F7C8000A50C35 /* UsageServiceStatusResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageServiceStatusResponse.swift; sourceTree = "<group>"; };
-		6FDD1452266F7C8B00A50C35 /* PromotionResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionResponse.swift; sourceTree = "<group>"; };
-		6FDD1454266F7C9A00A50C35 /* PromotionTypeResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionTypeResponse.swift; sourceTree = "<group>"; };
 		6FDD1456266F7CAB00A50C35 /* PlaceholderResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderResponse.swift; sourceTree = "<group>"; };
 		6FDD1458266F7CB700A50C35 /* ContentResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentResponse.swift; sourceTree = "<group>"; };
 		6FDD145A266F7CC300A50C35 /* ContentTypeResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentTypeResponse.swift; sourceTree = "<group>"; };
@@ -1866,15 +1850,12 @@
 				B3F4F97B268EEA950092EC3C /* StatusResponse.swift */,
 				6FDD144A266F7C5A00A50C35 /* AmountResponse.swift */,
 				6FDD144C266F7C6600A50C35 /* AmountTypeResponse.swift */,
-				6FDD143E266F7BF900A50C35 /* AppliedPromotionResponse.swift */,
-				6FDD1440266F7C0600A50C35 /* AppliedPromotionTypeResponse.swift */,
 				33072F2D2664C24F001F1AB2 /* AreaResponse.swift */,
 				6FDD1442266F7C1600A50C35 /* BalanceTypeReponse.swift */,
 				B3A625552689FDD400B6A3B7 /* BalanceResponse.swift */,
 				B3A6255B268A025600B6A3B7 /* NearestExpirationResponse.swift */,
 				6FDD1458266F7CB700A50C35 /* ContentResponse.swift */,
 				6FDD145A266F7CC300A50C35 /* ContentTypeResponse.swift */,
-				6FDD1444266F7C2200A50C35 /* CouponResponse.swift */,
 				3337E6A82664C16A006949EB /* CustomerResponse.swift */,
 				33072F3B2664C713001F1AB2 /* CustomerSegmentationsResponse.swift */,
 				6FDD1460266F7CE300A50C35 /* DiscountAmountTypeResponse.swift */,
@@ -1896,8 +1877,6 @@
 				33072F312664C357001F1AB2 /* ProductListResponse.swift */,
 				33072F332664C3E1001F1AB2 /* ProductResponse.swift */,
 				33072F412664CB81001F1AB2 /* PromoCodeResponse.swift */,
-				6FDD1452266F7C8B00A50C35 /* PromotionResponse.swift */,
-				6FDD1454266F7C9A00A50C35 /* PromotionTypeResponse.swift */,
 				33072F372664C577001F1AB2 /* RecommendationResponse.swift */,
 				33072F2F2664C2E4001F1AB2 /* SubscriptionResponse.swift */,
 				6FDD1450266F7C8000A50C35 /* UsageServiceStatusResponse.swift */,
@@ -1924,7 +1903,6 @@
 				334F3ACA264C199900A6AC00 /* AreaRequest.swift */,
 				334F3ABE264C199900A6AC00 /* CatalogProductListRequest.swift */,
 				330D8CCC26579581005106D5 /* Channel.swift */,
-				334F3AB9264C199900A6AC00 /* CouponRequest.swift */,
 				334F3ACE264C199900A6AC00 /* CustomerActionRequest.swift */,
 				334F3AC1264C199900A6AC00 /* CustomerRequest.swift */,
 				334F3AC2264C199900A6AC00 /* DiscountCardRequest.swift */,
@@ -1934,13 +1912,11 @@
 				334F3ABF264C199900A6AC00 /* ItemRequest.swift */,
 				334F3AC9264C199900A6AC00 /* LineRequest.swift */,
 				334F3AC0264C199900A6AC00 /* OrderRequest.swift */,
-				334F3AC8264C199900A6AC00 /* PoolRequest.swift */,
 				337C7953265652A80092B580 /* ProductCategoryRequest.swift */,
 				337C794F265646230092B580 /* ProductGroupRequest.swift */,
 				334F3ACD264C199900A6AC00 /* ProductListRequest.swift */,
 				334F3ACB264C199900A6AC00 /* ProductRequest.swift */,
 				334F3AB8264C199900A6AC00 /* PromoCodeRequest.swift */,
-				334F3AC3264C199900A6AC00 /* RequestedPromotionRequest.swift */,
 				334F3AC5264C199900A6AC00 /* SegmentationRequest.swift */,
 				334F3AC4264C199900A6AC00 /* SubscriptionRequest.swift */,
 				334F3AB6264C199900A6AC00 /* SubViewProductRequest.swift */,
@@ -4550,7 +4526,6 @@
 				F331DCD52A80993600222120 /* InAppModel.swift in Sources */,
 				A1D017EE2976CC4000CD9F99 /* AndTargeting.swift in Sources */,
 				F331DCC32A80993600222120 /* ContentElementPosition.swift in Sources */,
-				6FDD1453266F7C8B00A50C35 /* PromotionResponse.swift in Sources */,
 				84F7053B26120199009C7A07 /* Constants.swift in Sources */,
 				A17958782978AEC600609E91 /* SegmentTargetingChecker.swift in Sources */,
 				847F580B25C88CAF00147A9A /* Route.swift in Sources */,
@@ -4579,7 +4554,6 @@
 				334F3AF2264C199900A6AC00 /* LineRequest.swift in Sources */,
 				334F3AF7264C199900A6AC00 /* CustomerActionRequest.swift in Sources */,
 				F39B67A22A3C6AF4005C0CCA /* SegmentationService.swift in Sources */,
-				334F3AEC264C199900A6AC00 /* RequestedPromotionRequest.swift in Sources */,
 				84DEE8B125CC042A00C98CC7 /* MBDatabaseError.swift in Sources */,
 				F39117072AA9C69A00852298 /* ContentPositionFilter.swift in Sources */,
 				A179587C2978AED800609E91 /* GeoTargeting.swift in Sources */,
@@ -4596,7 +4570,6 @@
 				F39116F82AA9B04E00852298 /* VariantsFilter.swift in Sources */,
 				4766A8962C92FF3A002D15A4 /* TimeToLiveModel.swift in Sources */,
 				F3A8B9582A389D9D00E9C055 /* GeoService.swift in Sources */,
-				334F3AE2264C199900A6AC00 /* CouponRequest.swift in Sources */,
 				F3A8B9942A3A409C00E9C055 /* Validator.swift in Sources */,
 				317AF8FC25B844DB006348FA /* UtilitiesFetcher.swift in Sources */,
 				B36D57852696E59400FEDFD6 /* RetailOrderStatisticsResponse.swift in Sources */,
@@ -4613,7 +4586,6 @@
 				F351F1C02CE380A40053423E /* InappMapper.swift in Sources */,
 				D449F3534453BD50D93B5E72 /* InappFormBuilder.swift in Sources */,
 				701499586028DC77D1E8F4AD /* RequestedInappBuilder.swift in Sources */,
-				6FDD1455266F7C9A00A50C35 /* PromotionTypeResponse.swift in Sources */,
 				334F3AEB264C199900A6AC00 /* DiscountCardRequest.swift in Sources */,
 				31A20D4E25B6EFB600AAA0A3 /* MaestraDelegate.swift in Sources */,
 				A179587A2978AEC600609E91 /* AndTargetingChecker.swift in Sources */,
@@ -4701,7 +4673,6 @@
 				F33608152A8A156900C7C9B7 /* ContentPositionGravity.swift in Sources */,
 				A1D017F52976FC2B00CD9F99 /* InternalTargetingChecker.swift in Sources */,
 				6F1EAA16266A670E007A335B /* ProductListItemsResponse.swift in Sources */,
-				6FDD143F266F7BF900A50C35 /* AppliedPromotionResponse.swift in Sources */,
 				84D350C825C992900044E4E6 /* IDFAFetcher.swift in Sources */,
 				840C387225CC1AF200D50183 /* CDEvent+CoreDataClass.swift in Sources */,
 				F32CFFA42BB403C700A41E04 /* PushEnabledTargeting.swift in Sources */,
@@ -4802,7 +4773,6 @@
 				A192786729D389EE00CDB53D /* ProductIDTargeting.swift in Sources */,
 				F3A49BE32DDF070D00C52AB6 /* InAppSettingsModel.swift in Sources */,
 				47FDF0BC2C5BE8BB0051F08C /* MigrationProtocol.swift in Sources */,
-				6FDD1445266F7C2200A50C35 /* CouponResponse.swift in Sources */,
 				F78E92EF282E63320003B4A3 /* DispatchSemaphore.swift in Sources */,
 				314B38FD25AEE8B200E947B9 /* MBConfiguration.swift in Sources */,
 				F3BA5E000130A000C0000003 /* BaseAddressesModel.swift in Sources */,
@@ -4819,7 +4789,6 @@
 				A1A916E129C9053200D59D9E /* CategoryIDInChecker.swift in Sources */,
 				9B4F9DF228D088A0002C9CF0 /* InAppsCheckRequest.swift in Sources */,
 				F3C1A0042F5B100100ABC001 /* InAppShowFailure.swift in Sources */,
-				6FDD1441266F7C0600A50C35 /* AppliedPromotionTypeResponse.swift in Sources */,
 				F34A45B02B762A6100634C8B /* MaestraPushValidator.swift in Sources */,
 				F3482F1F2A65DC20002A41EC /* CopyInappMessageDelegate.swift in Sources */,
 				33EBF0B0264E6283002A35D5 /* MBSessionManager.swift in Sources */,
@@ -4832,7 +4801,6 @@
 				47CFDAAF2F3A04110034F310 /* PermissionStatus.swift in Sources */,
 				337C7954265652A80092B580 /* ProductCategoryRequest.swift in Sources */,
 				F331DCBF2A80993600222120 /* ContentElementSize.swift in Sources */,
-				334F3AF1264C199900A6AC00 /* PoolRequest.swift in Sources */,
 				3191C2A625ADFD8000E7D6B9 /* Maestra.swift in Sources */,
 				F38562FF2DB66CB600D91208 /* DictionaryKeyValueModel.swift in Sources */,
 				A184654529C310F100E64780 /* InAppOperationJSONModel.swift in Sources */,
