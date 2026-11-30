@@ -1,0 +1,8 @@
+// Copy to Local.xcconfig (git-ignored) and fill in your values.
+
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+MAESTRA_EXAMPLE_BUNDLE_ID = com.yourcompany.example.iOS
+
+// Endpoint and API domain of your Maestra project.
+MAESTRA_EXAMPLE_ENDPOINT = YourProject.IosApp
+MAESTRA_EXAMPLE_DOMAIN = api.maestra.io
