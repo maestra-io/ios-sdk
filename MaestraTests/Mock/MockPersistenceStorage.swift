@@ -51,7 +51,7 @@ class MockPersistenceStorage: PersistenceStorage {
         }
     }
 
-    @Locked var configuration: MBConfiguration? {
+    @Locked var configuration: MaestraConfiguration? {
         didSet {
             onDidChange?()
         }

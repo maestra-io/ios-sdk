@@ -1,5 +1,5 @@
 //
-//  MBPushNotification.swift
+//  MaestraPushNotificationModel.swift
 //  Maestra
 //
 //  Created by vailence on 09.02.2024.
@@ -8,12 +8,12 @@
 
 import Foundation
 
-public struct MBPushNotification: Codable, Sendable {
-    public let aps: MBAps?
+public struct MaestraPushNotification: Codable, Sendable {
+    public let aps: MaestraAps?
     public let clickUrl: String?
     public let imageUrl: String?
     public let payload: String?
-    public let buttons: [MBPushNotificationButton]?
+    public let buttons: [MaestraPushNotificationButton]?
     public let uniqueKey: String?
 
     enum CodingKeys: String, CodingKey {
@@ -21,8 +21,8 @@ public struct MBPushNotification: Codable, Sendable {
     }
 }
 
-public struct MBAps: Codable, Sendable {
-    public let alert: MBApsAlert?
+public struct MaestraAps: Codable, Sendable {
+    public let alert: MaestraApsAlert?
     public let sound: String?
     public let mutableContent: Int?
     public let contentAvailable: Int?
@@ -34,12 +34,12 @@ public struct MBAps: Codable, Sendable {
     }
 }
 
-public struct MBApsAlert: Codable, Sendable {
+public struct MaestraApsAlert: Codable, Sendable {
     public let title: String?
     public let body: String?
 }
 
-public struct MBPushNotificationButton: Codable, Sendable {
+public struct MaestraPushNotificationButton: Codable, Sendable {
     public let text: String?
     public let url: String?
     public let uniqueKey: String?

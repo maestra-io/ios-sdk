@@ -1,5 +1,5 @@
 //
-//  MBLoggerCoreDataManagerTests.swift
+//  MaestraLoggerCoreDataManagerTests.swift
 //  MaestraLoggerTests
 //
 //  Created by Akylbek Utekeshev on 15.02.2023.
@@ -11,17 +11,17 @@ import Foundation
 import UIKit
 @preconcurrency @testable import MaestraLogger
 
-@Suite("MBLoggerCoreDataManager, serialized: background/foreground posts reach every live manager", .tags(.storage, .storageState), .serialized)
-struct MBLoggerCoreDataManagerTests {
+@Suite("MaestraLoggerCoreDataManager, serialized: background/foreground posts reach every live manager", .tags(.storage, .storageState), .serialized)
+struct MaestraLoggerCoreDataManagerTests {
 
-    let manager: MBLoggerCoreDataManager
+    let manager: MaestraLoggerCoreDataManager
     let batchSizeConstant: Int
 
     init() {
-        manager = MBLoggerCoreDataManager.makeIsolated()
-        MBLoggerCoreDataManager.waitUntilReady(manager)
+        manager = MaestraLoggerCoreDataManager.makeIsolated()
+        MaestraLoggerCoreDataManager.waitUntilReady(manager)
         try? manager.deleteAll()
-        MBLoggerCoreDataManager.drainQueue(manager)
+        MaestraLoggerCoreDataManager.drainQueue(manager)
         batchSizeConstant = manager.debugBatchSize
     }
 
@@ -237,7 +237,7 @@ struct MBLoggerCoreDataManagerTests {
 
     @Test("Trim respects the cooldown between runs", .tags(.trimming))
     func trimRespectsCooldown() async throws {
-        let m = MBLoggerCoreDataManager.makeIsolated(config: .default)
+        let m = MaestraLoggerCoreDataManager.makeIsolated(config: .default)
         #expect(m.debugIsStoreLoaded)
         m.debugResetCooldown()
         m.setImmediateWrite(true)
@@ -305,8 +305,8 @@ struct MBLoggerCoreDataManagerTests {
 
     @Test("Bootstrap enables storage and sets the context flags")
     func bootstrapEnabledSetsContextFlags() {
-        let m = MBLoggerCoreDataManager.makeIsolated()
-        MBLoggerCoreDataManager.waitUntilReady(m)
+        let m = MaestraLoggerCoreDataManager.makeIsolated()
+        MaestraLoggerCoreDataManager.waitUntilReady(m)
 
         #expect(m.storageState == .enabled)
         #expect(m.debugHasPersistentStore)
@@ -317,8 +317,8 @@ struct MBLoggerCoreDataManagerTests {
 
     @Test("Bootstrap disables storage when the loader fails")
     func bootstrapDisabledWhenLoaderFails() {
-        let failing = MBLoggerCoreDataManager(debug: true, config: .default, loader: AlwaysFailLoader())
-        MBLoggerCoreDataManager.waitUntilReady(failing)
+        let failing = MaestraLoggerCoreDataManager(debug: true, config: .default, loader: AlwaysFailLoader())
+        MaestraLoggerCoreDataManager.waitUntilReady(failing)
 
         #expect(failing.storageState == .disabled)
         #expect(failing.debugHasPersistentStore == false)
@@ -329,7 +329,7 @@ struct MBLoggerCoreDataManagerTests {
 
 // MARK: - Async helpers
 
-private extension MBLoggerCoreDataManagerTests {
+private extension MaestraLoggerCoreDataManagerTests {
 
     enum TimeStrategy {
         case none
@@ -348,13 +348,13 @@ private extension MBLoggerCoreDataManagerTests {
         }
     }
 
-    func create(_ m: MBLoggerCoreDataManager, message: String, timestamp: Date) async {
+    func create(_ m: MaestraLoggerCoreDataManager, message: String, timestamp: Date) async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             m.create(message: message, timestamp: timestamp) { continuation.resume() }
         }
     }
 
-    func drain(_ m: MBLoggerCoreDataManager) async {
+    func drain(_ m: MaestraLoggerCoreDataManager) async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             m.debugSerialQueue.async { continuation.resume() }
         }

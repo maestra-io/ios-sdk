@@ -37,7 +37,7 @@ struct DeviceUUIDInitializationTests {
         #expect(storage.installationDate == nil)
         #expect(storage.applicationInstanceId == nil)
 
-        let configuration = try MBConfiguration(plistName: "TestConfig1")
+        let configuration = try MaestraConfiguration(plistName: "TestConfig1")
         coreController.initialization(configuration: configuration)
         await waitForInitializationFinished()
 
@@ -64,7 +64,7 @@ struct DeviceUUIDInitializationTests {
         #expect(storage.installationDate == nil)
         #expect(storage.isInstalled == false)
 
-        let configuration = try MBConfiguration(plistName: "TestConfig1")
+        let configuration = try MaestraConfiguration(plistName: "TestConfig1")
         coreController.initialization(configuration: configuration)
         await waitForInitializationFinished()
 
@@ -78,7 +78,7 @@ struct DeviceUUIDInitializationTests {
 
     @Test("Reinstall over an existing installation keeps deviceUUID and refreshes instanceId")
     func reinstallKeepsDeviceUUIDRefreshesInstanceId() async throws {
-        let configuration = try MBConfiguration(plistName: "TestConfig1")
+        let configuration = try MaestraConfiguration(plistName: "TestConfig1")
         coreController.initialization(configuration: configuration)
         await waitForInitializationFinished()
 
@@ -92,7 +92,7 @@ struct DeviceUUIDInitializationTests {
         )
         #expect(storage.isInstalled, "Storage must be installed after the first initialization.")
 
-        let changedConfiguration = try MBConfiguration(
+        let changedConfiguration = try MaestraConfiguration(
             endpoint: "app-with-hub-IOS-reinstall",
             domain: "api.maestra.io"
         )

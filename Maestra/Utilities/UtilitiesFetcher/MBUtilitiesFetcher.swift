@@ -43,8 +43,8 @@ class MBUtilitiesFetcher: UtilitiesFetcher {
             return ""
         }
         if AppGroupResolver.isLegacy(resolved) {
-            let message = "Using the pre-rename App Group '\(resolved)'. Add '\(identifier)' to every target "
-                + "(app + extensions) and keep both until the next release so the SDK can move its data."
+            let message = "Using the legacy App Group '\(resolved)' from '\(AppGroupResolver.legacyAppGroupInfoKey)'. "
+                + "Add '\(identifier)' to every target (app + extensions) and keep both so the SDK can move its data."
             Logger.common(message: message, level: .info, category: .general)
         }
         return resolved

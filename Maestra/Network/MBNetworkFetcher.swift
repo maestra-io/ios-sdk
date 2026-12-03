@@ -411,7 +411,7 @@ class MBNetworkFetcher: NetworkFetcher {
         }
     }
 
-    private func resolvedOperationsDomain(configuration: MBConfiguration) -> String? {
+    private func resolvedOperationsDomain(configuration: MaestraConfiguration) -> String? {
         Self.resolveOperationsDomain(
             fromConfigJSON: persistenceStorage.operationsDomainFromConfig,
             fromInit: configuration.operationsDomain

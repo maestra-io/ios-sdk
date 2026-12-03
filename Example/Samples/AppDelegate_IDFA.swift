@@ -46,7 +46,7 @@ class AppDelegate_IDFA: MaestraAppDelegate {
             // Replace the endpoint with your own one before running the application
             // You should also change the application bundle ID in all targets, more details in the readme
             // You can run the application on the simulator to see In-Apps
-            let maestraSdkConfig = try MBConfiguration(
+            let maestraSdkConfig = try MaestraConfiguration(
                 endpoint: "YourProject.IosApp",
                 domain: "api.maestra.io",
                 subscribeCustomerIfCreated: true,

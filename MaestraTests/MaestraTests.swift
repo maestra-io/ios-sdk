@@ -45,7 +45,7 @@ class MaestraTests: XCTestCase {
 
     func testInitialization() {
         coreController = DI.injectOrFail(CoreController.self)
-        let configuration1 = try! MBConfiguration(plistName: "TestConfig1")
+        let configuration1 = try! MaestraConfiguration(plistName: "TestConfig1")
         coreController.initialization(configuration: configuration1)
 
         waitForInitializationFinished()
@@ -56,7 +56,7 @@ class MaestraTests: XCTestCase {
             deviceUUID = value
         }
         XCTAssertNotNil(deviceUUID)
-        let configuration2 = try! MBConfiguration(plistName: "TestConfig2")
+        let configuration2 = try! MaestraConfiguration(plistName: "TestConfig2")
         coreController.initialization(configuration: configuration2)
         coreController.apnsTokenDidUpdate(token: UUID().uuidString)
 
@@ -76,7 +76,7 @@ class MaestraTests: XCTestCase {
         try! databaseRepository.erase()
         coreController = DI.injectOrFail(CoreController.self)
 
-        let configuration3 = try! MBConfiguration(plistName: "TestConfig3")
+        let configuration3 = try! MaestraConfiguration(plistName: "TestConfig3")
         coreController.initialization(configuration: configuration3)
         coreController.apnsTokenDidUpdate(token: UUID().uuidString)
 
@@ -91,7 +91,7 @@ class MaestraTests: XCTestCase {
         Maestra.shared.getDeviceUUID { value in
             deviceUuid = value
         }
-        let configuration = try! MBConfiguration(
+        let configuration = try! MaestraConfiguration(
             endpoint: "mpush-test-iOS-test",
             domain: "api.maestra.io",
             previousInstallationId: "",
@@ -116,7 +116,7 @@ class MaestraTests: XCTestCase {
         Maestra.shared.getDeviceUUID { _ in
             firstDeviceUuidCount += 1
         }
-        let configuration = try! MBConfiguration(
+        let configuration = try! MaestraConfiguration(
             endpoint: "mpush-test-iOS-test",
             domain: "api.maestra.io",
             previousInstallationId: "",
@@ -195,7 +195,7 @@ class MaestraTests: XCTestCase {
             deviceUUIDDelivered.fulfill()
         }
 
-        let configuration = try! MBConfiguration(plistName: "TestConfig1")
+        let configuration = try! MaestraConfiguration(plistName: "TestConfig1")
         Maestra.shared.initialization(configuration: configuration)
         waitForInitializationFinished()
         wait(for: [deviceUUIDDelivered], timeout: 10)
@@ -371,7 +371,7 @@ private extension MaestraTests {
     
     func initializeCoreController() {
         coreController = DI.injectOrFail(CoreController.self)
-        let configuration1 = try! MBConfiguration(plistName: "TestConfig1")
+        let configuration1 = try! MaestraConfiguration(plistName: "TestConfig1")
         coreController.initialization(configuration: configuration1)
         waitForInitializationFinished()
         

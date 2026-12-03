@@ -23,7 +23,7 @@ final class CoreController {
 
     var controllerQueue: DispatchQueue
 
-    func initialization(configuration: MBConfiguration) {
+    func initialization(configuration: MaestraConfiguration) {
         controllerQueue.async {
             SessionTemporaryStorage.shared.isInitializationCalled = true
 
@@ -120,7 +120,7 @@ final class CoreController {
         return deviceUUID
     }
 
-    private func primaryInitialization(with configuration: MBConfiguration) {
+    private func primaryInitialization(with configuration: MaestraConfiguration) {
         if persistenceStorage.firstInitializationDateTime == nil {
             let now = Date()
             persistenceStorage.firstInitializationDateTime = now
@@ -135,7 +135,7 @@ final class CoreController {
         )
     }
 
-    private func repeatInitialization(with configuration: MBConfiguration) {
+    private func repeatInitialization(with configuration: MaestraConfiguration) {
         guard let deviceUUID = persistenceStorage.deviceUUID else {
             Logger.common(message: "[Core] Unable to find deviceUUID in persistenceStorage", level: .error, category: .general)
             return
@@ -155,12 +155,12 @@ final class CoreController {
         startUUIDDebugServiceIfNeeded(deviceUUID: deviceUUID, configuration: configuration)
     }
 
-    private func startUUIDDebugServiceIfNeeded(deviceUUID: String, configuration: MBConfiguration) {
+    private func startUUIDDebugServiceIfNeeded(deviceUUID: String, configuration: MaestraConfiguration) {
         guard configuration.uuidDebugEnabled else { return }
         uuidDebugService.start(with: deviceUUID)
     }
 
-    private func install(deviceUUID: String, configuration: MBConfiguration) {
+    private func install(deviceUUID: String, configuration: MaestraConfiguration) {
         persistenceStorage.eraseMetadata()
         try? databaseRepository.erase()
         
@@ -194,11 +194,11 @@ final class CoreController {
         }
     }
 
-    private func customerTimeZone(for config: MBConfiguration) -> String? {
+    private func customerTimeZone(for config: MaestraConfiguration) -> String? {
         return config.shouldCreateCustomer ? TimeZone.current.identifier : nil
     }
 
-    private func installEvent<T: Encodable>(_ body: T, config: MBConfiguration) throws {
+    private func installEvent<T: Encodable>(_ body: T, config: MaestraConfiguration) throws {
         guard let event: Event = {
             let body = BodyEncoder(encodable: body).body
             if config.shouldCreateCustomer {

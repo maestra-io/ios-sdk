@@ -1,5 +1,5 @@
 //
-//  MBConfiguration.swift
+//  MaestraConfiguration.swift
 //  Maestra
 //
 //  Created by Mikhail Barilov on 13.01.2021.
@@ -12,7 +12,7 @@ import MaestraLogger
 ///
 /// - Throws:`MaestraError.internalError` for invalid initialization parameters
 
-public struct MBConfiguration: Codable {
+public struct MaestraConfiguration: Codable {
     public let endpoint: String
     public let domain: String
     public var operationsDomain: String?
@@ -142,7 +142,7 @@ public struct MBConfiguration: Codable {
             throw error
         }
 
-        guard let configuration = try? decoder.decode(MBConfiguration.self, from: data) else {
+        guard let configuration = try? decoder.decode(MaestraConfiguration.self, from: data) else {
             let error = MaestraError(.init(errorKey: .invalidConfiguration, reason: "file with name \(plistName) contains invalid properties"))
             Logger.error(error.asLoggerError())
             throw error
@@ -209,7 +209,7 @@ struct ConfigValidation {
 
     var changedState: ChangedState = .none
 
-    mutating func compare(_ lhs: MBConfiguration?, _ rhs: MBConfiguration?) {
+    mutating func compare(_ lhs: MaestraConfiguration?, _ rhs: MaestraConfiguration?) {
         if !(lhs?.domain == rhs?.domain && lhs?.endpoint == rhs?.endpoint) {
             changedState = .rest
         } else if !(lhs?.shouldCreateCustomer == rhs?.shouldCreateCustomer) {

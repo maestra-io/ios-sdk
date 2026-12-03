@@ -19,12 +19,12 @@ final class DateFormatMigrationTests {
     private let userDefaultsSuiteName = "DateFormatMigrationTests"
     private let originalDefaults: UserDefaults
 
-    private let installationKey = "MBPersistenceStorage-installationData"
-    private let firstInitKey = "MBPersistenceStorage-firstInitializationDateTime"
-    private let apnsKey = "MBPersistenceStorage-apnsTokenSaveDate"
-    private let configKey = "MBPersistenceStorage-configDownloadDate"
-    private let lastInfoKey = "MBPersistenceStorage-lastInfoUpdateTime"
-    private let deprecatedKey = "MBPersistenceStorage-deprecatedEventsRemoveDate"
+    private let installationKey = "MaestraPersistenceStorage-installationData"
+    private let firstInitKey = "MaestraPersistenceStorage-firstInitializationDateTime"
+    private let apnsKey = "MaestraPersistenceStorage-apnsTokenSaveDate"
+    private let configKey = "MaestraPersistenceStorage-configDownloadDate"
+    private let lastInfoKey = "MaestraPersistenceStorage-lastInfoUpdateTime"
+    private let deprecatedKey = "MaestraPersistenceStorage-deprecatedEventsRemoveDate"
 
     private var allKeys: [String] {
         [installationKey, firstInitKey, apnsKey, configKey, lastInfoKey, deprecatedKey]

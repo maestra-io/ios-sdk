@@ -106,9 +106,9 @@ extension MigrationManagerTests {
     // MARK: Paths used by the migration (must mirror DatabaseMetadataMigration.candidateStoreURLs)
     
      private func candidateStoreURLs() -> [URL] {
-         let fileName = "\(Constants.Database.mombName).sqlite"
+         let fileName = "\(Constants.Database.storeName).sqlite"
          var urls: [URL] = []
-         urls.append(MBPersistentContainer.defaultDirectoryURL().appendingPathComponent(fileName))
+         urls.append(MaestraPersistentContainer.defaultDirectoryURL().appendingPathComponent(fileName))
          urls.append(NSPersistentContainer.defaultDirectoryURL().appendingPathComponent(fileName))
          return Array(Set(urls.map { $0.standardizedFileURL }))
      }

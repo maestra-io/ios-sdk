@@ -18,7 +18,7 @@ enum InAppWebViewHTMLFetcher {
         config.httpCookieStorage = nil
         if #available(iOS 13.0, *) {
             let directory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
-                .appendingPathComponent(LegacyKeys.webViewHTMLCacheDirectory, isDirectory: true)
+                .appendingPathComponent("io.maestra.InAppWebViewHTML", isDirectory: true)
             config.urlCache = URLCache(memoryCapacity: 512 * 1024,
                                        diskCapacity: 4 * 1024 * 1024,
                                        directory: directory)

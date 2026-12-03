@@ -42,7 +42,7 @@ struct PushNotificationParsingTests {
 
     // MARK: - LegacyFormatStrategy
 
-    @Test("Legacy strategy maps a full payload into MBPushNotification")
+    @Test("Legacy strategy maps a full payload into MaestraPushNotification")
     func legacyStrategyParsesFullPayload() throws {
         let result = try #require(LegacyFormatStrategy().handle(userInfo: NotificationTestFixtures.legacyFormatUserInfo()))
         #expect(result.clickUrl == NotificationTestFixtures.clickUrl)

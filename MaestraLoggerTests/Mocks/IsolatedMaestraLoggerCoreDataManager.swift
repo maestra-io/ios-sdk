@@ -1,5 +1,5 @@
 //
-//  IsolatedMBLoggerCoreDataManager.swift
+//  IsolatedMaestraLoggerCoreDataManager.swift
 //  MaestraTests
 //
 //  Created by Sergei Semko on 7/11/25.
@@ -25,11 +25,11 @@ extension LoggerDBConfig {
 }
 
 
-extension MBLoggerCoreDataManager {
+extension MaestraLoggerCoreDataManager {
     static func makeIsolated(
         config: LoggerDBConfig = .tests,
         filePrefix: String = "MaestraLogger-Tests"
-    ) -> MBLoggerCoreDataManager {
+    ) -> MaestraLoggerCoreDataManager {
         let tempURL = URL(fileURLWithPath: NSTemporaryDirectory())
             .appendingPathComponent("\(filePrefix)-\(UUID().uuidString).sqlite")
 
@@ -47,7 +47,7 @@ extension MBLoggerCoreDataManager {
             descriptions: [description]
         ))
 
-        let manager = MBLoggerCoreDataManager(debug: true, config: config, loader: loader)
+        let manager = MaestraLoggerCoreDataManager(debug: true, config: config, loader: loader)
         waitUntilReady(manager)
         drainQueue(manager)
         manager.debugResetCooldown()
@@ -56,8 +56,8 @@ extension MBLoggerCoreDataManager {
     }
 
     @discardableResult
-    static func waitUntilReady(_ m: MBLoggerCoreDataManager, timeout: TimeInterval = 5) -> XCTWaiter.Result {
-        let exp = XCTestExpectation(description: "MBLogger ready/disabled")
+    static func waitUntilReady(_ m: MaestraLoggerCoreDataManager, timeout: TimeInterval = 5) -> XCTWaiter.Result {
+        let exp = XCTestExpectation(description: "MaestraSDKLogger ready/disabled")
         func tick() {
             if m.storageState != .initializing { exp.fulfill() }
             else { DispatchQueue.global().asyncAfter(deadline: .now() + 0.05, execute: tick) }
@@ -67,7 +67,7 @@ extension MBLoggerCoreDataManager {
     }
 
     @discardableResult
-    static func drainQueue(_ m: MBLoggerCoreDataManager, timeout: TimeInterval = 2) -> XCTWaiter.Result {
+    static func drainQueue(_ m: MaestraLoggerCoreDataManager, timeout: TimeInterval = 2) -> XCTWaiter.Result {
         let exp = XCTestExpectation(description: "drain queue")
         m.debugSerialQueue.async { exp.fulfill() }
         return XCTWaiter.wait(for: [exp], timeout: timeout)

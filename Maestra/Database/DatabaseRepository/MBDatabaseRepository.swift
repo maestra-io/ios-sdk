@@ -48,8 +48,8 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
         if let store = persistentContainer.persistentStoreCoordinator.persistentStores.first {
             self.store = store
         } else {
-            Logger.common(message: MBDatabaseError.persistentStoreURLNotFound.errorDescription, level: .error, category: .database)
-            throw MBDatabaseError.persistentStoreURLNotFound
+            Logger.common(message: MaestraDatabaseError.persistentStoreURLNotFound.errorDescription, level: .error, category: .database)
+            throw MaestraDatabaseError.persistentStoreURLNotFound
         }
         self.context = persistentContainer.newBackgroundContext()
         self.context.automaticallyMergesChangesFromParent = true

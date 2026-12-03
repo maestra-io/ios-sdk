@@ -1,5 +1,5 @@
 //
-//  MBPersistentContainer.swift
+//  MaestraPersistentContainer.swift
 //  Maestra
 //
 //  Created by Maksim Kazachkov on 29.03.2021.
@@ -9,7 +9,7 @@
 import Foundation
 import CoreData
 
-public class MBPersistentContainer: NSPersistentContainer, @unchecked Sendable {
+public class MaestraPersistentContainer: NSPersistentContainer, @unchecked Sendable {
 
     @Locked public static var applicationGroupIdentifier: String?
 

@@ -22,6 +22,7 @@ enum Constants {
     enum Database {
 
         static let mombName = "MBDatabase"
+        static let storeName = StorageNameMigration.storeName
         static let retryDeadline: TimeInterval = 60
     }
 
@@ -40,7 +41,7 @@ enum Constants {
     }
 
     enum WebViewLocalState {
-        static let suiteName = LegacyKeys.webViewLocalStateSuiteName
+        static let suiteName = "io.maestra.webview.localState"
         static let defaultVersion = 1
         static let keyPrefix = "mb_"
     }

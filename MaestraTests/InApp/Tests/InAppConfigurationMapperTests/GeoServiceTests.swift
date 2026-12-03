@@ -286,7 +286,7 @@ final class GeoServiceTests: XCTestCase {
 
     private func makeMBNetworkFetcher() throws -> MBNetworkFetcher {
         let persistenceStorage = MockPersistenceStorage()
-        persistenceStorage.configuration = try MBConfiguration(
+        persistenceStorage.configuration = try MaestraConfiguration(
             endpoint: "test-endpoint",
             domain: "api.maestra.io"
         )

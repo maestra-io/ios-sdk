@@ -14,7 +14,7 @@ final class MBNetworkFetcherResponseHandlingTests: XCTestCase {
 
     private func makeFetcher() throws -> MBNetworkFetcher {
         let persistenceStorage = MockPersistenceStorage()
-        persistenceStorage.configuration = try MBConfiguration(
+        persistenceStorage.configuration = try MaestraConfiguration(
             endpoint: "test-endpoint",
             domain: "api.maestra.io"
         )

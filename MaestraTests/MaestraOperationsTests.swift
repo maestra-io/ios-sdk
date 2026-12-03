@@ -118,7 +118,7 @@ struct MaestraOperationsTests {
 
     @Test("executeSyncOperation delivers its completion on the main thread")
     func syncCompletionArrivesOnMain() async throws {
-        persistenceStorage.configuration = try MBConfiguration(endpoint: "test-endpoint", domain: "api.maestra.io")
+        persistenceStorage.configuration = try MaestraConfiguration(endpoint: "test-endpoint", domain: "api.maestra.io")
         persistenceStorage.deviceUUID = "00000000-0000-0000-0000-000000000001"
 
         let box = ResultBox<Bool>()
@@ -187,7 +187,7 @@ struct MaestraOperationsTests {
 
     @Test("executeSyncOperation with invalid JSON delivers a .validationError on the main thread")
     func syncInvalidJSONDeliversValidationErrorOnMain() async throws {
-        persistenceStorage.configuration = try MBConfiguration(endpoint: "test-endpoint", domain: "api.maestra.io")
+        persistenceStorage.configuration = try MaestraConfiguration(endpoint: "test-endpoint", domain: "api.maestra.io")
         persistenceStorage.deviceUUID = "00000000-0000-0000-0000-000000000001"
 
         let box = ResultBox<(onMain: Bool, isValidationError: Bool)>()

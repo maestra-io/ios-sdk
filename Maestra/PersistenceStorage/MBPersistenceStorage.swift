@@ -107,12 +107,12 @@ class MBPersistenceStorage: PersistenceStorage {
         }
     }
 
-    var configuration: MBConfiguration? {
+    var configuration: MaestraConfiguration? {
         get {
             guard let data = configurationData else {
                 return nil
             }
-            return try? JSONDecoder().decode(MBConfiguration.self, from: data)
+            return try? JSONDecoder().decode(MaestraConfiguration.self, from: data)
         }
         set {
             if let data = newValue {
@@ -289,35 +289,35 @@ extension MBPersistenceStorage {
     struct UserDefaultsWrapper<T> {
 
         enum Key: String {
-            case installationId = "MBPersistenceStorage-installationId"
-            case deviceUUID = "MBPersistenceStorage-deviceUUID"
-            case apnsToken = "MBPersistenceStorage-apnsToken"
-            case apnsTokenSaveDate = "MBPersistenceStorage-apnsTokenSaveDate"
-            case lastInfoUpdateTime = "MBPersistenceStorage-lastInfoUpdateTime"
-            case deprecatedEventsRemoveDate = "MBPersistenceStorage-deprecatedEventsRemoveDate"
-            case configurationData = "MBPersistenceStorage-configurationData"
-            case isNotificationsEnabled = "MBPersistenceStorage-isNotificationsEnabled"
-            case installationData = "MBPersistenceStorage-installationData"
-            case firstInitializationDateTime = "MBPersistenceStorage-firstInitializationDateTime"
-            case shownDatesByInApp = "MBPersistenceStorage-shownDatesByInApp"
-            case lastInappStateChangeDate = "MBPersistenceStorage-lastInappStateChangeDate"
-            case handledlogRequestIds = "MBPersistenceStorage-handledlogRequestIds"
-            case imageLoadingMaxTimeInSeconds = "MBPersistenceStorage-imageLoadingMaxTimeInSeconds"
-            case needUpdateInfoOnce = "MBPersistenceStorage-needUpdateInfoOnce"
-            case userVisitCount = "MBPersistenceStorage-userVisitCount"
-            case configDownloadDate = "MBPersistenceStorage-configDownloadDate"
-            case versionCodeForMigration = "MBPersistenceStorage-versionCodeForMigration"
-            case applicationInfoUpdateVersion = "MBPersistenceStorage-applicationInfoUpdatedVersion"
-            case applicationInstanceId = "MBPersistenceStorage-applicationInstanceId"
-            case webViewLocalStateVersion = "MBPersistenceStorage-webViewLocalStateVersion"
-            case webViewLearnedHosts = "MBPersistenceStorage-webViewLearnedHosts"
-            case embeddedBlockPlaceRecords = "MBPersistenceStorage-embeddedBlockPlaceRecords"
-            case operationsDomainFromConfig = "MBPersistenceStorage-operationsDomainFromConfig"
+            case installationId = "MaestraPersistenceStorage-installationId"
+            case deviceUUID = "MaestraPersistenceStorage-deviceUUID"
+            case apnsToken = "MaestraPersistenceStorage-apnsToken"
+            case apnsTokenSaveDate = "MaestraPersistenceStorage-apnsTokenSaveDate"
+            case lastInfoUpdateTime = "MaestraPersistenceStorage-lastInfoUpdateTime"
+            case deprecatedEventsRemoveDate = "MaestraPersistenceStorage-deprecatedEventsRemoveDate"
+            case configurationData = "MaestraPersistenceStorage-configurationData"
+            case isNotificationsEnabled = "MaestraPersistenceStorage-isNotificationsEnabled"
+            case installationData = "MaestraPersistenceStorage-installationData"
+            case firstInitializationDateTime = "MaestraPersistenceStorage-firstInitializationDateTime"
+            case shownDatesByInApp = "MaestraPersistenceStorage-shownDatesByInApp"
+            case lastInappStateChangeDate = "MaestraPersistenceStorage-lastInappStateChangeDate"
+            case handledlogRequestIds = "MaestraPersistenceStorage-handledlogRequestIds"
+            case imageLoadingMaxTimeInSeconds = "MaestraPersistenceStorage-imageLoadingMaxTimeInSeconds"
+            case needUpdateInfoOnce = "MaestraPersistenceStorage-needUpdateInfoOnce"
+            case userVisitCount = "MaestraPersistenceStorage-userVisitCount"
+            case configDownloadDate = "MaestraPersistenceStorage-configDownloadDate"
+            case versionCodeForMigration = "MaestraPersistenceStorage-versionCodeForMigration"
+            case applicationInfoUpdateVersion = "MaestraPersistenceStorage-applicationInfoUpdatedVersion"
+            case applicationInstanceId = "MaestraPersistenceStorage-applicationInstanceId"
+            case webViewLocalStateVersion = "MaestraPersistenceStorage-webViewLocalStateVersion"
+            case webViewLearnedHosts = "MaestraPersistenceStorage-webViewLearnedHosts"
+            case embeddedBlockPlaceRecords = "MaestraPersistenceStorage-embeddedBlockPlaceRecords"
+            case operationsDomainFromConfig = "MaestraPersistenceStorage-operationsDomainFromConfig"
 
             // MARK: - Deprecated Keys
             
-            case shownInAppsIds = "MBPersistenceStorage-shownInAppsIds"
-            case shownInAppsDictionary = "MBPersistenceStorage-shownInAppsDictionary"
+            case shownInAppsIds = "MaestraPersistenceStorage-shownInAppsIds"
+            case shownInAppsDictionary = "MaestraPersistenceStorage-shownInAppsDictionary"
         }
 
         private let key: Key

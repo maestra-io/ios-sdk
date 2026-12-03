@@ -1,5 +1,5 @@
 //
-//  MBLoggerCoreDataManager.swift
+//  MaestraLoggerCoreDataManager.swift
 //  MaestraLogger
 //
 //  Created by Akylbek Utekeshev on 06.02.2023.
@@ -11,9 +11,9 @@ import CoreData
 import os
 import UIKit.UIApplication
 
-public class MBLoggerCoreDataManager {
+public class MaestraLoggerCoreDataManager {
     
-    public static let shared = MBLoggerCoreDataManager(
+    public static let shared = MaestraLoggerCoreDataManager(
         config: .default,
         loader: LoggerDatabaseLoader(LoggerDatabaseLoaderConfig(
             modelName: Constants.model,
@@ -70,7 +70,7 @@ public class MBLoggerCoreDataManager {
     
     // MARK: CoreData objects
     
-    @Locked private var persistentContainer: MBPersistentContainer?
+    @Locked private var persistentContainer: MaestraPersistentContainer?
     @Locked private var context: NSManagedObjectContext?
     
     // MARK: Initializer
@@ -112,7 +112,7 @@ public class MBLoggerCoreDataManager {
             self.context = nil
             self.persistentContainer = nil
             self.storageState = .disabled
-            log(.error, "[MBLoggerCDManager] bootstrap failed: \(error.localizedDescription)")
+            log(.error, "[MaestraLoggerCDManager] bootstrap failed: \(error.localizedDescription)")
         }
     }
     
@@ -128,7 +128,7 @@ public class MBLoggerCoreDataManager {
 
 // MARK: - CRUD Operations
 
-public extension MBLoggerCoreDataManager {
+public extension MaestraLoggerCoreDataManager {
     
     // MARK: Create
     
@@ -169,7 +169,7 @@ public extension MBLoggerCoreDataManager {
                 do {
                     try context.execute(batchInsertRequest)
                 } catch {
-                    log(.error, "[MBLoggerCDManager] batch insert failed: \(error.localizedDescription)")
+                    log(.error, "[MaestraLoggerCDManager] batch insert failed: \(error.localizedDescription)")
                 }
             } else {
                 for log in logs {
@@ -180,7 +180,7 @@ public extension MBLoggerCoreDataManager {
                 do {
                     try saveContext(context)
                 } catch {
-                    log(.error, "[MBLoggerCDManager] save failed (iOS12 path): \(error.localizedDescription)")
+                    log(.error, "[MaestraLoggerCDManager] save failed (iOS12 path): \(error.localizedDescription)")
                 }
             }
             
@@ -268,14 +268,14 @@ public extension MBLoggerCoreDataManager {
                 )
             }
             
-            Logger.common(message: "[MBLoggerCDManager] Out of \(count) logs, \(toDelete) were deleted", level: .info, category: .loggerDatabase)
+            Logger.common(message: "[MaestraLoggerCDManager] Out of \(count) logs, \(toDelete) were deleted", level: .info, category: .loggerDatabase)
         }
     }
 }
 
 // MARK: - Public methods
 
-public extension MBLoggerCoreDataManager {
+public extension MaestraLoggerCoreDataManager {
     
     func setImmediateWrite(_ enabled: Bool = true) {
         queue.async {
@@ -286,7 +286,7 @@ public extension MBLoggerCoreDataManager {
 
 // MARK: - Only for debug
 
-public extension MBLoggerCoreDataManager {
+public extension MaestraLoggerCoreDataManager {
     func deleteAll() throws {
         guard storageState == .enabled, hasPersistentStore, let context else { return }
         
@@ -308,7 +308,7 @@ public extension MBLoggerCoreDataManager {
 
 // MARK: - NotificationCenter observers setup
 
-private extension MBLoggerCoreDataManager {
+private extension MaestraLoggerCoreDataManager {
     func setupNotificationCenterObservers() {
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(applicationWillEnterForeground),
@@ -362,7 +362,7 @@ private extension MBLoggerCoreDataManager {
 
 // MARK: - Auxiliary private functions for iOS 12 batch saving
 
-private extension MBLoggerCoreDataManager {
+private extension MaestraLoggerCoreDataManager {
     func saveContext(_ context: NSManagedObjectContext) throws {
         guard context.hasChanges else { return }
         
@@ -382,7 +382,7 @@ private extension MBLoggerCoreDataManager {
 
 // MARK: - Auxiliary private functions for checking the size of the database
 
-private extension MBLoggerCoreDataManager {
+private extension MaestraLoggerCoreDataManager {
     
     func checkDatabaseSizeAndDeleteIfNeededThroughInit() {
         queue.asyncAfter(deadline: .now() + .seconds(5)) { [weak self] in
@@ -398,7 +398,7 @@ private extension MBLoggerCoreDataManager {
                 try self.deleteOldestLogs(fraction: fraction)
             }
         } catch {
-            log(.error, "[MBLoggerCDManager] trim failed: \(error.localizedDescription)")
+            log(.error, "[MaestraLoggerCDManager] trim failed: \(error.localizedDescription)")
         }
     }
 }
@@ -406,7 +406,7 @@ private extension MBLoggerCoreDataManager {
 // MARK: - Debug and tests
 
 #if DEBUG
-extension MBLoggerCoreDataManager {
+extension MaestraLoggerCoreDataManager {
     
     convenience init(debug: Bool, config: LoggerDBConfig, loader: LoggerDatabaseLoading) {
         self.init(config: config, loader: loader)

@@ -11,7 +11,7 @@ import CoreData
 @testable import MaestraLogger
 
 final class AlwaysFailLoader: LoggerDatabaseLoading {
-    func loadContainer() throws -> (container: MBPersistentContainer, context: NSManagedObjectContext) {
+    func loadContainer() throws -> (container: MaestraPersistentContainer, context: NSManagedObjectContext) {
         struct E: Error {}
         throw E()
     }
@@ -28,10 +28,10 @@ final class EphemeralSQLiteLoader: LoggerDatabaseLoading {
             .appendingPathComponent("MB-Tests-\(UUID().uuidString).sqlite")
     }
 
-    func loadContainer() throws -> (container: MBPersistentContainer, context: NSManagedObjectContext) {
-        MBPersistentContainer.applicationGroupIdentifier = nil
+    func loadContainer() throws -> (container: MaestraPersistentContainer, context: NSManagedObjectContext) {
+        MaestraPersistentContainer.applicationGroupIdentifier = nil
 
-        let ownerBundle = Bundle(for: MBLoggerCoreDataManager.self)
+        let ownerBundle = Bundle(for: MaestraLoggerCoreDataManager.self)
         guard
             let bundleURL = ownerBundle.url(forResource: "MaestraLogger", withExtension: "bundle"),
             let bundle = Bundle(url: bundleURL),
@@ -39,7 +39,7 @@ final class EphemeralSQLiteLoader: LoggerDatabaseLoading {
             let mom = NSManagedObjectModel(contentsOf: modelURL)
         else { throw LoggerDatabaseLoaderError.modelNotFound(modelName: modelName) }
 
-        let container = MBPersistentContainer(name: modelName, managedObjectModel: mom)
+        let container = MaestraPersistentContainer(name: modelName, managedObjectModel: mom)
         let d = NSPersistentStoreDescription(url: url)
         d.type = NSSQLiteStoreType
         d.shouldAddStoreAsynchronously = false

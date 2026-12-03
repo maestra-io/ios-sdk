@@ -1,5 +1,5 @@
 //
-//  MBLogger.swift
+//  MaestraSDKLogger.swift
 //  Maestra
 //
 //  Created by Akylbek Utekeshev on 02.02.2023.
@@ -10,9 +10,9 @@ import Foundation
 import os
 import CoreData
 
-public class MBLogger {
+public class MaestraSDKLogger {
 
-    public static let shared = MBLogger()
+    public static let shared = MaestraSDKLogger()
 
     /**
      ### Levels:
@@ -110,12 +110,12 @@ public class MBLogger {
     }
 }
 
-private extension MBLogger {
+private extension MaestraSDKLogger {
     private func makeWriter(subsystem: String, category: LogCategory) -> LogWriter {
         return OSLogWriter(subsystem: subsystem, category: category.rawValue.capitalized)
     }
 
     private func writeToCD(message: String, timestamp: Date = Date()) {
-        MBLoggerCoreDataManager.shared.create(message: message, timestamp: timestamp)
+        MaestraLoggerCoreDataManager.shared.create(message: message, timestamp: timestamp)
     }
 }

@@ -30,7 +30,7 @@ class GuaranteedDeliveryTestCase: XCTestCase {
         eventGenerator = EventGenerator()
         isDelivering = guaranteedDeliveryManager.state.isDelivering
 
-        let configuration = try! MBConfiguration(plistName: "TestEventConfig")
+        let configuration = try! MaestraConfiguration(plistName: "TestEventConfig")
         persistenceStorage.configuration = configuration
         persistenceStorage.configuration?.previousDeviceUUID = configuration.previousDeviceUUID
         persistenceStorage.deviceUUID = "0593B5CC-1479-4E45-A7D3-F0E8F9B40898"

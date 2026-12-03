@@ -9,7 +9,7 @@
 import Foundation
 
 final class NotificationFormatter {
-    static func formatNotification(_ userInfo: [AnyHashable: Any]) -> MBPushNotification? {
+    static func formatNotification(_ userInfo: [AnyHashable: Any]) -> MaestraPushNotification? {
         let strategy = NotificationStrategyFactory.strategy(for: userInfo)
         return strategy.handle(userInfo: userInfo)
     }

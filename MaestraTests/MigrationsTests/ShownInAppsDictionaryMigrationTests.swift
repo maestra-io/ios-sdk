@@ -16,7 +16,7 @@ final class ShownInAppsDictionaryMigrationTests: XCTestCase {
     private var migrationManager: MigrationManagerProtocol!
     private var persistenceStorageMock: PersistenceStorage!
 
-    private var mbLoggerCDManager: MBLoggerCoreDataManager!
+    private var mbLoggerCDManager: MaestraLoggerCoreDataManager!
 
     private let shownInAppsDictionaryBeforeMigration: [String: Date] = [
         "36920d7e-3c42-4194-9a11-b0b5c550460c": Date(),
@@ -28,7 +28,7 @@ final class ShownInAppsDictionaryMigrationTests: XCTestCase {
         super.setUp()
         shownInAppsDictionaryMigration = ShownInAppsDictionaryMigration()
 
-        mbLoggerCDManager = MBLoggerCoreDataManager.shared
+        mbLoggerCDManager = MaestraLoggerCoreDataManager.shared
 
         persistenceStorageMock = DI.injectOrFail(PersistenceStorage.self)
         persistenceStorageMock.deviceUUID = "00000000-0000-0000-0000-000000000000"

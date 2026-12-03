@@ -250,7 +250,7 @@ public struct BridgeMessage: Codable {
         /// - Response:
         ///   ```json
         ///   {
-        ///     "sdkVersion": "3.1.0",
+        ///     "sdkVersion": "4.0.0",
         ///     "sdkVersionNumeric": "11",
         ///     "endpointId": "my-app-endpoint",
         ///     "deviceUUID": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",

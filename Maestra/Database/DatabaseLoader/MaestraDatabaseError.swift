@@ -1,5 +1,5 @@
 //
-//  MBDatabaseError.swift
+//  MaestraDatabaseError.swift
 //  Maestra
 //
 //  Created by Maksim Kazachkov on 04.02.2021.
@@ -8,7 +8,7 @@
 
 import Foundation
 
-public enum MBDatabaseError: LocalizedError {
+public enum MaestraDatabaseError: LocalizedError {
 
     case unableCreateDatabaseModel
     case unableCreateManagedObjectModel(with: URL)

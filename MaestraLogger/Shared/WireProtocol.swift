@@ -2,7 +2,7 @@
 //  WireProtocol.swift
 //  MaestraLogger
 //
-//  SPI like `LegacyKeys`: the Maestra module and the test targets reach it with
+//  SPI: the Maestra module and the test targets reach it with
 //  `@_spi(Internal) import MaestraLogger`; a host app's plain `import MaestraLogger` does not see it.
 //
 

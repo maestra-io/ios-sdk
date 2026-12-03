@@ -8,7 +8,7 @@
 
 import Foundation
 import CoreData
-import MaestraLogger
+@_spi(Internal) import MaestraLogger
 
 final class DatabaseMetadataMigration: MigrationProtocol {
     
@@ -17,11 +17,10 @@ final class DatabaseMetadataMigration: MigrationProtocol {
     private var persistenceStorage: PersistenceStorage = DI.injectOrFail(PersistenceStorage.self)
     
     private lazy var candidateStoreURLs: [URL] = {
-        let fileName = "\(Constants.Database.mombName).sqlite"
-        var urls: [URL] = []
-        urls.append(MBPersistentContainer.defaultDirectoryURL().appendingPathComponent(fileName))
-        urls.append(NSPersistentContainer.defaultDirectoryURL().appendingPathComponent(fileName))
-        return Array(Set(urls.map { $0.standardizedFileURL }))
+        // May run before DatabaseLoader has renamed a pre-4.0 store; the rename is idempotent.
+        DatabaseLoader.storeDirectories.forEach { StorageNameMigration.renameStoreFiles(in: $0) }
+        let fileName = "\(Constants.Database.storeName).sqlite"
+        return DatabaseLoader.storeDirectories.map { $0.appendingPathComponent(fileName) }
     }()
     
     private var existingStoreURLs: [URL] {

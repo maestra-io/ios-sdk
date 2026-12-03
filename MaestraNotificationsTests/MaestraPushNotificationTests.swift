@@ -53,9 +53,9 @@ struct MaestraPushNotificationTests {
         #expect(service.getMaestraPushData(userInfo: ["aps": ["alert": ["body": "plain"]]]) == nil)
     }
 
-    // MARK: - MBPushNotification Codable
+    // MARK: - MaestraPushNotification Codable
 
-    @Test("MBPushNotification decodes nested aps keys with custom coding keys")
+    @Test("MaestraPushNotification decodes nested aps keys with custom coding keys")
     func mbPushNotificationDecodes() throws {
         let json = """
         {
@@ -72,7 +72,7 @@ struct MaestraPushNotificationTests {
           "buttons": [ { "text": "ok", "url": "https://a", "uniqueKey": "bk" } ]
         }
         """
-        let model = try JSONDecoder().decode(MBPushNotification.self, from: Data(json.utf8))
+        let model = try JSONDecoder().decode(MaestraPushNotification.self, from: Data(json.utf8))
         #expect(model.clickUrl == "https://example.com")
         #expect(model.imageUrl == "https://img")
         #expect(model.payload == "p")
@@ -88,9 +88,9 @@ struct MaestraPushNotificationTests {
         #expect(model.buttons?.first?.uniqueKey == "bk")
     }
 
-    @Test("MBPushNotification tolerates absent optional fields")
+    @Test("MaestraPushNotification tolerates absent optional fields")
     func mbPushNotificationDecodesMinimal() throws {
-        let model = try JSONDecoder().decode(MBPushNotification.self, from: Data("{}".utf8))
+        let model = try JSONDecoder().decode(MaestraPushNotification.self, from: Data("{}".utf8))
         #expect(model.aps == nil)
         #expect(model.clickUrl == nil)
         #expect(model.buttons == nil)

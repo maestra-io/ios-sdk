@@ -1,5 +1,5 @@
 //
-//  MBDate.swift
+//  MaestraDate.swift
 //  Maestra
 //
 //  Created by Ihor Kandaurov on 19.05.2021.
@@ -9,7 +9,7 @@
 import Foundation
 import MaestraLogger
 
-public final class DateOnly: MBDate {
+public final class DateOnly: MaestraDate {
     override var dateFormat: String {
         "dd.MM.yyyy"
     }
@@ -22,7 +22,7 @@ public final class DateOnly: MBDate {
     }
 }
 
-public final class DateTime: MBDate {
+public final class DateTime: MaestraDate {
     override var dateFormat: String {
         "dd.MM.yyyy HH:mm:ss.FFF"
     }
@@ -33,7 +33,7 @@ public final class DateTime: MBDate {
     }
 }
 
-public class MBDate: Codable {
+public class MaestraDate: Codable {
     public var string: String {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = dateFormat
@@ -86,7 +86,7 @@ extension Date {
     }
 }
 
-public final class DateTimeWithSeconds: MBDate {
+public final class DateTimeWithSeconds: MaestraDate {
     override var dateFormat: String {
         "yyyy-MM-dd HH:mm:ss"
     }

@@ -32,7 +32,7 @@ class NotificationService: UNNotificationServiceExtension {
     }
     
     @MainActor
-    private func saveSwiftDataItem(_ maestraPushNotification: MBPushNotification) async {
+    private func saveSwiftDataItem(_ maestraPushNotification: MaestraPushNotification) async {
         let context = SwiftDataManager.shared.container.mainContext
 
         let push = PushNotification(title: maestraPushNotification.aps?.alert?.title, 

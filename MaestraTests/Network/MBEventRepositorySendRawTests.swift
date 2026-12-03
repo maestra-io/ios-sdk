@@ -50,7 +50,7 @@ struct MBEventRepositorySendRawTests {
     private func makeStorage(configured: Bool = true, deviceUUID: String? = "test-uuid") throws -> MockPersistenceStorage {
         let storage = MockPersistenceStorage()
         if configured {
-            storage.configuration = try MBConfiguration(endpoint: "test-endpoint", domain: "api.maestra.io")
+            storage.configuration = try MaestraConfiguration(endpoint: "test-endpoint", domain: "api.maestra.io")
         }
         storage.deviceUUID = deviceUUID
         return storage

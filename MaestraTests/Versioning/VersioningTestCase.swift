@@ -155,7 +155,7 @@ private extension VersioningTestCase {
     }
 
     func initConfiguration() {
-        let configuration = try! MBConfiguration(
+        let configuration = try! MaestraConfiguration(
             endpoint: "mpush-test-iOS-test",
             domain: "api.maestra.io",
             previousInstallationId: "",

@@ -28,7 +28,7 @@ public class Logger {
 
         header += "\n[\(sourceFileName(filePath: meta.filename))]:\(meta.line) \(meta.funcName)"
 
-        MBLogger.shared.log(
+        MaestraSDKLogger.shared.log(
             level: level,
             message: borders.start + message + borders.end,
             date: timestamp,

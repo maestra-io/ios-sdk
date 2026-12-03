@@ -53,11 +53,11 @@ struct AppGroupUnavailableTests {
 
     @Test(arguments: [nil, ""] as [String?])
     func eventsStoreFallsBackToLocalDirectory(groupId: String?) {
-        let saved = MBPersistentContainer.applicationGroupIdentifier
-        defer { MBPersistentContainer.applicationGroupIdentifier = saved }
+        let saved = MaestraPersistentContainer.applicationGroupIdentifier
+        defer { MaestraPersistentContainer.applicationGroupIdentifier = saved }
 
-        MBPersistentContainer.applicationGroupIdentifier = groupId
-        #expect(MBPersistentContainer.defaultDirectoryURL() == NSPersistentContainer.defaultDirectoryURL())
+        MaestraPersistentContainer.applicationGroupIdentifier = groupId
+        #expect(MaestraPersistentContainer.defaultDirectoryURL() == NSPersistentContainer.defaultDirectoryURL())
     }
 }
 
@@ -132,56 +132,112 @@ struct AppGroupStorageTransitionReporterTests {
     }
 }
 
-@Suite("Legacy App Group migration — event queue survives", .serialized)
+@Suite("Legacy App Group + storage rename — event queue and frequency data survive", .serialized)
 struct LegacyAppGroupEventQueueMigrationTests {
 
-    @Test("Resolver copies exactly the files of the SDK event-queue store")
+    private let fileManager = FileManager.default
+
+    @Test("The SDK store and the resolver agree on the store file names")
     func migratedFileNamesMatchEventStore() {
-        let store = "\(Constants.Database.mombName).sqlite"
-        #expect(AppGroupResolver.migratedFileNames == [store, store + "-wal", store + "-shm"])
+        let store = "\(Constants.Database.storeName).sqlite"
+        #expect(Constants.Database.storeName == "MaestraDatabase")
+        #expect(Array(AppGroupResolver.migratedFileNames.prefix(3)) == [store, store + "-wal", store + "-shm"])
     }
 
-    @Test("A queued event written under the legacy group is readable from the new group after migration")
-    func queuedEventSurvives() throws {
-        let fileManager = FileManager.default
+    private func open(_ url: URL) throws -> (NSPersistentContainer, MBDatabaseRepository) {
+        let description = NSPersistentStoreDescription(url: url)
+        description.type = NSSQLiteStoreType
+        let container = try DatabaseLoader(persistentStoreDescriptions: [description]).loadPersistentContainer()
+        return (container, try MBDatabaseRepository(persistentContainer: container))
+    }
+
+    private func close(_ container: NSPersistentContainer) throws {
+        for store in container.persistentStoreCoordinator.persistentStores {
+            try container.persistentStoreCoordinator.remove(store)
+        }
+    }
+
+    @Test("Pre-4.0 data in the legacy group: App Group copy, then key and file rename, keeps the queue and in-app history")
+    func legacyGroupDataSurvives() throws {
         let root = fileManager.temporaryDirectory.appendingPathComponent("LegacyQueue-\(UUID().uuidString)")
         let bundleId = "test.queue.\(UUID().uuidString)"
-        let legacy = LegacyKeys.appGroupPrefix + bundleId
+        let legacy = "group.previous.\(bundleId)"
         let current = AppGroupResolver.prefix + bundleId
         let legacyDir = root.appendingPathComponent("legacy")
         let currentDir = root.appendingPathComponent("current")
         try fileManager.createDirectory(at: legacyDir, withIntermediateDirectories: true)
         try fileManager.createDirectory(at: currentDir, withIntermediateDirectories: true)
+        let savedDefaults = MBPersistenceStorage.defaults
         defer {
+            MBPersistenceStorage.defaults = savedDefaults
             try? fileManager.removeItem(at: root)
             UserDefaults(suiteName: current)?.removePersistentDomain(forName: current)
             UserDefaults(suiteName: legacy)?.removePersistentDomain(forName: legacy)
         }
 
-        func open(_ dir: URL) throws -> (NSPersistentContainer, MBDatabaseRepository) {
-            let description = NSPersistentStoreDescription(url: dir.appendingPathComponent(AppGroupResolver.migratedFileNames[0]))
-            description.type = NSSQLiteStoreType
-            let container = try DatabaseLoader(persistentStoreDescriptions: [description]).loadPersistentContainer()
-            return (container, try MBDatabaseRepository(persistentContainer: container))
-        }
-
+        // State left by 3.0.0 in the legacy group.
         let event = Event(type: .installed, body: "{}")
-        do {
-            let (container, repository) = try open(legacyDir)
-            try repository.create(event: event)
-            for store in container.persistentStoreCoordinator.persistentStores {
-                try container.persistentStoreCoordinator.remove(store)
-            }
-        }
+        let (legacyContainer, legacyRepository) = try open(legacyDir.appendingPathComponent("MBDatabase.sqlite"))
+        try legacyRepository.create(event: event)
+        try close(legacyContainer)
+        let shownDates: [String: [Date]] = ["inapp-1": [Date(timeIntervalSince1970: 1_700_000_000)]]
+        let legacyDefaults = try #require(UserDefaults(suiteName: legacy))
+        legacyDefaults.set(shownDates, forKey: "MBPersistenceStorage-shownDatesByInApp")
+        legacyDefaults.set(["inapp-1": Date(timeIntervalSince1970: 1_700_000_000)], forKey: "MBPersistenceStorage-shownInAppsDictionary")
+        legacyDefaults.set("legacy-uuid", forKey: "MBPersistenceStorage-deviceUUID")
 
         let environment = AppGroupResolver.Environment(
             containerURL: { $0 == legacy ? legacyDir : ($0 == current ? currentDir : nil) },
-            defaults: { UserDefaults(suiteName: $0) }
+            defaults: { UserDefaults(suiteName: $0) },
+            legacyIdentifier: { legacy }
         )
         #expect(AppGroupResolver.identifier(forHostBundleId: bundleId, environment: environment) == current)
 
-        let (_, migrated) = try open(currentDir)
+        // What the SDK does next, in this order, before reading storage or opening the store.
+        let currentDefaults = try #require(UserDefaults(suiteName: current))
+        StorageNameMigration.renameKeys(in: currentDefaults)
+        StorageNameMigration.renameStoreFiles(in: currentDir)
+
+        let storage = MBPersistenceStorage(defaults: currentDefaults)
+        #expect(storage.shownDatesByInApp == shownDates)
+        #expect(storage.shownInappsDictionary?["inapp-1"] == Date(timeIntervalSince1970: 1_700_000_000))
+        #expect(storage.deviceUUID == "legacy-uuid")
+        #expect(currentDefaults.dictionaryRepresentation().keys.contains { $0.hasPrefix("MBPersistenceStorage-") } == false)
+
+        #expect(fileManager.fileExists(atPath: currentDir.appendingPathComponent("MBDatabase.sqlite").path) == false)
+        let (_, migrated) = try open(currentDir.appendingPathComponent("\(Constants.Database.storeName).sqlite"))
         #expect(try migrated.countEvents() == 1)
         #expect(try migrated.readEvent(by: event.transactionId)?.type == .installed)
+    }
+
+    @Test("In-place upgrade without an App Group change: frequency data and queued events survive the rename")
+    func inPlaceUpgradeSurvives() throws {
+        let dir = fileManager.temporaryDirectory.appendingPathComponent("InPlace-\(UUID().uuidString)")
+        try fileManager.createDirectory(at: dir, withIntermediateDirectories: true)
+        let suite = "test.inplace.\(UUID().uuidString)"
+        let savedDefaults = MBPersistenceStorage.defaults
+        defer {
+            MBPersistenceStorage.defaults = savedDefaults
+            try? fileManager.removeItem(at: dir)
+            UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite)
+        }
+
+        let event = Event(type: .installed, body: "{}")
+        let (oldContainer, oldRepository) = try open(dir.appendingPathComponent("MBDatabase.sqlite"))
+        try oldRepository.create(event: event)
+        try close(oldContainer)
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        let shownDates: [String: [Date]] = ["inapp-2": [Date(timeIntervalSince1970: 1_750_000_000)]]
+        defaults.set(shownDates, forKey: "MBPersistenceStorage-shownDatesByInApp")
+        defaults.set(3, forKey: "MBPersistenceStorage-userVisitCount")
+
+        StorageNameMigration.renameKeys(in: defaults)
+        StorageNameMigration.renameStoreFiles(in: dir)
+
+        let storage = MBPersistenceStorage(defaults: defaults)
+        #expect(storage.shownDatesByInApp == shownDates)
+        #expect(storage.userVisitCount == 3)
+        let (_, repository) = try open(dir.appendingPathComponent("\(Constants.Database.storeName).sqlite"))
+        #expect(try repository.countEvents() == 1)
     }
 }

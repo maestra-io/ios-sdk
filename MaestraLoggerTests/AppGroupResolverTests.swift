@@ -7,7 +7,7 @@ import Testing
 import Foundation
 @_spi(Internal) @testable import MaestraLogger
 
-@Suite("AppGroupResolver: new group, legacy fallback and one-time migration", .serialized)
+@Suite("AppGroupResolver: new group, configured legacy fallback and one-time migration", .serialized)
 final class AppGroupResolverTests {
 
     private let bundleId = "test.resolver.\(UUID().uuidString)"
@@ -15,7 +15,7 @@ final class AppGroupResolverTests {
         .appendingPathComponent("AppGroupResolverTests-\(UUID().uuidString)", isDirectory: true)
 
     private var current: String { AppGroupResolver.prefix + bundleId }
-    private var legacy: String { LegacyKeys.appGroupPrefix + bundleId }
+    private var legacy: String { "group.previous.\(bundleId)" }
 
     deinit {
         try? FileManager.default.removeItem(at: root)
@@ -24,8 +24,9 @@ final class AppGroupResolverTests {
         }
     }
 
-    private func environment(available: Set<String>) -> AppGroupResolver.Environment {
+    private func environment(available: Set<String>, legacyConfigured: Bool = true) -> AppGroupResolver.Environment {
         let root = self.root
+        let legacy = legacyConfigured ? self.legacy : nil
         return AppGroupResolver.Environment(
             containerURL: { id in
                 guard available.contains(id) else { return nil }
@@ -33,7 +34,8 @@ final class AppGroupResolverTests {
                 try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
                 return url
             },
-            defaults: { UserDefaults(suiteName: $0) }
+            defaults: { UserDefaults(suiteName: $0) },
+            legacyIdentifier: { legacy }
         )
     }
 
@@ -63,7 +65,58 @@ final class AppGroupResolverTests {
         let env = environment(available: [legacy])
         let id = AppGroupResolver.identifier(forHostBundleId: bundleId, environment: env)
         #expect(id == legacy)
-        #expect(id.map(AppGroupResolver.isLegacy) == true)
+        #expect(id.map { AppGroupResolver.isLegacy($0, environment: env) } == true)
+        #expect(AppGroupResolver.isLegacy(current, environment: env) == false)
+    }
+
+    @Test("Without MaestraLegacyAppGroup there is no legacy lookup or migration")
+    func noLegacyConfigured() throws {
+        let old = try #require(UserDefaults(suiteName: legacy))
+        old.set("legacy-uuid", forKey: "MaestraPersistenceStorage-deviceUUID")
+        try write("legacy-store", AppGroupResolver.migratedFileNames[0], in: legacy)
+
+        let legacyOnly = environment(available: [legacy], legacyConfigured: false)
+        #expect(AppGroupResolver.identifier(forHostBundleId: bundleId, environment: legacyOnly) == nil)
+        #expect(AppGroupResolver.isLegacy(legacy, environment: legacyOnly) == false)
+
+        let both = environment(available: [current, legacy], legacyConfigured: false)
+        #expect(AppGroupResolver.identifier(forHostBundleId: bundleId, environment: both) == current)
+        let new = try #require(UserDefaults(suiteName: current))
+        #expect(new.object(forKey: "MaestraPersistenceStorage-deviceUUID") == nil)
+        #expect(new.object(forKey: AppGroupResolver.migrationMarkerKey) == nil)
+        #expect(read(AppGroupResolver.migratedFileNames[0], in: current) == nil)
+    }
+
+    @Test("Reads MaestraLegacyAppGroup as a trimmed, non-empty string")
+    func readsInfoPlistValue() {
+        #expect(AppGroupResolver.legacyIdentifier(fromInfoValue: "group.previous.app") == "group.previous.app")
+        #expect(AppGroupResolver.legacyIdentifier(fromInfoValue: "  group.previous.app\n") == "group.previous.app")
+        #expect(AppGroupResolver.legacyIdentifier(fromInfoValue: "   ") == nil)
+        #expect(AppGroupResolver.legacyIdentifier(fromInfoValue: 42) == nil)
+        #expect(AppGroupResolver.legacyIdentifier(fromInfoValue: nil) == nil)
+    }
+
+    @Test("A legacy id equal to the current group is ignored")
+    func legacyEqualToCurrent() {
+        let current = self.current
+        let env = AppGroupResolver.Environment(
+            containerURL: { _ in nil },
+            defaults: { UserDefaults(suiteName: $0) },
+            legacyIdentifier: { current }
+        )
+        #expect(AppGroupResolver.identifier(forHostBundleId: bundleId, environment: env) == nil)
+    }
+
+    @Test("An install migrated by 3.0.0 (old marker name) is not copied again")
+    func respectsPreviousMarker() throws {
+        let old = try #require(UserDefaults(suiteName: legacy))
+        old.set("legacy-uuid", forKey: "MBPersistenceStorage-deviceUUID")
+        let new = try #require(UserDefaults(suiteName: current))
+        new.set(true, forKey: AppGroupResolver.previousMigrationMarkerKey)
+
+        _ = AppGroupResolver.identifier(forHostBundleId: bundleId, environment: environment(available: [current, legacy]))
+
+        #expect(new.object(forKey: "MBPersistenceStorage-deviceUUID") == nil)
     }
 
     @Test("Returns nil when neither group is available")

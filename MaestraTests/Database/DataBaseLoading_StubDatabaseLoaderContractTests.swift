@@ -25,7 +25,7 @@ final class DataBaseLoading_StubDatabaseLoaderContractTests: XCTestCase {
 
     func test_loadPersistentContainer_throwsSpecificError() {
         XCTAssertThrowsError(try loader.loadPersistentContainer(), "StubLoader must throw on loadPersistentContainer()") { error in
-            if let e = error as? MBDatabaseError {
+            if let e = error as? MaestraDatabaseError {
                 switch e {
                 case .unableCreateDatabaseModel:
                     break
@@ -33,14 +33,14 @@ final class DataBaseLoading_StubDatabaseLoaderContractTests: XCTestCase {
                     XCTFail("Expected .unableCreateDatabaseModel, got \(e)")
                 }
             } else {
-                XCTFail("Expected MBDatabaseError, got \(type(of: error)): \(error)")
+                XCTFail("Expected MaestraDatabaseError, got \(type(of: error)): \(error)")
             }
         }
     }
 
     func test_makeInMemoryContainer_throwsSpecificError() {
         XCTAssertThrowsError(try loader.makeInMemoryContainer(), "StubLoader must throw on makeInMemoryContainer()") { error in
-            if let e = error as? MBDatabaseError {
+            if let e = error as? MaestraDatabaseError {
                 switch e {
                 case .unableCreateDatabaseModel:
                     break
@@ -48,7 +48,7 @@ final class DataBaseLoading_StubDatabaseLoaderContractTests: XCTestCase {
                     XCTFail("Expected .unableCreateDatabaseModel, got \(e)")
                 }
             } else {
-                XCTFail("Expected MBDatabaseError, got \(type(of: error)): \(error)")
+                XCTFail("Expected MaestraDatabaseError, got \(type(of: error)): \(error)")
             }
         }
     }

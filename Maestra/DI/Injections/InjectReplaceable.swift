@@ -8,7 +8,7 @@
 
 import Foundation
 import UIKit
-import MaestraLogger
+@_spi(Internal) import MaestraLogger
 
 extension MBContainer {
     func registerReplaceableUtilities() -> Self {
@@ -32,6 +32,9 @@ extension MBContainer {
             let utilitiesFetcher = DI.injectOrFail(UtilitiesFetcher.self)
             let appGroup = utilitiesFetcher.applicationGroupIdentifier
 
+            // .standard also holds the local-fallback install state that AppGroupStorageTransitionReporter reads.
+            StorageNameMigration.renameKeys(in: .standard)
+
             guard !appGroup.isEmpty else {
                 return MBPersistenceStorage(defaults: .standard)
             }
@@ -41,6 +44,7 @@ extension MBContainer {
                 return MBPersistenceStorage(defaults: .standard)
             }
 
+            StorageNameMigration.renameKeys(in: defaults)
             return MBPersistenceStorage(defaults: defaults)
         }
 
