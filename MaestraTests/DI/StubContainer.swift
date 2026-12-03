@@ -11,8 +11,8 @@ import Foundation
 
 enum TestConfiguration {
     static func configure() {
-        MBInject.buildTestContainer = {
-            let container = MBContainer()
+        MaestraInject.buildTestContainer = {
+            let container = MaestraContainer()
             return container
                 .registerCore()
                 .registerUtilitiesServices()
@@ -23,6 +23,6 @@ enum TestConfiguration {
                 .registerMocks()
         }
 
-        MBInject.mode = .test
+        MaestraInject.mode = .test
     }
 }

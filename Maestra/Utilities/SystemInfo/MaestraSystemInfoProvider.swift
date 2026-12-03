@@ -1,5 +1,5 @@
 //
-//  MBSystemInfoProvider.swift
+//  MaestraSystemInfoProvider.swift
 //  Maestra
 //
 //  Created by Sergei Semko on 2/9/26.
@@ -28,7 +28,7 @@ private enum InfoKey {
     }
 }
 
-final class MBSystemInfoProvider: SystemInfoProvider {
+final class MaestraSystemInfoProvider: SystemInfoProvider {
 
     private let permissionProvider: PermissionProvider
     private let utilitiesFetcher: UtilitiesFetcher

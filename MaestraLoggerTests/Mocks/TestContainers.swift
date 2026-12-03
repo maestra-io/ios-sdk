@@ -25,7 +25,7 @@ final class EphemeralSQLiteLoader: LoggerDatabaseLoading {
     init(modelName: String = "CDLogMessage") {
         self.modelName = modelName
         self.url = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("MB-Tests-\(UUID().uuidString).sqlite")
+            .appendingPathComponent("Maestra-Tests-\(UUID().uuidString).sqlite")
     }
 
     func loadContainer() throws -> (container: MaestraPersistentContainer, context: NSManagedObjectContext) {

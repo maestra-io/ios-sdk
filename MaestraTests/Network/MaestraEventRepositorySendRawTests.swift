@@ -1,5 +1,5 @@
 //
-//  MBEventRepositorySendRawTests.swift
+//  MaestraEventRepositorySendRawTests.swift
 //  MaestraTests
 //
 
@@ -7,8 +7,8 @@ import Testing
 import Foundation
 @testable import Maestra
 
-@Suite("MBEventRepository")
-struct MBEventRepositorySendRawTests {
+@Suite("MaestraEventRepository")
+struct MaestraEventRepositorySendRawTests {
 
     // MARK: - Test doubles
 
@@ -77,7 +77,7 @@ struct MBEventRepositorySendRawTests {
         let rawBody = #"{"status":"ValidationError","validationMessages":[{"message":"x","location":"/y"}]}"#.data(using: .utf8)!
         fetcher.requestRawResult = .success(rawBody)
 
-        let repo = MBEventRepository(
+        let repo = MaestraEventRepository(
             fetcher: fetcher,
             persistenceStorage: try makeStorage()
         )
@@ -100,7 +100,7 @@ struct MBEventRepositorySendRawTests {
     @Test("syncEvent event yields EventRoute.syncEvent")
     func sendRaw_syncEvent_routesToSyncEndpoint() async throws {
         let fetcher = FakeNetworkFetcher()
-        let repo = MBEventRepository(
+        let repo = MaestraEventRepository(
             fetcher: fetcher,
             persistenceStorage: try makeStorage()
         )
@@ -123,7 +123,7 @@ struct MBEventRepositorySendRawTests {
         let fetcher = FakeNetworkFetcher()
         fetcher.requestRawResult = .failure(.connectionError)
 
-        let repo = MBEventRepository(
+        let repo = MaestraEventRepository(
             fetcher: fetcher,
             persistenceStorage: try makeStorage()
         )
@@ -150,7 +150,7 @@ struct MBEventRepositorySendRawTests {
         let fetcher = FakeNetworkFetcher()
         let storage = try makeStorage(configured: false)
 
-        let repo = MBEventRepository(fetcher: fetcher, persistenceStorage: storage)
+        let repo = MaestraEventRepository(fetcher: fetcher, persistenceStorage: storage)
 
         let result = await awaitResult { completion in
             repo.sendRaw(event: makeSyncEvent(), completion: completion)
@@ -176,7 +176,7 @@ struct MBEventRepositorySendRawTests {
         let fetcher = FakeNetworkFetcher()
         let storage = try makeStorage(deviceUUID: nil)
 
-        let repo = MBEventRepository(fetcher: fetcher, persistenceStorage: storage)
+        let repo = MaestraEventRepository(fetcher: fetcher, persistenceStorage: storage)
 
         let result = await awaitResult { completion in
             repo.sendRaw(event: makeSyncEvent(), completion: completion)
@@ -202,7 +202,7 @@ struct MBEventRepositorySendRawTests {
         let fetcher = FakeNetworkFetcher()
         fetcher.requestRawResult = .success(Data("ok".utf8))
 
-        let repo = MBEventRepository(
+        let repo = MaestraEventRepository(
             fetcher: fetcher,
             persistenceStorage: try makeStorage()
         )
@@ -221,7 +221,7 @@ struct MBEventRepositorySendRawTests {
     @Test("send<T> network-path completion is delivered on the main queue")
     func sendTyped_completion_onMainQueue() async throws {
         let fetcher = FakeNetworkFetcher()
-        let repo = MBEventRepository(fetcher: fetcher, persistenceStorage: try makeStorage())
+        let repo = MaestraEventRepository(fetcher: fetcher, persistenceStorage: try makeStorage())
 
         let outcome: (isMain: Bool, isSuccess: Bool) = await withCheckedContinuation { cont in
             repo.send(type: OperationResponse.self, event: makeSyncEvent()) { result in
@@ -241,7 +241,7 @@ struct MBEventRepositorySendRawTests {
     @Test("send<T> early error (missing configuration) is delivered on the main queue")
     func sendTyped_missingConfiguration_errorOnMainQueue() async throws {
         let fetcher = FakeNetworkFetcher()
-        let repo = MBEventRepository(fetcher: fetcher, persistenceStorage: try makeStorage(configured: false))
+        let repo = MaestraEventRepository(fetcher: fetcher, persistenceStorage: try makeStorage(configured: false))
 
         let outcome: (isMain: Bool, errorKey: String?) = await withCheckedContinuation { cont in
             repo.send(type: OperationResponse.self, event: makeSyncEvent()) { result in
@@ -261,7 +261,7 @@ struct MBEventRepositorySendRawTests {
     @Test("send<T> early error (missing deviceUUID) is delivered on the main queue")
     func sendTyped_missingDeviceUUID_errorOnMainQueue() async throws {
         let fetcher = FakeNetworkFetcher()
-        let repo = MBEventRepository(fetcher: fetcher, persistenceStorage: try makeStorage(deviceUUID: nil))
+        let repo = MaestraEventRepository(fetcher: fetcher, persistenceStorage: try makeStorage(deviceUUID: nil))
 
         let outcome: (isMain: Bool, errorKey: String?) = await withCheckedContinuation { cont in
             repo.send(type: OperationResponse.self, event: makeSyncEvent()) { result in

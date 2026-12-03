@@ -12,7 +12,7 @@ import XCTest
 class TestModeRegistrationTests: XCTestCase {
     override func setUp() {
         super.setUp()
-        MBInject.mode = .test
+        MaestraInject.mode = .test
     }
 
     func testUUIDDebugServiceIsRegistered() {

@@ -10,7 +10,7 @@ import Foundation
 
 final class RemoveBackgroundTaskDataMigration: MigrationProtocol {
 
-    private let userDefaultsSuite = MBPersistenceStorage.defaults
+    private let userDefaultsSuite = MaestraPersistenceStorage.defaults
     private let fileManager = FileManager.default
     
     private let backgroundsExecutionKey = "backgroundExecution"

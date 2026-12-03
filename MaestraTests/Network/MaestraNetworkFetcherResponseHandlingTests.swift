@@ -1,5 +1,5 @@
 //
-//  MBNetworkFetcherResponseHandlingTests.swift
+//  MaestraNetworkFetcherResponseHandlingTests.swift
 //  MaestraTests
 //
 //  Created on 2026-04-02.
@@ -8,11 +8,11 @@
 import XCTest
 @testable import Maestra
 
-final class MBNetworkFetcherResponseHandlingTests: XCTestCase {
+final class MaestraNetworkFetcherResponseHandlingTests: XCTestCase {
 
     // MARK: - Setup
 
-    private func makeFetcher() throws -> MBNetworkFetcher {
+    private func makeFetcher() throws -> MaestraNetworkFetcher {
         let persistenceStorage = MockPersistenceStorage()
         persistenceStorage.configuration = try MaestraConfiguration(
             endpoint: "test-endpoint",
@@ -21,7 +21,7 @@ final class MBNetworkFetcherResponseHandlingTests: XCTestCase {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [StubURLProtocol.self]
         let session = URLSession(configuration: configuration)
-        return MBNetworkFetcher(persistenceStorage: persistenceStorage, session: session)
+        return MaestraNetworkFetcher(persistenceStorage: persistenceStorage, session: session)
     }
 
     private func stubResponse(statusCode: Int, body: Data? = nil) {
@@ -776,7 +776,7 @@ final class MBNetworkFetcherResponseHandlingTests: XCTestCase {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [StubURLProtocol.self]
         let session = URLSession(configuration: configuration)
-        let fetcher = MBNetworkFetcher(persistenceStorage: persistenceStorage, session: session)
+        let fetcher = MaestraNetworkFetcher(persistenceStorage: persistenceStorage, session: session)
 
         let expectation = expectation(description: "completion")
         fetcher.requestRaw(route: FetchInAppGeoRoute()) { result in

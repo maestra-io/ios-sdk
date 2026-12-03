@@ -1,5 +1,5 @@
 //
-//  MBPersistenceStorage.swift
+//  MaestraPersistenceStorage.swift
 //  Maestra
 //
 //  Created by Maksim Kazachkov on 02.02.2021.
@@ -9,7 +9,7 @@
 import Foundation
 import MaestraLogger
 
-class MBPersistenceStorage: PersistenceStorage {
+class MaestraPersistenceStorage: PersistenceStorage {
 
     var onDidChange: (() -> Void)?
 
@@ -141,7 +141,7 @@ class MBPersistenceStorage: PersistenceStorage {
     }
 
     init(defaults: UserDefaults) {
-        MBPersistenceStorage.defaults = defaults
+        MaestraPersistenceStorage.defaults = defaults
     }
 
     @UserDefaultsWrapper(key: .deviceUUID, defaultValue: nil)
@@ -283,7 +283,7 @@ class MBPersistenceStorage: PersistenceStorage {
     var shownInappsDictionary: [String: Date]?
 }
 
-extension MBPersistenceStorage {
+extension MaestraPersistenceStorage {
 
     @propertyWrapper
     struct UserDefaultsWrapper<T> {
@@ -331,12 +331,12 @@ extension MBPersistenceStorage {
         var wrappedValue: T? {
             get {
                 let isExists = defaults.isValueExists(forKey: key.rawValue)
-                let value = MBPersistenceStorage.defaults.value(forKey: key.rawValue) as? T ?? defaultValue
+                let value = MaestraPersistenceStorage.defaults.value(forKey: key.rawValue) as? T ?? defaultValue
                 return isExists ? value : defaultValue
             }
             set {
-                MBPersistenceStorage.defaults.setValue(newValue, forKey: key.rawValue)
-                MBPersistenceStorage.defaults.synchronize()
+                MaestraPersistenceStorage.defaults.setValue(newValue, forKey: key.rawValue)
+                MaestraPersistenceStorage.defaults.synchronize()
             }
         }
     }
@@ -351,7 +351,7 @@ fileprivate extension UserDefaults {
 
 // MARK: - Install-state probing across stores
 
-extension MBPersistenceStorage {
+extension MaestraPersistenceStorage {
 
     static var installationDataKey: String {
         UserDefaultsWrapper<String>.Key.installationData.rawValue
@@ -367,7 +367,7 @@ struct AppGroupStorageTransitionReporter {
     private let localDefaults: UserDefaults
     private let sharedDefaults: UserDefaults?
 
-    init(activeDefaults: UserDefaults = MBPersistenceStorage.defaults,
+    init(activeDefaults: UserDefaults = MaestraPersistenceStorage.defaults,
          localDefaults: UserDefaults = .standard) {
         self.localDefaults = localDefaults
         self.sharedDefaults = (activeDefaults === localDefaults) ? nil : activeDefaults
@@ -376,8 +376,8 @@ struct AppGroupStorageTransitionReporter {
     @discardableResult
     func reportIfNeeded() -> Bool {
         guard let sharedDefaults else { return false }
-        guard MBPersistenceStorage.isInstalled(in: localDefaults),
-              MBPersistenceStorage.isInstalled(in: sharedDefaults) else { return false }
+        guard MaestraPersistenceStorage.isInstalled(in: localDefaults),
+              MaestraPersistenceStorage.isInstalled(in: sharedDefaults) else { return false }
 
         Logger.common(
             message: "[Storage] Install state found in BOTH the local fallback store and the "

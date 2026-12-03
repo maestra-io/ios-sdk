@@ -97,7 +97,7 @@ final class GeoServiceTests: XCTestCase {
             return (response, responseData)
         }
 
-        let expectation = expectation(description: "geo request with MBNetworkFetcher should succeed")
+        let expectation = expectation(description: "geo request with MaestraNetworkFetcher should succeed")
         var result: InAppGeoResponse?
 
         sut.geoRequest { geoResult in
@@ -130,7 +130,7 @@ final class GeoServiceTests: XCTestCase {
             return (response, responseData)
         }
 
-        let expectation = expectation(description: "geo request with MBNetworkFetcher should fail for 5xx")
+        let expectation = expectation(description: "geo request with MaestraNetworkFetcher should fail for 5xx")
         var result: InAppGeoResponse?
 
         sut.geoRequest { geoResult in
@@ -162,7 +162,7 @@ final class GeoServiceTests: XCTestCase {
             return (response, responseData)
         }
 
-        let expectation = expectation(description: "MBNetworkFetcher should map 5xx to serverError")
+        let expectation = expectation(description: "MaestraNetworkFetcher should map 5xx to serverError")
         fetcher.request(type: InAppGeoResponse.self, route: FetchInAppGeoRoute(), needBaseResponse: false) { result in
             switch result {
             case .success:
@@ -284,7 +284,7 @@ final class GeoServiceTests: XCTestCase {
         XCTAssertEqual(secondResult, model)
     }
 
-    private func makeMBNetworkFetcher() throws -> MBNetworkFetcher {
+    private func makeMBNetworkFetcher() throws -> MaestraNetworkFetcher {
         let persistenceStorage = MockPersistenceStorage()
         persistenceStorage.configuration = try MaestraConfiguration(
             endpoint: "test-endpoint",
@@ -293,7 +293,7 @@ final class GeoServiceTests: XCTestCase {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [MockGeoURLProtocol.self]
         let session = URLSession(configuration: configuration)
-        return MBNetworkFetcher(persistenceStorage: persistenceStorage, session: session)
+        return MaestraNetworkFetcher(persistenceStorage: persistenceStorage, session: session)
     }
 }
 

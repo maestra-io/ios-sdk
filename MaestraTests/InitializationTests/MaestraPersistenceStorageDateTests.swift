@@ -1,5 +1,5 @@
 //
-//  MBPersistenceStorageDateTests.swift
+//  MaestraPersistenceStorageDateTests.swift
 //  MaestraTests
 //
 //  Created by Maestra on 08.06.2026.
@@ -10,10 +10,10 @@ import Testing
 import Foundation
 @testable import Maestra
 
-// MARK: - Real MBPersistenceStorage: installed state + date round-trips
+// MARK: - Real MaestraPersistenceStorage: installed state + date round-trips
 
 @Suite(.serialized)
-struct MBPersistenceStorageDateTests {
+struct MaestraPersistenceStorageDateTests {
 
     private let storage: PersistenceStorage
 

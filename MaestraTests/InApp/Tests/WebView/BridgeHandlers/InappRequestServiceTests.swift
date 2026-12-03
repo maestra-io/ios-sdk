@@ -193,18 +193,18 @@ struct InappRequestServiceTests {
     }
 
     private func withScheduler(_ scheduler: InappScheduleManagerProtocol, _ body: () throws -> Void) rethrows {
-        let savedBuilder = MBInject.buildTestContainer
-        let savedMode = MBInject.mode
+        let savedBuilder = MaestraInject.buildTestContainer
+        let savedMode = MaestraInject.mode
         defer {
-            MBInject.buildTestContainer = savedBuilder
-            MBInject.mode = savedMode
+            MaestraInject.buildTestContainer = savedBuilder
+            MaestraInject.mode = savedMode
         }
-        MBInject.buildTestContainer = {
-            let container = MBContainer()
+        MaestraInject.buildTestContainer = {
+            let container = MaestraContainer()
             container.register(InappScheduleManagerProtocol.self) { scheduler }
             return container
         }
-        MBInject.mode = .test
+        MaestraInject.mode = .test
 
         try body()
     }

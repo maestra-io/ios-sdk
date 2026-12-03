@@ -56,7 +56,7 @@ struct MaestraPushNotificationTests {
     // MARK: - MaestraPushNotification Codable
 
     @Test("MaestraPushNotification decodes nested aps keys with custom coding keys")
-    func mbPushNotificationDecodes() throws {
+    func maestraPushNotificationDecodes() throws {
         let json = """
         {
           "aps": {
@@ -89,7 +89,7 @@ struct MaestraPushNotificationTests {
     }
 
     @Test("MaestraPushNotification tolerates absent optional fields")
-    func mbPushNotificationDecodesMinimal() throws {
+    func maestraPushNotificationDecodesMinimal() throws {
         let model = try JSONDecoder().decode(MaestraPushNotification.self, from: Data("{}".utf8))
         #expect(model.aps == nil)
         #expect(model.clickUrl == nil)

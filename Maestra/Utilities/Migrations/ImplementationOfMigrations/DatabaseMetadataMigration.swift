@@ -29,7 +29,7 @@ final class DatabaseMetadataMigration: MigrationProtocol {
     }
 
     var description: String {
-        "Migration metadata from MBDatabaseRepository CoreData to MBPersistenceStorage UserDefaults. Starting with SDK 2.14.2."
+        "Migration metadata from MaestraDatabaseRepository CoreData to MaestraPersistenceStorage UserDefaults. Starting with SDK 2.14.2."
     }
 
     var isNeeded: Bool {

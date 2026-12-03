@@ -219,7 +219,7 @@ private extension VersioningTestCase {
     }
     
     func setupCyclicStatusProvider() {
-        MBInject.container.register(
+        MaestraInject.container.register(
             UNAuthorizationStatusProviding.self,
             scope: .container
         ) {

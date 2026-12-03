@@ -245,11 +245,11 @@ struct OperationsURLRoutingTests {
         #expect(response.settings?.baseAddresses?.operations == "")
     }
 
-    // MARK: - Priority resolution (MBNetworkFetcher)
+    // MARK: - Priority resolution (MaestraNetworkFetcher)
 
     @Test("Priority — JSON wins when both JSON and init are set")
     func priorityJSONWinsOverInit() {
-        let resolved = MBNetworkFetcher.resolveOperationsDomain(
+        let resolved = MaestraNetworkFetcher.resolveOperationsDomain(
             fromConfigJSON: "json.example.com",
             fromInit: "init.example.com"
         )
@@ -258,7 +258,7 @@ struct OperationsURLRoutingTests {
 
     @Test("Priority — init used when JSON has nothing")
     func priorityInitUsedWhenJSONMissing() {
-        let resolved = MBNetworkFetcher.resolveOperationsDomain(
+        let resolved = MaestraNetworkFetcher.resolveOperationsDomain(
             fromConfigJSON: nil,
             fromInit: "init.example.com"
         )
@@ -267,7 +267,7 @@ struct OperationsURLRoutingTests {
 
     @Test("Priority — returns nil (→ domain fallback) when neither set")
     func priorityNilWhenNeitherSet() {
-        let resolved = MBNetworkFetcher.resolveOperationsDomain(
+        let resolved = MaestraNetworkFetcher.resolveOperationsDomain(
             fromConfigJSON: nil,
             fromInit: nil
         )
@@ -276,7 +276,7 @@ struct OperationsURLRoutingTests {
 
     @Test("Priority — empty-string JSON treated as no value, falls through to init")
     func priorityEmptyStringJSONFallsThrough() {
-        let resolved = MBNetworkFetcher.resolveOperationsDomain(
+        let resolved = MaestraNetworkFetcher.resolveOperationsDomain(
             fromConfigJSON: "",
             fromInit: "init.example.com"
         )
@@ -285,7 +285,7 @@ struct OperationsURLRoutingTests {
 
     @Test("Priority — empty-string init also treated as no value")
     func priorityEmptyStringInitFallsThrough() {
-        let resolved = MBNetworkFetcher.resolveOperationsDomain(
+        let resolved = MaestraNetworkFetcher.resolveOperationsDomain(
             fromConfigJSON: nil,
             fromInit: ""
         )

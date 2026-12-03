@@ -8,7 +8,7 @@
 
 import Foundation
 
-extension MBContainer {
+extension MaestraContainer {
     func registerCore() -> Self {
         register(CoreController.self) {
             CoreController(persistenceStorage: DI.injectOrFail(PersistenceStorage.self),

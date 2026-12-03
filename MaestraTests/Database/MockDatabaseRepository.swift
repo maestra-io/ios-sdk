@@ -10,7 +10,7 @@ import Foundation
 import CoreData
 @testable import Maestra
 
-final class MockDatabaseRepository: MBDatabaseRepository {
+final class MockDatabaseRepository: MaestraDatabaseRepository {
 
     var createsDeprecated: Bool = false
     var tempLimit: Int?
@@ -30,7 +30,7 @@ final class MockDatabaseRepository: MBDatabaseRepository {
     }
 }
 
-final class RetryByTimerScriptedDatabaseRepository: MBDatabaseRepository {
+final class RetryByTimerScriptedDatabaseRepository: MaestraDatabaseRepository {
     
     private var queryCalls = 0
     

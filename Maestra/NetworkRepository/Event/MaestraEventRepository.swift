@@ -1,5 +1,5 @@
 //
-//  MBEventRepository.swift
+//  MaestraEventRepository.swift
 //  Maestra
 //
 //  Created by Maksim Kazachkov on 03.02.2021.
@@ -9,7 +9,7 @@
 import Foundation
 import MaestraLogger
 
-class MBEventRepository: EventRepository {
+class MaestraEventRepository: EventRepository {
     private let fetcher: NetworkFetcher
 
     private let persistenceStorage: PersistenceStorage

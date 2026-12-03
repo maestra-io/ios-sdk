@@ -1,5 +1,5 @@
 //
-//  MBNetworkFetcher.swift
+//  MaestraNetworkFetcher.swift
 //  Maestra
 //
 //  Created by Maksim Kazachkov on 01.02.2021.
@@ -10,14 +10,14 @@ import Foundation
 import UIKit.UIDevice
 import MaestraLogger
 
-class MBNetworkFetcher: NetworkFetcher {
+class MaestraNetworkFetcher: NetworkFetcher {
     private let persistenceStorage: PersistenceStorage
 
     private let session: URLSession
 
     init(utilitiesFetcher: UtilitiesFetcher, persistenceStorage: PersistenceStorage) {
         self.persistenceStorage = persistenceStorage
-        session = MBNetworkFetcher.makeSession(utilitiesFetcher: utilitiesFetcher)
+        session = MaestraNetworkFetcher.makeSession(utilitiesFetcher: utilitiesFetcher)
     }
 
     init(persistenceStorage: PersistenceStorage, session: URLSession) {

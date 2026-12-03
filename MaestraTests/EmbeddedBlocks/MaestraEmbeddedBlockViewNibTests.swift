@@ -255,25 +255,25 @@ private final class NibFixture {
 
     let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
 
-    private let savedBuilder = MBInject.buildTestContainer
+    private let savedBuilder = MaestraInject.buildTestContainer
 
-    private let savedMode = MBInject.mode
+    private let savedMode = MaestraInject.mode
 
     init() {
         let factory = factory
         let memory = memory
-        MBInject.buildTestContainer = {
-            let container = MBContainer()
+        MaestraInject.buildTestContainer = {
+            let container = MaestraContainer()
             container.register(EmbeddedBlockContentProviderMaking.self) { factory }
             container.register(EmbeddedBlockPlaceRemembering.self) { memory }
             return container
         }
-        MBInject.mode = .test
+        MaestraInject.mode = .test
     }
 
     deinit {
-        MBInject.buildTestContainer = savedBuilder
-        MBInject.mode = savedMode
+        MaestraInject.buildTestContainer = savedBuilder
+        MaestraInject.mode = savedMode
     }
 
     func page(for place: String) -> EmbeddedBlockPageMock? {

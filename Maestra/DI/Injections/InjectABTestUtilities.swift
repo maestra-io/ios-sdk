@@ -8,7 +8,7 @@
 
 import Foundation
 
-extension MBContainer {
+extension MaestraContainer {
     func registerABTestUtilities() -> Self {
         register(ABTestDeviceMixer.self, scope: .transient) {
             ABTestDeviceMixer()

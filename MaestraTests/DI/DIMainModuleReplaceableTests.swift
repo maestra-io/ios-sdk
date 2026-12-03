@@ -12,7 +12,7 @@ import XCTest
 class DIMainModuleReplaceableTests: XCTestCase {
     override func setUp() {
         super.setUp()
-        MBInject.mode = .standard
+        MaestraInject.mode = .standard
     }
 
     func testUUIDDebugServiceIsRegistered() {
@@ -35,7 +35,7 @@ class DIMainModuleReplaceableTests: XCTestCase {
     func testPersistenceStorageIsRegistered() {
         let storage: PersistenceStorage? = DI.inject(PersistenceStorage.self)
         XCTAssertNotNil(storage)
-        XCTAssert(storage is MBPersistenceStorage)
+        XCTAssert(storage is MaestraPersistenceStorage)
     }
 
     func testDatabaseRepositoryIsRegistered() {
@@ -52,7 +52,7 @@ class DIMainModuleReplaceableTests: XCTestCase {
     func testNetworkFetcherIsRegistered() {
         let fetcher: NetworkFetcher? = DI.inject(NetworkFetcher.self)
         XCTAssertNotNil(fetcher)
-        XCTAssert(fetcher is MBNetworkFetcher)
+        XCTAssert(fetcher is MaestraNetworkFetcher)
     }
 
     func testInAppConfigurationDataFacadeIsRegistered() {
@@ -64,7 +64,7 @@ class DIMainModuleReplaceableTests: XCTestCase {
     func testSessionManagerIsRegistered() {
         let manager: SessionManager? = DI.inject(SessionManager.self)
         XCTAssertNotNil(manager)
-        XCTAssert(manager is MBSessionManager)
+        XCTAssert(manager is MaestraSessionManager)
     }
 
     func testSDKLogsManagerIsRegistered() {

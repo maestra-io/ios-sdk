@@ -20,7 +20,7 @@ struct TitleDescrptionView: View {
                     .font(.system(size: 9))
                     .padding(.bottom, 2)
                     .lineLimit(1)
-                    .foregroundStyle(.mbText)
+                    .foregroundStyle(.maestraText)
                 Text(message)
                     .font(.system(size: 13))
                     .contextMenu {
@@ -31,7 +31,7 @@ struct TitleDescrptionView: View {
                         }
                     }
                     .lineLimit(1)
-                    .foregroundStyle(.mbText)
+                    .foregroundStyle(.maestraText)
             }
             Spacer()
         }
@@ -47,11 +47,11 @@ struct SDKDataView: View {
             RoundedRectangle(cornerRadius: 20)
                 .frame(width: 350)
                 .frame(height: 190)
-                .foregroundColor(.mbView)
+                .foregroundColor(.maestraView)
             VStack {
                 HStack {
                     Text("Data from SDK:")
-                        .foregroundStyle(.mbText)
+                        .foregroundStyle(.maestraText)
                         .padding(.leading, -1)
                         .padding(.bottom, 5)
                     Spacer()

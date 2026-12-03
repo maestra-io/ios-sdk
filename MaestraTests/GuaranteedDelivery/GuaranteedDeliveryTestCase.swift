@@ -170,7 +170,7 @@ class GuaranteedDeliveryTestCase: XCTestCase {
     func testFailureAndRetryScheduleByTimer() throws {
         let fetcher = MockFailureNetworkFetcher()
         let fakeDB  = RetryByTimerScriptedDatabaseRepository()
-        let eventRepo = MBEventRepository(
+        let eventRepo = MaestraEventRepository(
             fetcher: fetcher,
             persistenceStorage: DI.injectOrFail(PersistenceStorage.self)
         )

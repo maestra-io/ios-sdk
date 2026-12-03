@@ -17,7 +17,7 @@ public class MaestraLoggerCoreDataManager {
         config: .default,
         loader: LoggerDatabaseLoader(LoggerDatabaseLoaderConfig(
             modelName: Constants.model,
-            applicationGroupId: MBLoggerUtilitiesFetcher().applicationGroupIdentifier,
+            applicationGroupId: MaestraLoggerUtilitiesFetcher().applicationGroupIdentifier,
             storeURL: nil,
             descriptions: nil
         ))
@@ -44,7 +44,7 @@ public class MaestraLoggerCoreDataManager {
     
     private enum Constants {
         static let model = "CDLogMessage"
-        static let backgroundTaskName = "MB-BackgroundTask-writeLogsToCoreData-whenApplicationDidEnterBackground"
+        static let backgroundTaskName = "Maestra-BackgroundTask-writeLogsToCoreData-whenApplicationDidEnterBackground"
         static let loggerQueueLabel = "com.Maestra.loggerManager"
     }
     

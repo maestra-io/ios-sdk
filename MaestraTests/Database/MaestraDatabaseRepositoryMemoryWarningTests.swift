@@ -1,5 +1,5 @@
 //
-//  MBDatabaseRepositoryMemoryWarningTests.swift
+//  MaestraDatabaseRepositoryMemoryWarningTests.swift
 //  MaestraTests
 //
 //  Created by Sergei Semko on 9/25/25.
@@ -11,7 +11,7 @@ import CoreData
 import UIKit
 @testable import Maestra
 
-final class MBDatabaseRepositoryMemoryWarningTests: XCTestCase {
+final class MaestraDatabaseRepositoryMemoryWarningTests: XCTestCase {
     
     var eventGenerator: EventGenerator!
     var dbLoader: DatabaseLoaderProtocol!
@@ -30,7 +30,7 @@ final class MBDatabaseRepositoryMemoryWarningTests: XCTestCase {
 
     func test_InMemory_PrunesAll_OnMemoryWarning() throws {
         let container = try dbLoader.makeInMemoryContainer()
-        let databaseRepository = try MBDatabaseRepository(persistentContainer: container)
+        let databaseRepository = try MaestraDatabaseRepository(persistentContainer: container)
 
         let events = eventGenerator.generateEvents(count: 50)
         try events.forEach { try databaseRepository.create(event: $0) }
@@ -51,7 +51,7 @@ final class MBDatabaseRepositoryMemoryWarningTests: XCTestCase {
 
     func test_SQLite_IgnoresMemoryWarning() throws {
         let container = try dbLoader.loadPersistentContainer()
-        let databaseRepository = try MBDatabaseRepository(persistentContainer: container)
+        let databaseRepository = try MaestraDatabaseRepository(persistentContainer: container)
 
         let events = eventGenerator.generateEvents(count: 20)
         try events.forEach { try databaseRepository.create(event: $0) }
@@ -74,7 +74,7 @@ final class MBDatabaseRepositoryMemoryWarningTests: XCTestCase {
 
     func test_InMemory_PruneIsIdempotent_WhenWarningsBurst() throws {
         let container = try dbLoader.makeInMemoryContainer()
-        let databaseRepository = try MBDatabaseRepository(persistentContainer: container)
+        let databaseRepository = try MaestraDatabaseRepository(persistentContainer: container)
 
         let events = eventGenerator.generateEvents(count: 30)
         try events.forEach { try databaseRepository.create(event: $0) }

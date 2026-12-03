@@ -17,6 +17,9 @@ final class AppGroupResolverTests {
     private var current: String { AppGroupResolver.prefix + bundleId }
     private var legacy: String { "group.previous.\(bundleId)" }
 
+    /// Key as SDK versions up to 3.0 stored it.
+    private func legacyKey(_ name: String) -> String { StorageNameMigration.legacyKeyPrefix + name }
+
     deinit {
         try? FileManager.default.removeItem(at: root)
         for id in [current, legacy] {
@@ -110,13 +113,13 @@ final class AppGroupResolverTests {
     @Test("An install migrated by 3.0.0 (old marker name) is not copied again")
     func respectsPreviousMarker() throws {
         let old = try #require(UserDefaults(suiteName: legacy))
-        old.set("legacy-uuid", forKey: "MBPersistenceStorage-deviceUUID")
+        old.set("legacy-uuid", forKey: legacyKey("deviceUUID"))
         let new = try #require(UserDefaults(suiteName: current))
         new.set(true, forKey: AppGroupResolver.previousMigrationMarkerKey)
 
         _ = AppGroupResolver.identifier(forHostBundleId: bundleId, environment: environment(available: [current, legacy]))
 
-        #expect(new.object(forKey: "MBPersistenceStorage-deviceUUID") == nil)
+        #expect(new.object(forKey: legacyKey("deviceUUID")) == nil)
     }
 
     @Test("Returns nil when neither group is available")
@@ -126,8 +129,8 @@ final class AppGroupResolverTests {
 
     @Test("Copies legacy UserDefaults and the event-queue store into the new group exactly once")
     func migratesOnce() throws {
-        let deviceUUIDKey = "MBPersistenceStorage-deviceUUID"
-        let installKey = "MBPersistenceStorage-installationData"
+        let deviceUUIDKey = legacyKey("deviceUUID")
+        let installKey = legacyKey("installationData")
         let old = try #require(UserDefaults(suiteName: legacy))
         old.set("legacy-uuid", forKey: deviceUUIDKey)
         old.set("01.01.2026 10:00:00", forKey: installKey)
@@ -156,8 +159,8 @@ final class AppGroupResolverTests {
 
     @Test("Never overwrites values or files already present in the new group")
     func keepsExistingData() throws {
-        let deviceUUIDKey = "MBPersistenceStorage-deviceUUID"
-        let apnsKey = "MBPersistenceStorage-apnsToken"
+        let deviceUUIDKey = legacyKey("deviceUUID")
+        let apnsKey = legacyKey("apnsToken")
         let old = try #require(UserDefaults(suiteName: legacy))
         old.set("legacy-uuid", forKey: deviceUUIDKey)
         old.set("legacy-token", forKey: apnsKey)

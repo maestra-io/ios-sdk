@@ -1,5 +1,5 @@
 //
-//  MBDatabaseRepository.swift
+//  MaestraDatabaseRepository.swift
 //  Maestra
 //
 //  Created by Maksim Kazachkov on 04.02.2021.
@@ -11,7 +11,7 @@ import UIKit.UIApplication
 import CoreData
 import MaestraLogger
 
-class MBDatabaseRepository: DatabaseRepositoryProtocol {
+class MaestraDatabaseRepository: DatabaseRepositoryProtocol {
     
     // MARK: DatabaseRepository properties - lifecycle / limits
 
@@ -78,7 +78,7 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
         ) { [weak self] _ in
             self?.handleMemoryWarning()
         }
-        Logger.common(message: "[MBDBRepo] Memory warning observer is active (in-memory store).", level: .info, category: .database)
+        Logger.common(message: "[MaestraDBRepo] Memory warning observer is active (in-memory store).", level: .info, category: .database)
     }
     
     private func handleMemoryWarning() {
@@ -104,13 +104,13 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
                 DispatchQueue.main.async { self.onObjectsDidChange?() }
 
                 Logger.common(
-                    message: "[MBDBRepo] Aggressive prune on memory warning: removed \(objects.count) events (in-memory).",
+                    message: "[MaestraDBRepo] Aggressive prune on memory warning: removed \(objects.count) events (in-memory).",
                     level: .info,
                     category: .database
                 )
             } catch {
                 Logger.common(
-                    message: "[MBDBRepo] Aggressive prune failed on memory warning: \(error)",
+                    message: "[MaestraDBRepo] Aggressive prune failed on memory warning: \(error)",
                     level: .error,
                     category: .database
                 )
@@ -121,13 +121,13 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
     
     private func read(by transactionId: String) throws -> CDEvent? {
         try context.executePerformAndWait {
-            Logger.common(message: "[MBDBRepo] Reading event with transactionId: \(transactionId)", level: .info, category: .database)
+            Logger.common(message: "[MaestraDBRepo] Reading event with transactionId: \(transactionId)", level: .info, category: .database)
             let request: NSFetchRequest<CDEvent> = CDEvent.fetchRequest(by: transactionId)
             guard let entity = try findEvent(by: request) else {
-                Logger.common(message: "[MBDBRepo] Unable to find event with transactionId: \(transactionId)", level: .error, category: .database)
+                Logger.common(message: "[MaestraDBRepo] Unable to find event with transactionId: \(transactionId)", level: .error, category: .database)
                 return nil
             }
-            Logger.common(message: "[MBDBRepo] Did read event with transactionId: \(entity.transactionId ?? "undefined")", level: .info, category: .database)
+            Logger.common(message: "[MaestraDBRepo] Did read event with transactionId: \(entity.transactionId ?? "undefined")", level: .info, category: .database)
             return entity
         }
     }
@@ -141,21 +141,21 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
         do {
             try delete(by: request, withContext: context)
         } catch {
-            Logger.common(message: "[MBDBRepo] Unable to remove elements", level: .error, category: .database)
+            Logger.common(message: "[MaestraDBRepo] Unable to remove elements", level: .error, category: .database)
         }
     }
 
     private func delete(by request: NSFetchRequest<CDEvent>, withContext context: NSManagedObjectContext) throws {
         try context.executePerformAndWait {
-            Logger.common(message: "[MBDBRepo] Finding elements to remove", level: .info, category: .database)
+            Logger.common(message: "[MaestraDBRepo] Finding elements to remove", level: .info, category: .database)
 
             let events = try context.fetch(request)
             guard !events.isEmpty else {
-                Logger.common(message: "[MBDBRepo] Elements to remove not found", level: .info, category: .database)
+                Logger.common(message: "[MaestraDBRepo] Elements to remove not found", level: .info, category: .database)
                 return
             }
             events.forEach {
-                Logger.common(message: "[MBDBRepo] Remove element `\(String(describing: $0.type))` with transactionId: \(String(describing: $0.transactionId)) and timestamp: \(Date(timeIntervalSince1970: $0.timestamp))",
+                Logger.common(message: "[MaestraDBRepo] Remove element `\(String(describing: $0.type))` with transactionId: \(String(describing: $0.transactionId)) and timestamp: \(Date(timeIntervalSince1970: $0.timestamp))",
                               level: .info, category: .database)
                 context.delete($0)
             }
@@ -179,7 +179,7 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
             entity.timestamp = event.enqueueTimeStamp
             entity.type = event.type.rawValue
             entity.body = event.body
-            Logger.common(message: "[MBDBRepo] Creating event `\(event.type.rawValue)` with transactionId: \(event.transactionId)", level: .info, category: .database)
+            Logger.common(message: "[MaestraDBRepo] Creating event `\(event.type.rawValue)` with transactionId: \(event.transactionId)", level: .info, category: .database)
             try saveEvent(withContext: context)
         }
     }
@@ -191,10 +191,10 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
 
     func update(event: Event) throws {
         try context.executePerformAndWait {
-            Logger.common(message: "[MBDBRepo] Updating event \(event.type.rawValue) with transactionId: \(event.transactionId)", level: .info, category: .database)
+            Logger.common(message: "[MaestraDBRepo] Updating event \(event.type.rawValue) with transactionId: \(event.transactionId)", level: .info, category: .database)
             let request: NSFetchRequest<CDEvent> = CDEvent.fetchRequest(by: event.transactionId)
             guard let entity = try findEvent(by: request) else {
-                Logger.common(message: "[MBDBRepo] Unable to find event `\(event.type.rawValue)` with transactionId: \(event.transactionId)", level: .error, category: .database)
+                Logger.common(message: "[MaestraDBRepo] Unable to find event `\(event.type.rawValue)` with transactionId: \(event.transactionId)", level: .error, category: .database)
                 return
             }
             entity.retryTimestamp = Date().timeIntervalSince1970
@@ -204,10 +204,10 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
 
     func delete(event: Event) throws {
         try context.executePerformAndWait {
-            Logger.common(message: "[MBDBRepo] Deleting event `\(event.type.rawValue)` with transactionId: \(event.transactionId)", level: .info, category: .database)
+            Logger.common(message: "[MaestraDBRepo] Deleting event `\(event.type.rawValue)` with transactionId: \(event.transactionId)", level: .info, category: .database)
             let request = CDEvent.fetchRequest(by: event.transactionId)
             guard let entity = try findEvent(by: request) else {
-                Logger.common(message: "[MBDBRepo] Unable to find event `\(event.type.rawValue)` with transactionId: \(event.transactionId)", level: .error, category: .database)
+                Logger.common(message: "[MaestraDBRepo] Unable to find event `\(event.type.rawValue)` with transactionId: \(event.transactionId)", level: .error, category: .database)
                 return
             }
             context.delete(entity)
@@ -223,13 +223,13 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
             request.fetchLimit = fetchLimit
             let events = try context.fetch(request)
             guard !events.isEmpty else {
-                Logger.common(message: "[MBDBRepo] Unable to find events", level: .info, category: .delivery)
+                Logger.common(message: "[MaestraDBRepo] Unable to find events", level: .info, category: .delivery)
                 return []
             }
-            Logger.common(message: "[MBDBRepo] Did query events count `\(events.count)` with fetchLimit `\(fetchLimit)`", level: .info, category: .database)
+            Logger.common(message: "[MaestraDBRepo] Did query events count `\(events.count)` with fetchLimit `\(fetchLimit)`", level: .info, category: .database)
             return events.compactMap {
                 let event = Event($0)
-                Logger.common(message: "[MBDBRepo] Event `\(String(describing: event?.type.rawValue ?? "null"))` with transactionId: \(String(describing: event?.transactionId ?? "null"))",
+                Logger.common(message: "[MaestraDBRepo] Event `\(String(describing: event?.type.rawValue ?? "null"))` with transactionId: \(String(describing: event?.transactionId ?? "null"))",
                               level: .info, category: .database)
                 return event
             }
@@ -250,13 +250,13 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
         let context = persistentContainer.newBackgroundContext()
         let request: NSFetchRequest<CDEvent> = CDEvent.deprecatedEventsFetchRequest(lifeLimitDate: lifeLimitDate)
         return try context.executePerformAndWait {
-            Logger.common(message: "[MBDBRepo] Counting deprecated elements", level: .info, category: .database)
+            Logger.common(message: "[MaestraDBRepo] Counting deprecated elements", level: .info, category: .database)
             do {
                 let count = try context.count(for: request)
-                Logger.common(message: "[MBDBRepo] Deprecated Events did count: \(count)", level: .info, category: .database)
+                Logger.common(message: "[MaestraDBRepo] Deprecated Events did count: \(count)", level: .info, category: .database)
                 return count
             } catch {
-                Logger.common(message: "[MBDBRepo] Counting events failed with error: \(error.localizedDescription)", level: .error, category: .database)
+                Logger.common(message: "[MaestraDBRepo] Counting events failed with error: \(error.localizedDescription)", level: .error, category: .database)
                 throw error
             }
         }
@@ -308,7 +308,7 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
                 cleanUp(count: count)
                 return count
             } catch {
-                Logger.common(message: "[MBDBRepo] Counting events failed with error: \(error.localizedDescription)", level: .error, category: .database)
+                Logger.common(message: "[MaestraDBRepo] Counting events failed with error: \(error.localizedDescription)", level: .error, category: .database)
                 throw error
             }
         }
@@ -317,7 +317,7 @@ class MBDatabaseRepository: DatabaseRepositoryProtocol {
 
 // MARK: - ManagedObjectContext save processing
 
-private extension MBDatabaseRepository {
+private extension MaestraDatabaseRepository {
 
     func saveEvent(withContext context: NSManagedObjectContext) throws {
         guard context.hasChanges else { return }
@@ -332,11 +332,11 @@ private extension MBDatabaseRepository {
         } catch {
             switch error {
             case let error as NSError where error.domain == NSSQLiteErrorDomain && error.code == 13:
-                Logger.common(message: "[MBDBRepo] Context did save failed with SQLite Database out of space error: \(error)", level: .error, category: .database)
+                Logger.common(message: "[MaestraDBRepo] Context did save failed with SQLite Database out of space error: \(error)", level: .error, category: .database)
                 fallthrough
             default:
                 context.rollback()
-                Logger.common(message: "[MBDBRepo] Context did save failed with error: \(error)", level: .error, category: .database)
+                Logger.common(message: "[MaestraDBRepo] Context did save failed with error: \(error)", level: .error, category: .database)
             }
             throw error
         }

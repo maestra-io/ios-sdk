@@ -1,5 +1,5 @@
 //
-//  MBPermissionProvider.swift
+//  MaestraPermissionProvider.swift
 //  Maestra
 //
 //  Created by Sergei Semko on 2/9/26.
@@ -24,7 +24,7 @@ private enum DetailsKey {
     static let limited = "limited"
 }
 
-final class MBPermissionProvider: PermissionProvider {
+final class MaestraPermissionProvider: PermissionProvider {
 
     private let notificationStatus: UNAuthorizationStatusProviding
 

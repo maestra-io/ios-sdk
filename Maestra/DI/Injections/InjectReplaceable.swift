@@ -10,7 +10,7 @@ import Foundation
 import UIKit
 @_spi(Internal) import MaestraLogger
 
-extension MBContainer {
+extension MaestraContainer {
     func registerReplaceableUtilities() -> Self {
         register(UUIDDebugService.self) {
             PasteboardUUIDDebugService(
@@ -36,16 +36,16 @@ extension MBContainer {
             StorageNameMigration.renameKeys(in: .standard)
 
             guard !appGroup.isEmpty else {
-                return MBPersistenceStorage(defaults: .standard)
+                return MaestraPersistenceStorage(defaults: .standard)
             }
 
             guard let defaults = UserDefaults(suiteName: appGroup) else {
                 Logger.common(message: "[PersistenceStorage] UserDefaults(suiteName: \(appGroup)) failed; using .standard.", level: .fault, category: .general)
-                return MBPersistenceStorage(defaults: .standard)
+                return MaestraPersistenceStorage(defaults: .standard)
             }
 
             StorageNameMigration.renameKeys(in: defaults)
-            return MBPersistenceStorage(defaults: defaults)
+            return MaestraPersistenceStorage(defaults: defaults)
         }
 
         register(WebViewLocalStateStorageProtocol.self, scope: .transient) {
@@ -72,9 +72,9 @@ extension MBContainer {
 
             do {
                 let container = try loader.loadPersistentContainer()
-                return try MBDatabaseRepository(persistentContainer: container)
+                return try MaestraDatabaseRepository(persistentContainer: container)
             } catch {
-                assertionFailure("Failed to create MBDatabaseRepository: \(error)")
+                assertionFailure("Failed to create MaestraDatabaseRepository: \(error)")
                 return NoopDatabaseRepository()
             }
         }
@@ -88,7 +88,7 @@ extension MBContainer {
         register(NetworkFetcher.self) {
             let utilitiesFetcher = DI.injectOrFail(UtilitiesFetcher.self)
             let persistenceStorage = DI.injectOrFail(PersistenceStorage.self)
-            return MBNetworkFetcher(utilitiesFetcher: utilitiesFetcher, persistenceStorage: persistenceStorage)
+            return MaestraNetworkFetcher(utilitiesFetcher: utilitiesFetcher, persistenceStorage: persistenceStorage)
         }
 
         register(InAppConfigurationDataFacadeProtocol.self, scope: .transient) {
@@ -107,7 +107,7 @@ extension MBContainer {
 
         register(SessionManager.self) {
             let trackVisitManager = DI.injectOrFail(TrackVisitManagerProtocol.self)
-            return MBSessionManager(trackVisitManager: trackVisitManager)
+            return MaestraSessionManager(trackVisitManager: trackVisitManager)
         }
 
         register(SDKLogsManagerProtocol.self, scope: .transient) {

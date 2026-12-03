@@ -12,11 +12,11 @@ import SwiftData
 @Model
 public final class Item {
     public var timestamp: Date
-    public var mbPushNotification: PushNotification
+    public var maestraPushNotification: PushNotification
 
     public init(timestamp: Date, pushNotification: PushNotification) {
         self.timestamp = timestamp
-        self.mbPushNotification = pushNotification
+        self.maestraPushNotification = pushNotification
     }
 }
 

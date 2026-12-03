@@ -1,5 +1,5 @@
 //
-//  MBContainer.swift
+//  MaestraContainer.swift
 //  Maestra
 //
 //  Created by vailence on 21.06.2024.
@@ -13,7 +13,7 @@ enum ObjectScope {
     case container
 }
 
-class MBContainer {
+class MaestraContainer {
     private var factories: [String: (ObjectScope, () -> Any)] = [:]
     private var singletons: [String: Any] = [:]
     private let lock = NSRecursiveLock()

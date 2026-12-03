@@ -1,5 +1,5 @@
 //
-//  MBLoggerUtilitiesFetcherTests.swift
+//  MaestraLoggerUtilitiesFetcherTests.swift
 //  MaestraLoggerTests
 //
 //  Copyright © 2026 Maestra. All rights reserved.
@@ -9,12 +9,12 @@ import Testing
 import Foundation
 @testable import MaestraLogger
 
-@Suite("MBLoggerUtilitiesFetcher App Group resolution")
-struct MBLoggerUtilitiesFetcherTests {
+@Suite("MaestraLoggerUtilitiesFetcher App Group resolution")
+struct MaestraLoggerUtilitiesFetcherTests {
 
     @Test
     func resolvesWithoutTrapping() {
-        let id = MBLoggerUtilitiesFetcher().applicationGroupIdentifier
+        let id = MaestraLoggerUtilitiesFetcher().applicationGroupIdentifier
         if let id {
             #expect(id.hasPrefix(AppGroupResolver.prefix) || AppGroupResolver.isLegacy(id))
         }

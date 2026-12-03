@@ -15,7 +15,7 @@ import SDKVersionProvider
 #endif
 import MaestraLogger
 
-class MBUtilitiesFetcher: UtilitiesFetcher {
+class MaestraUtilitiesFetcher: UtilitiesFetcher {
 
     private let appBundle: Bundle = {
         var bundle: Bundle = .main
@@ -31,7 +31,7 @@ class MBUtilitiesFetcher: UtilitiesFetcher {
 
     var applicationGroupIdentifier: String {
         guard let hostApplicationName = hostApplicationName else {
-            Logger.common(message: "[MBUtilitiesFetcher] Host application bundle identifier is unavailable", level: .fault, category: .general)
+            Logger.common(message: "[MaestraUtilitiesFetcher] Host application bundle identifier is unavailable", level: .fault, category: .general)
             return ""
         }
         let identifier = AppGroupResolver.prefix + hostApplicationName
@@ -75,17 +75,17 @@ class MBUtilitiesFetcher: UtilitiesFetcher {
 
     func getDeviceUUID(completion: @escaping (String) -> Void) {
         if let uuid = IDFAFetcher().fetch() {
-            Logger.common(message: "[MBUtilitiesFetcher] IDFAFetcher uuid:\(uuid.uuidString)", level: .default, category: .general)
+            Logger.common(message: "[MaestraUtilitiesFetcher] IDFAFetcher uuid:\(uuid.uuidString)", level: .default, category: .general)
             completion(uuid.uuidString)
         } else {
             IDFVFetcher().fetch(tryCount: 3) { uuid in
                 if let uuid = uuid {
-                    Logger.common(message: "[MBUtilitiesFetcher] IDFVFetcher uuid:\(uuid.uuidString)", level: .default, category: .general)
+                    Logger.common(message: "[MaestraUtilitiesFetcher] IDFVFetcher uuid:\(uuid.uuidString)", level: .default, category: .general)
                     completion(uuid.uuidString)
                 } else {
                     let uuid = UUID()
                     completion(uuid.uuidString)
-                    Logger.common(message: "[MBUtilitiesFetcher] Generated uuid:\(uuid.uuidString)", level: .default, category: .general)
+                    Logger.common(message: "[MaestraUtilitiesFetcher] Generated uuid:\(uuid.uuidString)", level: .default, category: .general)
                 }
             }
         }

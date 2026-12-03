@@ -10,7 +10,7 @@ import Foundation
 import Testing
 @testable import Maestra
 
-@Suite("MaestraConfiguration", .tags(.mbConfiguration))
+@Suite("MaestraConfiguration", .tags(.maestraConfiguration))
 struct MaestraConfigurationTests {
 
     private let domain = "api.maestra.io"

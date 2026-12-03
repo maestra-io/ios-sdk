@@ -8,7 +8,7 @@
 
 import Foundation
 
-class MBLoggerUtilitiesFetcher {
+class MaestraLoggerUtilitiesFetcher {
 
     let appBundle: Bundle = {
         var bundle: Bundle = .main

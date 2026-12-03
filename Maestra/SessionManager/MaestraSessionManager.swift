@@ -9,7 +9,7 @@
 import UIKit
 import MaestraLogger
 
-final class MBSessionManager {
+final class MaestraSessionManager {
 
     var sessionHandler: ((Bool) -> Void)?
     var isActiveNow: Bool { return isActive }
@@ -62,7 +62,7 @@ final class MBSessionManager {
 
 // MARK: - SessionManager
 
-extension MBSessionManager: SessionManager {
+extension MaestraSessionManager: SessionManager {
     func trackDirect() {
         do {
             try trackVisitManager.trackDirect()

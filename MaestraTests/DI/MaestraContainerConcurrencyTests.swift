@@ -1,5 +1,5 @@
 //
-//  MBContainerConcurrencyTests.swift
+//  MaestraContainerConcurrencyTests.swift
 //  MaestraTests
 //
 //  Created by Sergei Semko on 08.07.2026.
@@ -10,14 +10,14 @@ import Testing
 import Foundation
 @testable import Maestra
 
-@Suite("MBContainer thread safety", .tags(.dependencyInjection))
-struct MBContainerConcurrencyTests {
+@Suite("MaestraContainer thread safety", .tags(.dependencyInjection))
+struct MaestraContainerConcurrencyTests {
 
     private final class Service {}
 
     @Test
     func concurrentResolveMintsOneInstance() {
-        let container = MBContainer()
+        let container = MaestraContainer()
         let counterLock = NSLock()
         var factoryCalls = 0
 

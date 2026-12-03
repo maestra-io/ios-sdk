@@ -290,19 +290,19 @@ struct MaestraEmbeddedBlockTests {
 
     private func withTestContainer(memory: EmbeddedBlockPlaceMemoryMock, _ body: () throws -> Void) rethrows {
         let factory = EmbeddedBlockContentProviderFactoryMock(provider: EmbeddedBlockTestBed().provider)
-        let savedBuilder = MBInject.buildTestContainer
-        let savedMode = MBInject.mode
+        let savedBuilder = MaestraInject.buildTestContainer
+        let savedMode = MaestraInject.mode
         defer {
-            MBInject.buildTestContainer = savedBuilder
-            MBInject.mode = savedMode
+            MaestraInject.buildTestContainer = savedBuilder
+            MaestraInject.mode = savedMode
         }
-        MBInject.buildTestContainer = {
-            let container = MBContainer()
+        MaestraInject.buildTestContainer = {
+            let container = MaestraContainer()
             container.register(EmbeddedBlockContentProviderMaking.self) { factory }
             container.register(EmbeddedBlockPlaceRemembering.self) { memory }
             return container
         }
-        MBInject.mode = .test
+        MaestraInject.mode = .test
 
         try body()
     }

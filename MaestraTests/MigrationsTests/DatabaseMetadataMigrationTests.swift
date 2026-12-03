@@ -54,7 +54,7 @@ final class DatabaseMetadataMigrationTests: XCTestCase {
                                     file: StaticString = #file, line: UInt = #line) {
         let modelName = Constants.Database.mombName
         let modelURLs = [
-            Bundle(for: MBDatabaseRepository.self).url(forResource: modelName, withExtension: "momd"),
+            Bundle(for: MaestraDatabaseRepository.self).url(forResource: modelName, withExtension: "momd"),
             Bundle.main.url(forResource: modelName, withExtension: "momd")
         ].compactMap { $0 }
         guard

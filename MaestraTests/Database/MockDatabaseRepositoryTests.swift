@@ -95,12 +95,12 @@ final class MockDatabaseRepositoryTests: XCTestCase {
     func testProductionRepositoryUsesSQLiteStore() throws {
         let loader = DI.injectOrFail(DatabaseLoaderProtocol.self)
         let sqlContainer = try loader.loadPersistentContainer()
-        let prodRepo = try MBDatabaseRepository(persistentContainer: sqlContainer)
+        let prodRepo = try MaestraDatabaseRepository(persistentContainer: sqlContainer)
         
         let types = prodRepo.persistentContainer.persistentStoreDescriptions.map(\.type)
         
         XCTAssertEqual(types.count, 1)
         XCTAssertEqual(types.first, NSSQLiteStoreType,
-                       "MBDatabaseRepository(persistentContainer:) should use SQLite store by default")
+                       "MaestraDatabaseRepository(persistentContainer:) should use SQLite store by default")
     }
 }

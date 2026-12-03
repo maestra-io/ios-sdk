@@ -8,7 +8,7 @@
 
 import Foundation
 
-extension MBContainer {
+extension MaestraContainer {
     func registerEmbeddedBlocks() -> Self {
         register(EmbeddedBlockResolving.self) {
             EmbeddedBlockResolver()

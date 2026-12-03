@@ -11,10 +11,10 @@ import MaestraLogger
 
 final class DateFormatMigration: MigrationProtocol {
 
-    private let defaults = MBPersistenceStorage.defaults
+    private let defaults = MaestraPersistenceStorage.defaults
 
     private let dateKeys: [String] = {
-        let keys: [MBPersistenceStorage.UserDefaultsWrapper<Any>.Key] = [
+        let keys: [MaestraPersistenceStorage.UserDefaultsWrapper<Any>.Key] = [
             .installationData,
             .firstInitializationDateTime,
             .apnsTokenSaveDate,
