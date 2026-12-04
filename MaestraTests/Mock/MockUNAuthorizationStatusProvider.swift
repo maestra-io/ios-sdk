@@ -41,3 +41,38 @@ final class CyclicUNAuthorizationStatusProvider: UNAuthorizationStatusProviding 
         result(granted.contains(current))
     }
 }
+
+// The real provider asks the system for camera, microphone, photo and location status synchronously on main,
+// and the first ask in a process waits for those services to answer. On CI that wait reached a minute and timed
+// out the first test whose page reported ready, so tests answer without the system.
+final class MockPermissionProvider: PermissionProvider {
+
+    private let notificationStatus: UNAuthorizationStatusProviding
+
+    init(notificationStatus: UNAuthorizationStatusProviding) {
+        self.notificationStatus = notificationStatus
+    }
+
+    func getCameraPermissionStatus() -> PermissionStatus {
+        PermissionStatus(status: .notDetermined)
+    }
+
+    func getMicrophonePermissionStatus() -> PermissionStatus {
+        PermissionStatus(status: .notDetermined)
+    }
+
+    func getPhotoLibraryPermissionStatus() -> PermissionStatus {
+        PermissionStatus(status: .notDetermined)
+    }
+
+    func getLocationPermissionStatus() -> PermissionStatus {
+        PermissionStatus(status: .notDetermined)
+    }
+
+    func getGrantedPermissions(_ completion: @escaping ([String: PermissionStatus]) -> Void) {
+        notificationStatus.getStatus { isGranted in
+            let granted = isGranted ? ["notifications": PermissionStatus(status: .granted)] : [:]
+            DispatchQueue.main.async { completion(granted) }
+        }
+    }
+}
