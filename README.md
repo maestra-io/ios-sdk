@@ -24,7 +24,7 @@ Follow the installation process detailed [here](https://developers.maestra.io/do
 
 ### Installation (CocoaPods)
 
-Coming soon.
+CocoaPods stays on 3.0.0; 3.1.0 and later are distributed via Swift Package Manager only.
 
 ### Migrating from CocoaPods to SPM
 

@@ -46,10 +46,7 @@ let package = Package(
         ),
         .target(
             name: "MaestraLogger",
-            path: "MaestraLogger",
-            resources: [
-                .process("PrivacyInfo.xcprivacy")
-            ]
+            path: "MaestraLogger"
         )
     ]
 )

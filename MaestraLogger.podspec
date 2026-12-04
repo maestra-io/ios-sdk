@@ -11,7 +11,7 @@ Pod::Spec.new do |spec|
   spec.source_files  = "MaestraLogger/**/*.{swift}", "SDKVersionProvider/**/*.{swift}"
   spec.exclude_files = "Classes/Exclude"
   spec.resource_bundles = { 
-   'MaestraLogger' => ["MaestraLogger/**/*.xcdatamodeld", 'MaestraLogger/**/*.xcprivacy']
+   'MaestraLogger' => ["MaestraLogger/**/*.xcdatamodeld"]
   } 
   spec.swift_version = "5"
 
