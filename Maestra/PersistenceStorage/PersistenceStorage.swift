@@ -27,7 +27,7 @@ protocol PersistenceStorage: AnyObject {
 
     var deprecatedEventsRemoveDate: Date? { get set }
 
-    var configuration: MBConfiguration? { get set }
+    var configuration: MaestraConfiguration? { get set }
 
     var isNotificationsEnabled: Bool? { get set }
 

@@ -22,7 +22,7 @@ final class RemoveBackgroundTaskDataMigrationTests: XCTestCase {
         super.setUp()
         userDefaults = UserDefaults(suiteName: userDefaultsSuiteName)!
         userDefaults.removePersistentDomain(forName: userDefaultsSuiteName)
-        MBPersistenceStorage.defaults = userDefaults
+        MaestraPersistenceStorage.defaults = userDefaults
         
         removeStrayPlist()
         

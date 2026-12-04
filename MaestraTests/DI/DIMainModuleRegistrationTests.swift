@@ -13,7 +13,7 @@ final class DIMainModuleRegistrationTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        MBInject.mode = .standard
+        MaestraInject.mode = .standard
     }
 
     func testCoreControllerIsRegistered() {

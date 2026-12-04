@@ -8,7 +8,7 @@
 
 import Foundation
 
-extension MBContainer {
+extension MaestraContainer {
     func registerInappTools() -> Self {
         register(LayerActionFilterProtocol.self) {
             LayerActionFilterService()

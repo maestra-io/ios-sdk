@@ -16,7 +16,7 @@ struct MainView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color.mbBackground.ignoresSafeArea()
+                Color.maestraBackground.ignoresSafeArea()
                 VStack(spacing: 32) {
                     ButtonsView(viewModel: viewModel)
                     SDKDataView(viewModel: viewModel)
@@ -24,14 +24,14 @@ struct MainView: View {
                         RoundedRectangle(cornerRadius: 20)
                             .frame(maxWidth: 350)
                             .frame(maxHeight: 110)
-                            .foregroundColor(.mbView)
+                            .foregroundColor(.maestraView)
                         NavigationLink("Open Notification Center") {
                             NotificationCenterView(viewModel: NotificationCenterViewModel())
                                 .modelContainer(SwiftDataManager.shared.container)
                         }
                         .frame(maxWidth: 250)
                         .frame(maxHeight: 50)
-                        .background(Color.mbGreen)
+                        .background(Color.maestraGreen)
                         .cornerRadius(16)
                         .tint(.black)
                     }

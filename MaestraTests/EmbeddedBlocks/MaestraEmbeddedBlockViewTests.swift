@@ -1371,19 +1371,19 @@ struct MaestraEmbeddedBlockViewTests {
         let bed = EmbeddedBlockTestBed()
         let factory = EmbeddedBlockContentProviderFactoryMock(provider: bed.provider)
         let memory = EmbeddedBlockPlaceMemoryMock()
-        let savedBuilder = MBInject.buildTestContainer
-        let savedMode = MBInject.mode
+        let savedBuilder = MaestraInject.buildTestContainer
+        let savedMode = MaestraInject.mode
         defer {
-            MBInject.buildTestContainer = savedBuilder
-            MBInject.mode = savedMode
+            MaestraInject.buildTestContainer = savedBuilder
+            MaestraInject.mode = savedMode
         }
-        MBInject.buildTestContainer = {
-            let container = MBContainer()
+        MaestraInject.buildTestContainer = {
+            let container = MaestraContainer()
             container.register(EmbeddedBlockContentProviderMaking.self) { factory }
             container.register(EmbeddedBlockPlaceRemembering.self) { memory }
             return container
         }
-        MBInject.mode = .test
+        MaestraInject.mode = .test
 
         let view = MaestraEmbeddedBlockView(placeSystemName: given, height: 120, loadingStrategy: .placeholder)
 

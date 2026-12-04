@@ -22,10 +22,10 @@ struct LoggerPersistenceInternalsTests {
     }
 
     #if DEBUG
-    @Test("MBLoggerCoreDataManager debug introspection hooks are wired")
+    @Test("MaestraLoggerCoreDataManager debug introspection hooks are wired")
     func debugIntrospection() {
-        let manager = MBLoggerCoreDataManager.makeIsolated()
-        MBLoggerCoreDataManager.waitUntilReady(manager)
+        let manager = MaestraLoggerCoreDataManager.makeIsolated()
+        MaestraLoggerCoreDataManager.waitUntilReady(manager)
 
         #expect(manager.debugStorageState == .enabled)
         #expect(manager.debugLogBufferCount == 0)
@@ -44,7 +44,7 @@ struct LoggerPersistenceInternalsTests {
         #expect(manager.debugContext === originalContext)
 
         manager.debugWriteBufferToCD()
-        MBLoggerCoreDataManager.drainQueue(manager)
+        MaestraLoggerCoreDataManager.drainQueue(manager)
     }
     #endif
 }

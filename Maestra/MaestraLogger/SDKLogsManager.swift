@@ -69,9 +69,9 @@ class SDKLogsManager: SDKLogsManagerProtocol {
     }
 
     func getBody(from: Date, to: Date, requestID: String) throws -> SDKLogsRequest {
-        let firstLog = try MBLoggerCoreDataManager.shared.getFirstLog()
-        let lastLog = try MBLoggerCoreDataManager.shared.getLastLog()
-        let fetchedLogs = try MBLoggerCoreDataManager.shared.fetchPeriod(from, to)
+        let firstLog = try MaestraLoggerCoreDataManager.shared.getFirstLog()
+        let lastLog = try MaestraLoggerCoreDataManager.shared.getLastLog()
+        let fetchedLogs = try MaestraLoggerCoreDataManager.shared.fetchPeriod(from, to)
         let status = getStatus(firstLog: firstLog,
                                lastLog: lastLog,
                                logs: fetchedLogs,

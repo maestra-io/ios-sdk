@@ -80,7 +80,7 @@ struct FirstInitializationDateTimeRuntimeTests {
         #expect(storage.installationDate == nil)
         #expect(storage.firstInitializationDateTime == nil)
 
-        let configuration = try MBConfiguration(plistName: "TestConfig1")
+        let configuration = try MaestraConfiguration(plistName: "TestConfig1")
         coreController.initialization(configuration: configuration)
         await waitForInitializationFinished()
 
@@ -102,7 +102,7 @@ struct FirstInitializationDateTimeRuntimeTests {
 
     @Test("Reinitialization does not overwrite firstInitializationDateTime")
     func reinitializationDoesNotOverwrite() async throws {
-        let configuration1 = try MBConfiguration(plistName: "TestConfig1")
+        let configuration1 = try MaestraConfiguration(plistName: "TestConfig1")
         coreController.initialization(configuration: configuration1)
         await waitForInitializationFinished()
 
@@ -111,7 +111,7 @@ struct FirstInitializationDateTimeRuntimeTests {
             "firstInitializationDateTime must be set after first initialization."
         )
 
-        let configuration2 = try MBConfiguration(plistName: "TestConfig2")
+        let configuration2 = try MaestraConfiguration(plistName: "TestConfig2")
         coreController.initialization(configuration: configuration2)
         await waitForInitializationFinished()
 

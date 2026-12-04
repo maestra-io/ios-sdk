@@ -28,14 +28,14 @@ struct NotificationCenterView: View {
                     ZStack {
                         Color.clear
                         HStack {
-                            NotificationCellView(notification: item.mbPushNotification)
+                            NotificationCellView(notification: item.maestraPushNotification)
                             Spacer()
                         }
                     }
 
                     .contentShape(Rectangle())
                     .onTapGesture {
-                        viewModel.sendOperationNCPushOpen(notification: item.mbPushNotification)
+                        viewModel.sendOperationNCPushOpen(notification: item.maestraPushNotification)
                         if let errorMessage = viewModel.errorMessage {
                             alertMessage = errorMessage
                         } else {
@@ -67,7 +67,7 @@ struct NotificationCenterView: View {
             let originalOffsets = IndexSet(offsets.map { items.count - 1 - $0 })
             for index in originalOffsets {
                 let item = items[index]
-                if item.mbPushNotification.clickUrl == "https://maestra.io/" {
+                if item.maestraPushNotification.clickUrl == "https://maestra.io/" {
                     return
                 } else {
                     modelContext.delete(items[index])

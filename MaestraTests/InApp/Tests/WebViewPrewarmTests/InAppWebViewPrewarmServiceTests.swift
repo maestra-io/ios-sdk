@@ -54,7 +54,7 @@ struct InAppWebViewPrewarmServiceTests {
         self.spy = spy
 
         let storage = MockPersistenceStorage()
-        storage.configuration = try MBConfiguration(endpoint: "Test.Endpoint", domain: "api.maestra.io")
+        storage.configuration = try MaestraConfiguration(endpoint: "Test.Endpoint", domain: "api.maestra.io")
         storage.deviceUUID = "test-device-uuid"
 
         service = InAppWebViewPrewarmService(
@@ -409,7 +409,7 @@ struct InAppWebViewPrewarmServiceTests {
     @Test("Observed hosts are persisted under the configuration endpoint")
     func rememberObservedHostsPersistsUnderEndpoint() throws {
         let storage = MockPersistenceStorage()
-        storage.configuration = try MBConfiguration(endpoint: "Test.Endpoint", domain: "api.maestra.io")
+        storage.configuration = try MaestraConfiguration(endpoint: "Test.Endpoint", domain: "api.maestra.io")
         let service = InAppWebViewPrewarmService(
             persistenceStorage: storage,
             makeWebView: { SpyWebView(frame: .zero, configuration: WKWebViewConfiguration()) },
@@ -425,7 +425,7 @@ struct InAppWebViewPrewarmServiceTests {
     @Test("A content-page fetch failure degrades to preconnect-only")
     func contentFetchFailureLeavesPreconnectOnly() async throws {
         let storage = MockPersistenceStorage()
-        storage.configuration = try MBConfiguration(endpoint: "Test.Endpoint", domain: "api.maestra.io")
+        storage.configuration = try MaestraConfiguration(endpoint: "Test.Endpoint", domain: "api.maestra.io")
         let spy = SpyWebView(frame: .zero, configuration: WKWebViewConfiguration())
         let service = InAppWebViewPrewarmService(
             persistenceStorage: storage,

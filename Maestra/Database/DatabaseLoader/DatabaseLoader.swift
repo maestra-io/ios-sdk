@@ -9,7 +9,7 @@
 import Foundation
 import CoreData
 import SQLite3
-import MaestraLogger
+@_spi(Internal) import MaestraLogger
 
 class DatabaseLoader: DatabaseLoaderProtocol {
     
@@ -22,7 +22,7 @@ class DatabaseLoader: DatabaseLoaderProtocol {
     }
     
     init(persistentStoreDescriptions: [NSPersistentStoreDescription]? = nil, applicationGroupIdentifier: String? = nil) throws {
-        MBPersistentContainer.applicationGroupIdentifier = applicationGroupIdentifier
+        MaestraPersistentContainer.applicationGroupIdentifier = applicationGroupIdentifier
         
         let momdName = Constants.Database.mombName
         let modelURL: URL? = {
@@ -38,19 +38,28 @@ class DatabaseLoader: DatabaseLoaderProtocol {
         }()
         
         guard let modelURL, let model = NSManagedObjectModel(contentsOf: modelURL) else {
-            Logger.common(message: MBDatabaseError.unableCreateDatabaseModel.errorDescription, level: .error, category: .database)
-            throw MBDatabaseError.unableCreateDatabaseModel
+            Logger.common(message: MaestraDatabaseError.unableCreateDatabaseModel.errorDescription, level: .error, category: .database)
+            throw MaestraDatabaseError.unableCreateDatabaseModel
         }
         
-        let container = MBPersistentContainer(name: momdName, managedObjectModel: model)
+        let container = MaestraPersistentContainer(name: Constants.Database.storeName, managedObjectModel: model)
         if let descs = persistentStoreDescriptions {
             container.persistentStoreDescriptions = descs
+        } else {
+            // The local directory too: the store may sit there from a run without the App Group.
+            Self.storeDirectories.forEach { StorageNameMigration.renameStoreFiles(in: $0) }
         }
         
         Self.applyStandardOptions(to: container.persistentStoreDescriptions)
         self.persistentContainer = container
     }
     
+    /// Directories the event-queue store can live in: the active (App Group) one and the app-local one.
+    static var storeDirectories: [URL] {
+        let urls = [MaestraPersistentContainer.defaultDirectoryURL(), NSPersistentContainer.defaultDirectoryURL()]
+        return Array(Set(urls.map { $0.standardizedFileURL }))
+    }
+
     private static func applyStandardOptions(to descriptions: [NSPersistentStoreDescription]) {
         descriptions.forEach {
             $0.shouldAddStoreAsynchronously = false
@@ -110,7 +119,7 @@ class DatabaseLoader: DatabaseLoaderProtocol {
     
     func makeInMemoryContainer() throws -> NSPersistentContainer {
         let model = persistentContainer.managedObjectModel
-        let container = MBPersistentContainer(name: persistentContainer.name, managedObjectModel: model)
+        let container = MaestraPersistentContainer(name: persistentContainer.name, managedObjectModel: model)
 
         let description = NSPersistentStoreDescription()
         description.type = NSInMemoryStoreType
@@ -159,8 +168,8 @@ class DatabaseLoader: DatabaseLoaderProtocol {
     func destroy() throws {
         let persistentStoreURL = storeURL ?? persistentContainer.persistentStoreDescriptions.first?.url
         guard let persistentStoreURL else {
-            Logger.common(message: MBDatabaseError.persistentStoreURLNotFound.errorDescription, level: .error, category: .database)
-            throw MBDatabaseError.persistentStoreURLNotFound
+            Logger.common(message: MaestraDatabaseError.persistentStoreURLNotFound.errorDescription, level: .error, category: .database)
+            throw MaestraDatabaseError.persistentStoreURLNotFound
         }
 
         let psc = persistentContainer.persistentStoreCoordinator

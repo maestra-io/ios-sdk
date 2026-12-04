@@ -27,7 +27,7 @@ final class AppDelegate: MaestraAppDelegate {
         }
 
         do {
-            let maestraSdkConfig = try MBConfiguration(
+            let maestraSdkConfig = try MaestraConfiguration(
                 endpoint: endpoint,
                 domain: domain,
                 subscribeCustomerIfCreated: true,

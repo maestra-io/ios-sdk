@@ -18,7 +18,7 @@ struct LoggerDatabaseLoaderTests {
 
     private func tmpURL(_ name: String) -> URL {
         URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("MB-Loader-\(name)-\(UUID().uuidString).sqlite")
+            .appendingPathComponent("Maestra-Loader-\(name)-\(UUID().uuidString).sqlite")
     }
 
     private func sqliteHeader(at url: URL) -> String? {

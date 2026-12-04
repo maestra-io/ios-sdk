@@ -16,14 +16,14 @@ struct ButtonsViewline: View {
     var body: some View {
         HStack {
             Text(label)
-                .foregroundStyle(.mbText)
+                .foregroundStyle(.maestraText)
             Spacer()
             Button("Show In-App") {
                 action()
             }
             .frame(width: 120)
             .frame(height: 30)
-            .background(Color.mbGreen)
+            .background(Color.maestraGreen)
             .cornerRadius(16)
             .tint(.black)
         }
@@ -39,7 +39,7 @@ struct ButtonsView: View {
             RoundedRectangle(cornerRadius: 20)
                 .frame(width: 350)
                 .frame(height: 110)
-                .foregroundColor(.mbView)
+                .foregroundColor(.maestraView)
             VStack {
                 ButtonsViewline(label: "Async operation") {
                     viewModel.showInAppWithExecuteAsyncOperation()

@@ -37,7 +37,7 @@ final class NotificationFormatTests: XCTestCase {
         ]
 
         guard let model = NotificationFormatter.formatNotification(userInfo) else {
-            XCTFail("MBPushNotification is nil")
+            XCTFail("MaestraPushNotification is nil")
             return
         }
 
@@ -124,7 +124,7 @@ final class NotificationFormatTests: XCTestCase {
         ]
 
         guard let model = NotificationFormatter.formatNotification(userInfo) else {
-            XCTFail("MBPushNotification is nil")
+            XCTFail("MaestraPushNotification is nil")
             return
         }
 

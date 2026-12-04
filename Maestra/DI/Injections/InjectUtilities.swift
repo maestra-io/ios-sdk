@@ -8,10 +8,10 @@
 
 import Foundation
 
-extension MBContainer {
+extension MaestraContainer {
     func registerUtilitiesServices() -> Self {
         register(UtilitiesFetcher.self) {
-            MBUtilitiesFetcher()
+            MaestraUtilitiesFetcher()
         }
 
         register(TimerManager.self) {
@@ -69,7 +69,7 @@ extension MBContainer {
         register(EventRepository.self) {
             let networkFetcher = DI.injectOrFail(NetworkFetcher.self)
             let persistenceStorage = DI.injectOrFail(PersistenceStorage.self)
-            return MBEventRepository(fetcher: networkFetcher, persistenceStorage: persistenceStorage)
+            return MaestraEventRepository(fetcher: networkFetcher, persistenceStorage: persistenceStorage)
         }
 
         register(TrackVisitManagerProtocol.self) {
@@ -90,13 +90,13 @@ extension MBContainer {
 
         register(PermissionProvider.self) {
             let notificationStatus = DI.injectOrFail(UNAuthorizationStatusProviding.self)
-            return MBPermissionProvider(notificationStatus: notificationStatus)
+            return MaestraPermissionProvider(notificationStatus: notificationStatus)
         }
 
         register(SystemInfoProvider.self) {
             let permissionProvider = DI.injectOrFail(PermissionProvider.self)
             let utilitiesFetcher = DI.injectOrFail(UtilitiesFetcher.self)
-            return MBSystemInfoProvider(permissionProvider: permissionProvider, utilitiesFetcher: utilitiesFetcher)
+            return MaestraSystemInfoProvider(permissionProvider: permissionProvider, utilitiesFetcher: utilitiesFetcher)
         }
         
         register(FeatureToggleManager.self) {

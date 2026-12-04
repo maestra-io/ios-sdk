@@ -65,19 +65,19 @@ internal final class MaestraAppDelegateProxy: NSObject, UIApplicationDelegate, U
 
         safeSwizzle(targetClass,
                     original: AppDelegateSelector.didRegisterForRemoteNotifications,
-                    swizzled: #selector(mb_application(_:didRegisterForRemoteNotificationsWithDeviceToken:)))
+                    swizzled: #selector(maestra_application(_:didRegisterForRemoteNotificationsWithDeviceToken:)))
 
         safeSwizzle(targetClass,
                     original: AppDelegateSelector.didFailToRegisterForRemoteNotifications,
-                    swizzled: #selector(mb_application(_:didFailToRegisterForRemoteNotificationsWithError:)))
+                    swizzled: #selector(maestra_application(_:didFailToRegisterForRemoteNotificationsWithError:)))
 
         safeSwizzle(targetClass,
                     original: AppDelegateSelector.performFetch,
-                    swizzled: #selector(mb_application(_:performFetchWithCompletionHandler:)))
+                    swizzled: #selector(maestra_application(_:performFetchWithCompletionHandler:)))
 
         safeSwizzle(targetClass,
                     original: AppDelegateSelector.didReceiveRemoteNotification,
-                    swizzled: #selector(mb_application(_:didReceiveRemoteNotification:fetchCompletionHandler:)))
+                    swizzled: #selector(maestra_application(_:didReceiveRemoteNotification:fetchCompletionHandler:)))
         
         setupUserNotificationCenterSwizzling()
 
@@ -119,9 +119,9 @@ internal final class MaestraAppDelegateProxy: NSObject, UIApplicationDelegate, U
 
         [
             (AppDelegateSelector.willPresent,
-             #selector(mb_userNotificationCenter(_:willPresent:withCompletionHandler:))),
+             #selector(maestra_userNotificationCenter(_:willPresent:withCompletionHandler:))),
             (AppDelegateSelector.didReceiveNotificationResponse,
-             #selector(mb_userNotificationCenter(_:didReceive:withCompletionHandler:)))
+             #selector(maestra_userNotificationCenter(_:didReceive:withCompletionHandler:)))
         ].forEach { original, swizzled in
             safeSwizzle(targetClass, original: original, swizzled: swizzled)
         }
@@ -243,7 +243,7 @@ internal final class MaestraAppDelegateProxy: NSObject, UIApplicationDelegate, U
 extension MaestraAppDelegateProxy {
 
     @objc
-    func mb_application(_ application: UIApplication,
+    func maestra_application(_ application: UIApplication,
                         didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         Logger.common(message: "[MaestraAppDelegateProxy] [Delegate] didRegisterForRemoteNotificationsWithDeviceToken",
                       level: .debug, category: .appDelegate)
@@ -257,7 +257,7 @@ extension MaestraAppDelegateProxy {
     }
 
     @objc
-    func mb_application(_ application: UIApplication,
+    func maestra_application(_ application: UIApplication,
                         didFailToRegisterForRemoteNotificationsWithError error: Error) {
         Logger.common(message: "[MaestraAppDelegateProxy] [Delegate] didFailToRegisterForRemoteNotificationsWithError: \(error.localizedDescription)",
                       level: .error, category: .appDelegate)
@@ -270,7 +270,7 @@ extension MaestraAppDelegateProxy {
     }
 
     @objc
-    func mb_application(_ application: UIApplication,
+    func maestra_application(_ application: UIApplication,
                         performFetchWithCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
         Logger.common(message: "[MaestraAppDelegateProxy] [Delegate] performFetchWithCompletionHandler",
                       level: .debug, category: .appDelegate)
@@ -288,7 +288,7 @@ extension MaestraAppDelegateProxy {
     }
 
     @objc
-    func mb_application(_ application: UIApplication,
+    func maestra_application(_ application: UIApplication,
                         didReceiveRemoteNotification userInfo: [AnyHashable: Any],
                         fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
         Logger.common(message: "[MaestraAppDelegateProxy] [Delegate] didReceiveRemoteNotification",
@@ -308,7 +308,7 @@ extension MaestraAppDelegateProxy {
     }
 
     @objc
-    func mb_userNotificationCenter(_ center: UNUserNotificationCenter,
+    func maestra_userNotificationCenter(_ center: UNUserNotificationCenter,
                                    willPresent notification: UNNotification,
                                    withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         Logger.common(message: "[MaestraAppDelegateProxy] [Delegate] willPresent notification: \(notification.request.identifier)",
@@ -328,7 +328,7 @@ extension MaestraAppDelegateProxy {
     }
 
     @objc
-    func mb_userNotificationCenter(_ center: UNUserNotificationCenter,
+    func maestra_userNotificationCenter(_ center: UNUserNotificationCenter,
                                    didReceive response: UNNotificationResponse,
                                    withCompletionHandler completionHandler: @escaping () -> Void) {
         Logger.common(message: "[MaestraAppDelegateProxy] [Delegate] didReceive notification response: \(response.notification.request.identifier)",

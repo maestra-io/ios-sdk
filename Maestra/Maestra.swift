@@ -31,7 +31,7 @@ public class Maestra: NSObject {
      - Warninig:
       By default _logLevel_: __.error__
      */
-    public static let logger = MBLogger.shared
+    public static let logger = MaestraSDKLogger.shared
 
     // MARK: - Dependencies
 
@@ -74,9 +74,9 @@ public class Maestra: NSObject {
      Method to instruct sdk of its initialization.
 
      - Parameters:
-        - configuration: MBConfiguration struct with configuration
+        - configuration: MaestraConfiguration struct with configuration
      */
-    public func initialization(configuration: MBConfiguration) {
+    public func initialization(configuration: MaestraConfiguration) {
         coreController?.initialization(configuration: configuration)
         DI.injectOrFail(InAppWebViewPrewarmServiceProtocol.self).prewarmProcess()
     }
@@ -552,17 +552,17 @@ public class Maestra: NSObject {
     }
 
     /**
-     Converts a `UNNotification` to a `MBPushNotification` model for Maestra push notifications.
+     Converts a `UNNotification` to a `MaestraPushNotification` model for Maestra push notifications.
 
-     This method simplifies handling different Maestra push notification formats. It takes a `UNNotification` as input, processes its content, and outputs a structured `MBPushNotification`. This allows applications to work with Maestra notifications without concerning themselves with the underlying format details.
+     This method simplifies handling different Maestra push notification formats. It takes a `UNNotification` as input, processes its content, and outputs a structured `MaestraPushNotification`. This allows applications to work with Maestra notifications without concerning themselves with the underlying format details.
 
      - Parameter notification: The `UNNotification` with the raw notification data.
 
-     - Returns: An optional `MBPushNotification` containing the notification's formatted data, or `nil` if the data cannot be formatted.
+     - Returns: An optional `MaestraPushNotification` containing the notification's formatted data, or `nil` if the data cannot be formatted.
      
-     Note: the SDK manages various push notification formats internally. Just pass the `UNNotification` to this method to receive a formatted `MBPushNotification`.
+     Note: the SDK manages various push notification formats internally. Just pass the `UNNotification` to this method to receive a formatted `MaestraPushNotification`.
     */
-    public func getMaestraPushData(userInfo: [AnyHashable: Any]) -> MBPushNotification? {
+    public func getMaestraPushData(userInfo: [AnyHashable: Any]) -> MaestraPushNotification? {
         return NotificationFormatter.formatNotification(userInfo)
     }
 

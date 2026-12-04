@@ -48,19 +48,19 @@ struct WebViewStartPayloadBuilderTests {
 
     private func withNotificationAuthorization<T>(_ status: UNAuthorizationStatus,
                                                   _ body: () async throws -> T) async throws -> T {
-        let base = MBInject.buildTestContainer
+        let base = MaestraInject.buildTestContainer
         defer {
-            MBInject.buildTestContainer = base
-            MBInject.mode = .test
+            MaestraInject.buildTestContainer = base
+            MaestraInject.mode = .test
         }
-        MBInject.buildTestContainer = {
+        MaestraInject.buildTestContainer = {
             let container = base()
             container.register(UNAuthorizationStatusProviding.self, scope: .transient) {
                 MockUNAuthorizationStatusProvider(status: status)
             }
             return container
         }
-        MBInject.mode = .test
+        MaestraInject.mode = .test
 
         return try await body()
     }

@@ -11,7 +11,7 @@ import Foundation
 
 // swiftlint:disable force_try
 
-extension MBContainer {
+extension MaestraContainer {
     func registerMocks() -> Self {
         register(UUIDDebugService.self) {
             MockUUIDDebugService()

@@ -10,7 +10,7 @@ import Foundation
 import CoreData
 
 protocol LoggerDatabaseLoading {
-    func loadContainer() throws -> (container: MBPersistentContainer, context: NSManagedObjectContext)
+    func loadContainer() throws -> (container: MaestraPersistentContainer, context: NSManagedObjectContext)
     
     func destroyIfExists() throws
 }
@@ -42,12 +42,12 @@ final class LoggerDatabaseLoader: LoggerDatabaseLoading {
     
     // MARK: - Public
 
-    func loadContainer() throws -> (container: MBPersistentContainer, context: NSManagedObjectContext) {
-        MBPersistentContainer.applicationGroupIdentifier = configuration.applicationGroupId
+    func loadContainer() throws -> (container: MaestraPersistentContainer, context: NSManagedObjectContext) {
+        MaestraPersistentContainer.applicationGroupIdentifier = configuration.applicationGroupId
 
         let managedObjectModel = try resolveModel()
 
-        let container = MBPersistentContainer(name: configuration.modelName, managedObjectModel: managedObjectModel)
+        let container = MaestraPersistentContainer(name: configuration.modelName, managedObjectModel: managedObjectModel)
         let storeURL = try resolveStoreURL()
 
         if let explicitDescriptions = configuration.descriptions, !explicitDescriptions.isEmpty {
@@ -105,7 +105,7 @@ final class LoggerDatabaseLoader: LoggerDatabaseLoading {
         }
         #endif
 
-        let ownerBundle = Bundle(for: MBLoggerCoreDataManager.self)
+        let ownerBundle = Bundle(for: MaestraLoggerCoreDataManager.self)
         if let directURL = ownerBundle.url(forResource: configuration.modelName, withExtension: "momd"),
            let model = NSManagedObjectModel(contentsOf: directURL) {
             return model

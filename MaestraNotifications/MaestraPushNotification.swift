@@ -10,7 +10,7 @@ import Foundation
 
 public protocol MaestraPushNotificationProtocol {
     func isMaestraPush(userInfo: [AnyHashable: Any]) -> Bool
-    func getMaestraPushData(userInfo: [AnyHashable: Any]) -> MBPushNotification?
+    func getMaestraPushData(userInfo: [AnyHashable: Any]) -> MaestraPushNotification?
 }
 
 // MARK: - MaestraPushNotificationProtocol
@@ -22,7 +22,7 @@ extension MaestraNotificationService: MaestraPushNotificationProtocol {
         return pushValidator?.isValid(item: userInfo) ?? false
     }
 
-    public func getMaestraPushData(userInfo: [AnyHashable: Any]) -> MBPushNotification? {
+    public func getMaestraPushData(userInfo: [AnyHashable: Any]) -> MaestraPushNotification? {
         let message = "[NotificationServiceChecker] \(#function)"
         return NotificationFormatter.formatNotification(userInfo)
     }

@@ -78,7 +78,7 @@ struct EmbeddedBlockPlaceMemoryEndpointTests {
     // MARK: - Helpers
 
     private func initialize(endpoint: String, domain: String) async throws {
-        let configuration = try MBConfiguration(endpoint: endpoint, domain: domain)
+        let configuration = try MaestraConfiguration(endpoint: endpoint, domain: domain)
         coreController.initialization(configuration: configuration)
         await waitForInitializationFinished()
     }

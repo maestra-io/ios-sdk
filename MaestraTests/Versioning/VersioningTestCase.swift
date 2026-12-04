@@ -155,7 +155,7 @@ private extension VersioningTestCase {
     }
 
     func initConfiguration() {
-        let configuration = try! MBConfiguration(
+        let configuration = try! MaestraConfiguration(
             endpoint: "mpush-test-iOS-test",
             domain: "api.maestra.io",
             previousInstallationId: "",
@@ -219,7 +219,7 @@ private extension VersioningTestCase {
     }
     
     func setupCyclicStatusProvider() {
-        MBInject.container.register(
+        MaestraInject.container.register(
             UNAuthorizationStatusProviding.self,
             scope: .container
         ) {

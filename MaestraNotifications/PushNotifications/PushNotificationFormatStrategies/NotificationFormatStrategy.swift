@@ -9,11 +9,11 @@
 import Foundation
 
 protocol NotificationFormatStrategy {
-    func handle(userInfo: [AnyHashable: Any]) -> MBPushNotification?
+    func handle(userInfo: [AnyHashable: Any]) -> MaestraPushNotification?
 }
 
 final class LegacyFormatStrategy: NotificationFormatStrategy {
-    func handle(userInfo: [AnyHashable: Any]) -> MBPushNotification? {
+    func handle(userInfo: [AnyHashable: Any]) -> MaestraPushNotification? {
         guard let apsData = userInfo["aps"] as? [String: Any],
               let alertData = apsData["alert"] as? [String: Any],
               let body = alertData["body"] as? String,
@@ -26,17 +26,17 @@ final class LegacyFormatStrategy: NotificationFormatStrategy {
         let mutableContent = apsData["mutable-content"] as? Int
         let contentAvailable = apsData["content-available"] as? Int
 
-        let buttons = (apsData["buttons"] as? [[String: Any]])?.compactMap { dict -> MBPushNotificationButton? in
+        let buttons = (apsData["buttons"] as? [[String: Any]])?.compactMap { dict -> MaestraPushNotificationButton? in
             guard let text = dict["text"] as? String,
                   let url = dict["url"] as? String,
                   let uniqueKey = dict["uniqueKey"] as? String else {
                 return nil
             }
-            return MBPushNotificationButton(text: text, url: url, uniqueKey: uniqueKey)
+            return MaestraPushNotificationButton(text: text, url: url, uniqueKey: uniqueKey)
         }
 
-        return MBPushNotification(
-            aps: MBAps(alert: MBApsAlert(title: title, body: body),
+        return MaestraPushNotification(
+            aps: MaestraAps(alert: MaestraApsAlert(title: title, body: body),
                        sound: sound,
                        mutableContent: mutableContent,
                        contentAvailable: contentAvailable),
@@ -50,9 +50,9 @@ final class LegacyFormatStrategy: NotificationFormatStrategy {
 }
 
 final class CurrentFormatStrategy: NotificationFormatStrategy {
-    func handle(userInfo: [AnyHashable: Any]) -> MBPushNotification? {
+    func handle(userInfo: [AnyHashable: Any]) -> MaestraPushNotification? {
         guard let data = try? JSONSerialization.data(withJSONObject: userInfo),
-              let notificationModel = try? JSONDecoder().decode(MBPushNotification.self, from: data),
+              let notificationModel = try? JSONDecoder().decode(MaestraPushNotification.self, from: data),
               notificationModel.clickUrl != nil,
               let alert = notificationModel.aps?.alert,
               alert.body != nil else {

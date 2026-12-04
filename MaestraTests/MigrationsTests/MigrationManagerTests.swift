@@ -106,9 +106,9 @@ extension MigrationManagerTests {
     // MARK: Paths used by the migration (must mirror DatabaseMetadataMigration.candidateStoreURLs)
     
      private func candidateStoreURLs() -> [URL] {
-         let fileName = "\(Constants.Database.mombName).sqlite"
+         let fileName = "\(Constants.Database.storeName).sqlite"
          var urls: [URL] = []
-         urls.append(MBPersistentContainer.defaultDirectoryURL().appendingPathComponent(fileName))
+         urls.append(MaestraPersistentContainer.defaultDirectoryURL().appendingPathComponent(fileName))
          urls.append(NSPersistentContainer.defaultDirectoryURL().appendingPathComponent(fileName))
          return Array(Set(urls.map { $0.standardizedFileURL }))
      }
@@ -136,7 +136,7 @@ extension MigrationManagerTests {
 
          let modelName = Constants.Database.mombName
          let modelURLs = [
-             Bundle(for: MBDatabaseRepository.self).url(forResource: modelName, withExtension: "momd"),
+             Bundle(for: MaestraDatabaseRepository.self).url(forResource: modelName, withExtension: "momd"),
              Bundle.main.url(forResource: modelName, withExtension: "momd")
          ].compactMap { $0 }
 
@@ -199,7 +199,7 @@ extension MigrationManagerTests {
     // MARK: RemoveBackgroundTaskDataMigration setup/assert
     
     func XCTAssertForRemoveBackgroundTaskDataMigration() {
-        XCTAssertNil(MBPersistenceStorage.defaults.value(forKey: "backgroundExecution"))
+        XCTAssertNil(MaestraPersistenceStorage.defaults.value(forKey: "backgroundExecution"))
         XCTAssertFalse(FileManager.default.fileExists(atPath: fileURL.path))
     }
     
@@ -209,7 +209,7 @@ extension MigrationManagerTests {
         
         let userDefaults = UserDefaults(suiteName: userDefaultsSuiteName)!
         userDefaults.removePersistentDomain(forName: userDefaultsSuiteName)
-        MBPersistenceStorage.defaults = userDefaults
+        MaestraPersistenceStorage.defaults = userDefaults
         
         userDefaults.set(Data(), forKey: key)
         

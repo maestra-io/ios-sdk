@@ -35,7 +35,7 @@ class EventRepositoryTestCase: XCTestCase {
     }
 
     func testSendEvent() {
-        let configuration = try! MBConfiguration(plistName: "TestEventConfig")
+        let configuration = try! MaestraConfiguration(plistName: "TestEventConfig")
         coreController.initialization(configuration: configuration)
         waitForInitializationFinished()
         let repository = DI.injectOrFail(EventRepository.self)
@@ -56,7 +56,7 @@ class EventRepositoryTestCase: XCTestCase {
     }
 
     func testSendDecodableEvent() {
-        let configuration = try! MBConfiguration(plistName: "TestEventConfig")
+        let configuration = try! MaestraConfiguration(plistName: "TestEventConfig")
         coreController.initialization(configuration: configuration)
         waitForInitializationFinished()
         let repository = DI.injectOrFail(EventRepository.self)

@@ -9,14 +9,14 @@
 import Foundation
 
 extension Notification.Name {
-    static let initializationCompleted = Notification.Name("MBNotification-initializationCompleted")
-    static let shouldDiscardInapps = Notification.Name("MBNotification-shouldDiscardInapps")
-    static let mobileConfigDownloaded = Notification.Name("MBNotification-mobileConfigDownloaded")
+    static let initializationCompleted = Notification.Name("MaestraNotification-initializationCompleted")
+    static let shouldDiscardInapps = Notification.Name("MaestraNotification-shouldDiscardInapps")
+    static let mobileConfigDownloaded = Notification.Name("MaestraNotification-mobileConfigDownloaded")
 
-    static let mobileConfigDownloadConcluded = Notification.Name("MBNotification-mobileConfigDownloadConcluded")
+    static let mobileConfigDownloadConcluded = Notification.Name("MaestraNotification-mobileConfigDownloadConcluded")
 
-    static let inappSessionChecked = Notification.Name("MBNotification-inappSessionChecked")
+    static let inappSessionChecked = Notification.Name("MaestraNotification-inappSessionChecked")
 
-    static let inAppOperationOccurred = Notification.Name("MBNotification-inAppOperationOccurred")
-    static let receivedPushTokenKeepaliveFromTheMobileConfig = Notification.Name("MBNotification-receivedPushTokenKeepaliveFromTheMobileConfig")
+    static let inAppOperationOccurred = Notification.Name("MaestraNotification-inAppOperationOccurred")
+    static let receivedPushTokenKeepaliveFromTheMobileConfig = Notification.Name("MaestraNotification-receivedPushTokenKeepaliveFromTheMobileConfig")
 }

@@ -49,7 +49,7 @@ struct InAppWebViewPrewarmHealTests {
         self.purgeSpy = purgeSpy
 
         let storage = MockPersistenceStorage()
-        storage.configuration = try MBConfiguration(endpoint: "Test.Endpoint", domain: "api.maestra.io")
+        storage.configuration = try MaestraConfiguration(endpoint: "Test.Endpoint", domain: "api.maestra.io")
         storage.deviceUUID = "test-device-uuid"
 
         service = InAppWebViewPrewarmService(
