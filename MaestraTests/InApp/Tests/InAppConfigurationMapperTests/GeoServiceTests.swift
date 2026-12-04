@@ -13,6 +13,11 @@ import XCTest
 
 final class GeoServiceTests: XCTestCase {
 
+    // A request through a real URLSession answers on its own threads, and a CI runner can stall the whole
+    // simulator for tens of seconds: a 1 s wait failed a 5xx mapping that a stub answers in milliseconds.
+    // The wait ends as soon as the answer comes, so a long bound costs a passing run nothing.
+    private static let urlSessionTimeout: TimeInterval = 30
+
     var sut: GeoServiceProtocol!
     var networkFetcher: MockNetworkFetcher!
     var targetingChecker: InAppTargetingCheckerProtocol!
@@ -102,7 +107,7 @@ final class GeoServiceTests: XCTestCase {
             expectation.fulfill()
         }
 
-        waitForExpectations(timeout: 1)
+        waitForExpectations(timeout: Self.urlSessionTimeout)
 
         XCTAssertEqual(result, model)
     }
@@ -135,7 +140,7 @@ final class GeoServiceTests: XCTestCase {
             expectation.fulfill()
         }
 
-        waitForExpectations(timeout: 1)
+        waitForExpectations(timeout: Self.urlSessionTimeout)
 
         XCTAssertNil(result)
     }
@@ -173,7 +178,7 @@ final class GeoServiceTests: XCTestCase {
             }
         }
 
-        waitForExpectations(timeout: 1)
+        waitForExpectations(timeout: Self.urlSessionTimeout)
     }
 
     func test_geo_request_withMBNetworkFetcher_5xx_returnsFailureServerError() throws {
@@ -204,7 +209,7 @@ final class GeoServiceTests: XCTestCase {
             expectation.fulfill()
         }
 
-        waitForExpectations(timeout: 1)
+        waitForExpectations(timeout: Self.urlSessionTimeout)
 
         guard case .serverError(let protocolError) = receivedError else {
             XCTFail("Expected serverError")

@@ -21,6 +21,11 @@ extension MBContainer {
             MockUNAuthorizationStatusProvider(status: .authorized)
         }
 
+        register(PermissionProvider.self) {
+            let notificationStatus = DI.injectOrFail(UNAuthorizationStatusProviding.self)
+            return MockPermissionProvider(notificationStatus: notificationStatus)
+        }
+
         register(SDKVersionValidator.self) {
             SDKVersionValidator(sdkVersionNumeric: Constants.Versions.sdkVersionNumeric)
         }
