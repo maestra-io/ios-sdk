@@ -16,7 +16,8 @@ concurrency:
 env:
   # Pinned so a runner image update can't silently change the toolchain.
   XCODE_PATH: /Applications/Xcode_26.6.app
-  DESTINATION: platform=iOS Simulator,name=iPhone 17
+  # Preferred test device; see .github/scripts/select-simulator.sh for the fallback.
+  SIMULATOR_NAME: iPhone 17
 
 jobs:
   test:
@@ -30,13 +31,19 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s "$XCODE_PATH"
 
+      # Simulator runtimes on the runner image show up late at random, so pick the
+      # device ourselves instead of letting xcodebuild resolve it by name.
+      - name: Select simulator
+        timeout-minutes: 20
+        run: .github/scripts/select-simulator.sh
+
       - name: Unit tests
         run: >
           xcodebuild test
           -project Maestra.xcodeproj
           -scheme Maestra
           -testPlan Maestra
-          -destination "$DESTINATION"
+          -destination "platform=iOS Simulator,id=$SIMULATOR_ID"
           CODE_SIGNING_ALLOWED=NO
 
       # Integrators consume the SDK through Package.swift, not Maestra.xcodeproj;
