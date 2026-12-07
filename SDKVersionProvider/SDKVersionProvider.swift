@@ -8,6 +8,6 @@
 import Foundation
 
 public class SDKVersionProvider {
-    public static let sdkVersion = "4.0.0"
+    public static let sdkVersion = "4.1.0"
 }
 

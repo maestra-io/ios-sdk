@@ -61,6 +61,12 @@ protocol PersistenceStorage: AnyObject {
 
     var embeddedBlockPlaceRecords: [String: Data]? { get set }
 
+    /// `true` once the app has called `Maestra.setAdvertisingIdentifier(_:)`.
+    var isAdvertisingIdentifierOverridden: Bool? { get set }
+
+    /// The IDFA the app passed to `Maestra.setAdvertisingIdentifier(_:)`; `nil` means no IDFA.
+    var advertisingIdentifierOverride: String? { get set }
+
     func softReset()
     
     func eraseMetadata()
@@ -112,5 +118,7 @@ extension PersistenceStorage {
         applicationInfoUpdateVersion = nil
         webViewLearnedHosts = nil
         embeddedBlockPlaceRecords = nil
+        isAdvertisingIdentifierOverridden = nil
+        advertisingIdentifierOverride = nil
     }
 }

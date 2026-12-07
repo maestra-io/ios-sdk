@@ -267,6 +267,12 @@ class MaestraPersistenceStorage: PersistenceStorage {
     @UserDefaultsWrapper(key: .embeddedBlockPlaceRecords, defaultValue: nil)
     var embeddedBlockPlaceRecords: [String: Data]?
 
+    @UserDefaultsWrapper(key: .isAdvertisingIdentifierOverridden, defaultValue: nil)
+    var isAdvertisingIdentifierOverridden: Bool?
+
+    @UserDefaultsWrapper(key: .advertisingIdentifierOverride, defaultValue: nil)
+    var advertisingIdentifierOverride: String?
+
     @UserDefaultsWrapper(key: .operationsDomainFromConfig, defaultValue: nil)
     var operationsDomainFromConfig: String? {
         didSet {
@@ -313,6 +319,8 @@ extension MaestraPersistenceStorage {
             case webViewLearnedHosts = "MaestraPersistenceStorage-webViewLearnedHosts"
             case embeddedBlockPlaceRecords = "MaestraPersistenceStorage-embeddedBlockPlaceRecords"
             case operationsDomainFromConfig = "MaestraPersistenceStorage-operationsDomainFromConfig"
+            case isAdvertisingIdentifierOverridden = "MaestraPersistenceStorage-isAdvertisingIdentifierOverridden"
+            case advertisingIdentifierOverride = "MaestraPersistenceStorage-advertisingIdentifierOverride"
 
             // MARK: - Deprecated Keys
             

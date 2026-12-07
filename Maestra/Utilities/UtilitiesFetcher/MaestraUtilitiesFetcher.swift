@@ -50,7 +50,11 @@ class MaestraUtilitiesFetcher: UtilitiesFetcher {
         return resolved
     }
 
-    init() {}
+    private let advertisingIdentifier: () -> UUID?
+
+    init(advertisingIdentifier: @escaping () -> UUID? = { IDFAFetcher().fetch() }) {
+        self.advertisingIdentifier = advertisingIdentifier
+    }
 
     private static func prepareBundle(_ bundle: inout Bundle) {
         if Bundle.main.bundleURL.pathExtension == "appex" {
@@ -74,8 +78,8 @@ class MaestraUtilitiesFetcher: UtilitiesFetcher {
     }
 
     func getDeviceUUID(completion: @escaping (String) -> Void) {
-        if let uuid = IDFAFetcher().fetch() {
-            Logger.common(message: "[MaestraUtilitiesFetcher] IDFAFetcher uuid:\(uuid.uuidString)", level: .default, category: .general)
+        if let uuid = advertisingIdentifier() {
+            Logger.common(message: "[MaestraUtilitiesFetcher] IDFA uuid:\(uuid.uuidString)", level: .default, category: .general)
             completion(uuid.uuidString)
         } else {
             IDFVFetcher().fetch(tryCount: 3) { uuid in
