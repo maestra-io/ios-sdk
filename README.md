@@ -9,9 +9,9 @@ The Maestra SDK allows developers to integrate mobile push notifications, in-app
 
 These instructions will help you integrate the Maestra SDK into your iOS app.
 
-### Installation (Swift Package Manager — recommended)
+### Installation (Swift Package Manager)
 
-Follow the installation process detailed [here](https://developers.maestra.io/docs/ios-sdk-integration). Overview:
+Follow the installation process detailed [here](https://developers.maestra.io/docs/add-ios-sdk). Overview:
 
 1. In Xcode, go to **File → Add Package Dependencies...**
 2. Enter the repository URL:
@@ -24,7 +24,7 @@ Follow the installation process detailed [here](https://developers.maestra.io/do
 
 ### Installation (CocoaPods)
 
-CocoaPods stays on 3.0.0; 3.1.0 and later are distributed via Swift Package Manager only.
+The SDK is distributed through Swift Package Manager only. CocoaPods is not supported; to switch, see the next section.
 
 ### Migrating from CocoaPods to SPM
 
