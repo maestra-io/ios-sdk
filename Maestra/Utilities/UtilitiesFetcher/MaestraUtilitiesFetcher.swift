@@ -79,7 +79,7 @@ class MaestraUtilitiesFetcher: UtilitiesFetcher {
 
     func getDeviceUUID(completion: @escaping (String) -> Void) {
         if let uuid = advertisingIdentifier() {
-            Logger.common(message: "[MaestraUtilitiesFetcher] IDFA uuid:\(uuid.uuidString)", level: .default, category: .general)
+            Logger.common(message: "[MaestraUtilitiesFetcher] Device UUID from IDFA", level: .default, category: .general)
             completion(uuid.uuidString)
         } else {
             IDFVFetcher().fetch(tryCount: 3) { uuid in
