@@ -97,7 +97,7 @@ final class CoreController {
     func setAdvertisingIdentifier(_ identifier: UUID?) {
         controllerQueue.async {
             AdvertisingIdentifierProvider(persistenceStorage: self.persistenceStorage).setOverride(identifier)
-            Logger.common(message: "[Core] Advertising identifier set by the app: \(identifier?.uuidString ?? "nil")", level: .info, category: .general)
+            Logger.common(message: "[Core] Advertising identifier set by the app: \(identifier == nil ? "nil" : "present")", level: .info, category: .general)
         }
     }
 
