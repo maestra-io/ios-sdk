@@ -11,7 +11,11 @@ import Foundation
 extension MaestraContainer {
     func registerUtilitiesServices() -> Self {
         register(UtilitiesFetcher.self) {
-            MaestraUtilitiesFetcher()
+            MaestraUtilitiesFetcher(advertisingIdentifier: {
+                // Resolved on use: PersistenceStorage itself is built from UtilitiesFetcher.
+                let persistenceStorage = DI.injectOrFail(PersistenceStorage.self)
+                return AdvertisingIdentifierProvider(persistenceStorage: persistenceStorage).advertisingIdentifier()
+            })
         }
 
         register(TimerManager.self) {

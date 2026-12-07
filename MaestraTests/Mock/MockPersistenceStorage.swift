@@ -128,6 +128,10 @@ class MockPersistenceStorage: PersistenceStorage {
         didSet { embeddedBlockPlaceRecordsWriteCount += 1 }
     }
 
+    @Locked var isAdvertisingIdentifierOverridden: Bool?
+
+    @Locked var advertisingIdentifierOverride: String?
+
     @Locked var operationsDomainFromConfig: String? {
         didSet {
             onDidChange?()

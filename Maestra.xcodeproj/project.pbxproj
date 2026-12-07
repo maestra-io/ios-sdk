@@ -453,6 +453,7 @@
 		A1B2C3D400000014E1010101 /* PushNotificationsPermissionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D400000015E1010101 /* PushNotificationsPermissionHandler.swift */; };
 		A1B2C3D400000020E1010101 /* PushPermissionHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D400000021E1010101 /* PushPermissionHelper.swift */; };
 		A1B2C3D400000030E1010101 /* PushPermissionHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D400000031E1010101 /* PushPermissionHelperTests.swift */; };
+		AD1DFA000000000000000001 /* AdvertisingIdentifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1DFA000000000000000002 /* AdvertisingIdentifierTests.swift */; };
 		A1B2C3D4E5F60718293A4B01 /* MaestraOperationsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* MaestraOperationsTests.swift */; };
 		A1B2C3D4E5F60718293A4B03 /* OperationNameValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B04 /* OperationNameValidatorTests.swift */; };
 		A1B2C3D4E5F60718293A4B05 /* PollUntil.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B06 /* PollUntil.swift */; };
@@ -1240,6 +1241,7 @@
 		A1B2C3D400000015E1010101 /* PushNotificationsPermissionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushNotificationsPermissionHandler.swift; sourceTree = "<group>"; };
 		A1B2C3D400000021E1010101 /* PushPermissionHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushPermissionHelper.swift; sourceTree = "<group>"; };
 		A1B2C3D400000031E1010101 /* PushPermissionHelperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushPermissionHelperTests.swift; sourceTree = "<group>"; };
+		AD1DFA000000000000000002 /* AdvertisingIdentifierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvertisingIdentifierTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B02 /* MaestraOperationsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaestraOperationsTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B04 /* OperationNameValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationNameValidatorTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B06 /* PollUntil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PollUntil.swift; sourceTree = "<group>"; };
@@ -1749,6 +1751,7 @@
 				57A1B3230000000000000203 /* EmbeddedBlocks */,
 				313B233E25ADEA0F00A1CB72 /* MaestraTests.swift */,
 				A1B2C3D4E5F60718293A4B02 /* MaestraOperationsTests.swift */,
+				AD1DFA000000000000000002 /* AdvertisingIdentifierTests.swift */,
 				84DC49D525D185A600D5D758 /* Supporting Files */,
 				313B234025ADEA0F00A1CB72 /* Info.plist */,
 				73662EFB100A1A3520058D4E /* TrackVisitManager */,
@@ -4931,6 +4934,7 @@
 				A1A916E529C9191900D59D9E /* InAppConfigStub.swift in Sources */,
 				313B233F25ADEA0F00A1CB72 /* MaestraTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4B01 /* MaestraOperationsTests.swift in Sources */,
+				AD1DFA000000000000000001 /* AdvertisingIdentifierTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4B03 /* OperationNameValidatorTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4B05 /* PollUntil.swift in Sources */,
 				884B109135EBB02FCDDAD72D /* UIKitWarmUpObserver.swift in Sources */,
@@ -5252,7 +5256,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 4.0.0;
+				MARKETING_VERSION = 4.1.0;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++14";
 				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.Maestra;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -5285,7 +5289,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 4.0.0;
+				MARKETING_VERSION = 4.1.0;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++14";
 				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.Maestra;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -5355,7 +5359,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 4.0.0;
+				MARKETING_VERSION = 4.1.0;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++14";
 				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.MaestraNotifications;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -5387,7 +5391,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 4.0.0;
+				MARKETING_VERSION = 4.1.0;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++14";
 				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.MaestraNotifications;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -5461,7 +5465,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 4.0.0;
+				MARKETING_VERSION = 4.1.0;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++20";
 				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.MaestraLogger;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -5496,7 +5500,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 4.0.0;
+				MARKETING_VERSION = 4.1.0;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++20";
 				PRODUCT_BUNDLE_IDENTIFIER = io.maestra.MaestraLogger;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";

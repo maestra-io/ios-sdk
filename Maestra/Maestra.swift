@@ -176,6 +176,24 @@ public class Maestra: NSObject {
         }
     }
 
+    /// Sets the advertising identifier (IDFA) the SDK uses instead of reading it itself.
+    ///
+    /// By default the SDK reads the IDFA from `ASIdentifierManager` when App Tracking Transparency
+    /// is authorized. Once this method has been called, the SDK uses the value passed here instead,
+    /// and keeps using it across launches until the method is called again.
+    ///
+    /// The SDK uses the IDFA as the device UUID when it registers the installation for the first time;
+    /// an already registered device keeps its device UUID.
+    ///
+    /// - Parameter identifier: The IDFA to use. Pass `nil` (or the all-zeros UUID that iOS returns
+    ///   without tracking consent) when there is no IDFA: the SDK then treats the device as having none.
+    ///
+    /// - Note: Can be called before ``Maestra/Maestra/initialization(configuration:)``; call it before
+    ///   initialization for the value to be used on the first registration.
+    public func setAdvertisingIdentifier(_ identifier: UUID?) {
+        coreController?.setAdvertisingIdentifier(identifier)
+    }
+
     /// Deprecated. Use ``Maestra/Maestra/refreshNotificationPermissionStatus()`` instead.
     ///
     /// This method is kept for backward compatibility. The `granted` argument is ignored.
