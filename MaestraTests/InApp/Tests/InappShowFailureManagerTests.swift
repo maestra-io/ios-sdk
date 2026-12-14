@@ -630,7 +630,7 @@ final class InappShowFailureManagerTests: XCTestCase {
         XCTAssertEqual(failure.inappId, "inapp-toggle-disabled")
     }
 
-    func testAddFailure_includesTags_whenTagsFeatureEnabled() throws {
+    func testAddFailure_includesTags() throws {
         manager.addFailure(
             inappId: "inapp-tags-enabled",
             reason: .presentationFailed,
@@ -643,23 +643,6 @@ final class InappShowFailureManagerTests: XCTestCase {
         let event = try XCTUnwrap(databaseRepository.createdEvents.first)
         let failure = try XCTUnwrap(decodeFailures(from: event)?.first)
         XCTAssertEqual(failure.tags, ["templateType": "Popup"])
-    }
-
-    func testAddFailure_omitsTags_whenTagsFeatureDisabled() throws {
-        applyTagsFeatureToggle(shouldSendInAppTags: false)
-
-        manager.addFailure(
-            inappId: "inapp-tags-disabled",
-            reason: .presentationFailed,
-            details: nil,
-            tags: ["templateType": "Popup"]
-        )
-        manager.sendFailures()
-
-        assertCreatedEventsCountEventually(1)
-        let event = try XCTUnwrap(databaseRepository.createdEvents.first)
-        let failure = try XCTUnwrap(decodeFailures(from: event)?.first)
-        XCTAssertNil(failure.tags)
     }
 
     func testAddFailure_priorityReplacement_alsoReplacesTags() throws {
@@ -720,12 +703,6 @@ private extension InappShowFailureManagerTests {
         let settingsData = settingsJSON.data(using: .utf8) ?? Data()
         let settings = try? JSONDecoder().decode(Settings.self, from: settingsData)
         featureToggleManager.applyFeatureToggles(settings?.featureToggles)
-    }
-
-    func applyTagsFeatureToggle(shouldSendInAppTags: Bool) {
-        featureToggleManager.applyFeatureToggles(
-            Settings.FeatureToggles(shouldSendInAppShowError: nil, shouldSendInAppTags: shouldSendInAppTags, shouldPrewarmInAppWebView: nil, shouldCacheInAppWebView: nil)
-        )
     }
 
     func assertCreatedEventsCountEventually(

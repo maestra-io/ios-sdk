@@ -23,8 +23,7 @@
     "minIntervalBetweenShows": "0.00:00:10"
   },
   "featureToggles": {
-    "MobileSdkShouldSendInAppShowError": true,
-    "MobileSdkShouldSendInAppTags": true
+    "MobileSdkShouldSendInAppShowError": true
   },
   "baseAddresses": {
     "operations": "anonymizer-demo-api-regular.example.com"

@@ -9,7 +9,7 @@
 import Testing
 @testable import Maestra
 
-@Suite("InAppMessagesTracker tags gating tests")
+@Suite("InAppMessagesTracker tags tests")
 final class InAppMessagesTrackerTests {
     private struct DecodedBody: Decodable {
         let inappId: String
@@ -18,8 +18,7 @@ final class InAppMessagesTrackerTests {
     }
 
     private let databaseRepository = InAppMessagesTrackerDatabaseRepositoryMock()
-    private let featureToggleManager = FeatureToggleManager()
-    private lazy var tracker = InAppMessagesTracker(databaseRepository: databaseRepository, featureToggleManager: featureToggleManager)
+    private lazy var tracker = InAppMessagesTracker(databaseRepository: databaseRepository)
 
     private func decodedBody() -> DecodedBody? {
         guard let event = databaseRepository.createdEvents.first else { return nil }
@@ -35,43 +34,22 @@ final class InAppMessagesTrackerTests {
         return Set(object.keys)
     }
 
-    @Test("trackView includes tags when the feature is enabled", .tags(.inAppTags))
-    func trackViewIncludesTagsWhenEnabled() throws {
+    @Test("trackView includes tags", .tags(.inAppTags))
+    func trackViewIncludesTags() throws {
         try tracker.trackView(id: "inapp-1", timeToDisplay: "150", tags: ["templateType": "Popup"])
         #expect(decodedBody()?.tags == ["templateType": "Popup"])
     }
 
-    @Test("trackView omits tags when the feature is disabled", .tags(.inAppTags))
-    func trackViewOmitsTagsWhenDisabled() throws {
-        applyTagsToggle(enabled: false)
-        try tracker.trackView(id: "inapp-1", timeToDisplay: "150", tags: ["templateType": "Popup"])
-        #expect(bodyKeys()?.contains("tags") == false)
-    }
-
-    @Test("trackClick includes tags when the feature is enabled", .tags(.inAppTags))
-    func trackClickIncludesTagsWhenEnabled() throws {
+    @Test("trackClick includes tags", .tags(.inAppTags))
+    func trackClickIncludesTags() throws {
         try tracker.trackClick(id: "inapp-2", tags: ["templateType": "Snackbar"])
         #expect(decodedBody()?.tags == ["templateType": "Snackbar"])
     }
 
-    @Test("trackClick omits tags when the feature is disabled", .tags(.inAppTags))
-    func trackClickOmitsTagsWhenDisabled() throws {
-        applyTagsToggle(enabled: false)
-        try tracker.trackClick(id: "inapp-2", tags: ["templateType": "Snackbar"])
-        #expect(bodyKeys()?.contains("tags") == false)
-    }
-
-    @Test("trackTargeting includes tags when the feature is enabled", .tags(.inAppTags))
-    func trackTargetingIncludesTagsWhenEnabled() throws {
+    @Test("trackTargeting includes tags", .tags(.inAppTags))
+    func trackTargetingIncludesTags() throws {
         try tracker.trackTargeting(id: "inapp-3", tags: ["templateType": "Modal"])
         #expect(decodedBody()?.tags == ["templateType": "Modal"])
-    }
-
-    @Test("trackTargeting omits tags when the feature is disabled", .tags(.inAppTags))
-    func trackTargetingOmitsTagsWhenDisabled() throws {
-        applyTagsToggle(enabled: false)
-        try tracker.trackTargeting(id: "inapp-3", tags: ["templateType": "Modal"])
-        #expect(bodyKeys()?.contains("tags") == false)
     }
 
     @Test("trackClick omits tags when nil tags are passed", .tags(.inAppTags))
@@ -80,11 +58,6 @@ final class InAppMessagesTrackerTests {
         #expect(bodyKeys()?.contains("tags") == false)
     }
 
-    private func applyTagsToggle(enabled: Bool) {
-        featureToggleManager.applyFeatureToggles(
-            Settings.FeatureToggles(shouldSendInAppShowError: nil, shouldSendInAppTags: enabled, shouldPrewarmInAppWebView: nil, shouldCacheInAppWebView: nil)
-        )
-    }
 }
 
 private final class InAppMessagesTrackerDatabaseRepositoryMock: DatabaseRepositoryProtocol {

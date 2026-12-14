@@ -86,8 +86,7 @@ extension MaestraContainer {
     func registerInappPresentation() -> Self {
         register(InAppMessagesTracker.self) {
             let databaseRepository = DI.injectOrFail(DatabaseRepositoryProtocol.self)
-            let featureToggleManager = DI.injectOrFail(FeatureToggleManager.self)
-            return InAppMessagesTracker(databaseRepository: databaseRepository, featureToggleManager: featureToggleManager)
+            return InAppMessagesTracker(databaseRepository: databaseRepository)
         }
 
         register(PresentationDisplayUseCase.self) {

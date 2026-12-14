@@ -15,7 +15,6 @@ import WebKit
 @Suite("TransparentView JS-bridge operation tags tests")
 final class TransparentViewJSBridgeTests {
 
-    private let featureToggleManager = FeatureToggleManager()
     private let databaseRepository = DatabaseRepositorySpy()
     private let eventRepository = EventRepositorySpy()
     private let facade = WebViewFacadeSpy()
@@ -38,8 +37,8 @@ final class TransparentViewJSBridgeTests {
 
     // MARK: - asyncOperation
 
-    @Test("asyncOperation merges in-app tags into the operation body when the feature is enabled", .tags(.inAppTags, .webView))
-    func asyncOperationMergesTagsWhenEnabled() throws {
+    @Test("asyncOperation merges in-app tags into the operation body", .tags(.inAppTags, .webView))
+    func asyncOperationMergesTags() throws {
         let view = makeView(tags: ["templateType": "Popup"])
         send(.asyncOperation, payload: #"{"operation":"Test.Operation","body":{"field":"value"}}"#, to: view)
 
@@ -50,18 +49,6 @@ final class TransparentViewJSBridgeTests {
         #expect(body["field"] == .string("value"))
         #expect(body["tags"] == .object(["templateType": .string("Popup")]))
         #expect(facade.sentMessages.last?.type == .response)
-    }
-
-    @Test("asyncOperation omits tags from the operation body when the feature is disabled", .tags(.inAppTags, .webView))
-    func asyncOperationOmitsTagsWhenDisabled() throws {
-        applyTagsToggle(enabled: false)
-        let view = makeView(tags: ["templateType": "Popup"])
-        send(.asyncOperation, payload: #"{"operation":"Test.Operation","body":{"field":"value"}}"#, to: view)
-
-        let customEvent = try #require(queuedCustomEvent())
-        let body = try #require(decodedPayload(of: customEvent))
-        #expect(body["field"] == .string("value"))
-        #expect(body.keys.contains("tags") == false)
     }
 
     @Test("asyncOperation keeps client-provided tag values on key collision", .tags(.inAppTags, .webView))
@@ -97,8 +84,8 @@ final class TransparentViewJSBridgeTests {
 
     // MARK: - syncOperation
 
-    @Test("syncOperation merges in-app tags into the operation body when the feature is enabled", .tags(.inAppTags, .webView))
-    func syncOperationMergesTagsWhenEnabled() throws {
+    @Test("syncOperation merges in-app tags into the operation body", .tags(.inAppTags, .webView))
+    func syncOperationMergesTags() throws {
         let view = makeView(tags: ["templateType": "Snackbar"])
         send(.syncOperation, payload: #"{"operation":"Test.Sync","body":{"field":"value"}}"#, to: view)
 
@@ -109,18 +96,6 @@ final class TransparentViewJSBridgeTests {
         let body = try #require(decodedPayload(of: customEvent))
         #expect(body["field"] == .string("value"))
         #expect(body["tags"] == .object(["templateType": .string("Snackbar")]))
-    }
-
-    @Test("syncOperation omits tags from the operation body when the feature is disabled", .tags(.inAppTags, .webView))
-    func syncOperationOmitsTagsWhenDisabled() throws {
-        applyTagsToggle(enabled: false)
-        let view = makeView(tags: ["templateType": "Snackbar"])
-        send(.syncOperation, payload: #"{"operation":"Test.Sync","body":{"field":"value"}}"#, to: view)
-
-        let event = try #require(eventRepository.sentRawEvents.first)
-        let customEvent = try #require(BodyDecoder<CustomEvent>(decodable: event.body)?.body)
-        let body = try #require(decodedPayload(of: customEvent))
-        #expect(body.keys.contains("tags") == false)
     }
 
     // MARK: - Broadcasts
@@ -471,8 +446,7 @@ final class TransparentViewJSBridgeTests {
     private func makeView(tags: [String: String]?,
                           webPageRegistry: MaestraWebPageRegistry = MaestraWebPageRegistry(),
                           handlers: [WebBridgeActionHandler]? = nil) -> TransparentView {
-        let handler = OperationActionHandler(featureToggleManager: self.featureToggleManager,
-                                             databaseRepository: self.databaseRepository,
+        let handler = OperationActionHandler(databaseRepository: self.databaseRepository,
                                              eventRepository: self.eventRepository)
         let view = TransparentView(
             frame: .zero,
@@ -558,11 +532,6 @@ final class TransparentViewJSBridgeTests {
         return try? JSONDecoder().decode([String: JSONValue].self, from: data)
     }
 
-    private func applyTagsToggle(enabled: Bool) {
-        featureToggleManager.applyFeatureToggles(
-            Settings.FeatureToggles(shouldSendInAppShowError: nil, shouldSendInAppTags: enabled, shouldPrewarmInAppWebView: nil, shouldCacheInAppWebView: nil)
-        )
-    }
 }
 
 // MARK: - Spies

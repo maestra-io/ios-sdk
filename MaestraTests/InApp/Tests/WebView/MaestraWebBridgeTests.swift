@@ -675,8 +675,7 @@ struct MaestraWebBridgeAnswerTests {
             MotionActionHandler(makeService: { MotionServiceSpy(result: MotionStartResult(started: [.flip], unavailable: [])) }),
             OpenLinkActionHandler(urlOpener: opener),
             SettingsActionHandler(urlOpener: opener, openNotificationSettings: { $0(true) }),
-            OperationActionHandler(featureToggleManager: FeatureToggleManager(),
-                                   databaseRepository: QueueStub(),
+            OperationActionHandler(databaseRepository: QueueStub(),
                                    inAppEventSender: InappMessageEventSender(inAppMessagesManager: InAppCoreManagerMock())),
             ContentRenderedActionHandler()
         ]

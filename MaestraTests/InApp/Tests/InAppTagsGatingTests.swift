@@ -12,28 +12,21 @@ import Testing
 @Suite("gatedTags pure function tests")
 struct InAppTagsGatingTests {
 
-    @Test("Returns tags unchanged when feature is enabled and tags are non-empty", .tags(.inAppTags))
-    func returnsTagsWhenEnabled() {
+    @Test("Returns tags unchanged when tags are non-empty", .tags(.inAppTags))
+    func returnsTagsWhenNonEmpty() {
         let tags: [String: String]? = ["templateType": "Popup"]
-        #expect(FeatureToggleManager.gatedTags(tags, isEnabled: true) == tags)
+        #expect(InAppTagsGating.gatedTags(tags) == tags)
     }
 
-    @Test("Returns nil when feature is disabled, even with non-empty tags", .tags(.inAppTags))
-    func returnsNilWhenDisabled() {
-        let tags: [String: String]? = ["templateType": "Popup"]
-        #expect(FeatureToggleManager.gatedTags(tags, isEnabled: false) == nil)
-    }
-
-    @Test("Returns nil when tags are nil, regardless of feature state", .tags(.inAppTags))
+    @Test("Returns nil when tags are nil", .tags(.inAppTags))
     func returnsNilWhenTagsNil() {
         let tags: [String: String]? = nil
-        #expect(FeatureToggleManager.gatedTags(tags, isEnabled: true) == nil)
-        #expect(FeatureToggleManager.gatedTags(tags, isEnabled: false) == nil)
+        #expect(InAppTagsGating.gatedTags(tags) == nil)
     }
 
-    @Test("Returns nil when tags are empty, even when feature is enabled", .tags(.inAppTags))
+    @Test("Returns nil when tags are empty", .tags(.inAppTags))
     func returnsNilWhenTagsEmpty() {
         let tags: [String: String]? = [:]
-        #expect(FeatureToggleManager.gatedTags(tags, isEnabled: true) == nil)
+        #expect(InAppTagsGating.gatedTags(tags) == nil)
     }
 }

@@ -14,7 +14,6 @@ import Foundation
 @MainActor
 struct OperationActionHandlerTests {
 
-    private let featureToggleManager = FeatureToggleManager()
     private let config = ConfigLookupSpy()
 
     init() {
@@ -26,8 +25,7 @@ struct OperationActionHandlerTests {
         events: SyncOperationRepositoryStub = SyncOperationRepositoryStub()
     ) -> (handler: OperationActionHandler, database: DatabaseRepositoryStub, events: SyncOperationRepositoryStub, core: InAppCoreManagerMock, host: HostSpy) {
         let core = InAppCoreManagerMock()
-        let handler = OperationActionHandler(featureToggleManager: featureToggleManager,
-                                            databaseRepository: database,
+        let handler = OperationActionHandler(databaseRepository: database,
                                             eventRepository: events,
                                             inAppEventSender: InappMessageEventSender(inAppMessagesManager: core),
                                             inappInCurrentConfig: config.inappInCurrentConfig(withId:))
@@ -59,12 +57,6 @@ struct OperationActionHandlerTests {
         let event = try #require(event)
         let customEvent = try #require(BodyDecoder<CustomEvent>(decodable: event.body)?.body)
         return try JSONDecoder().decode([String: JSONValue].self, from: Data(customEvent.payload.utf8))
-    }
-
-    private func applyTagsToggle(enabled: Bool) {
-        featureToggleManager.applyFeatureToggles(
-            Settings.FeatureToggles(shouldSendInAppShowError: nil, shouldSendInAppTags: enabled, shouldPrewarmInAppWebView: nil, shouldCacheInAppWebView: nil)
-        )
     }
 
     @Test("Owns both operation actions")
@@ -334,20 +326,6 @@ struct OperationActionHandlerTests {
         let response = try #require(sut.host.sent.first)
         #expect(response.payload == .object(["error": .string("invalid_payload")]))
         #expect(sut.database.created.isEmpty)
-    }
-
-    @Test("With the tags toggle off no tags are added, yet a named in-app is still looked up", .tags(.inAppTags))
-    func toggleOffStillLooksUp() throws {
-        applyTagsToggle(enabled: false)
-        config.inapps = [inapp("story-2", tags: ["templateType": "Story"])]
-        let sut = makeSUT()
-        sut.host.tags = ["templateType": "Window"]
-
-        sut.handler.handle(request(.asyncOperation, inappId: .string("story-2")), host: sut.host)
-
-        let body = try body(of: sut.database.created.first)
-        #expect(body.keys.contains("tags") == false)
-        #expect(config.askedIds == ["story-2"])
     }
 
     @Test("The page's own tag keys win over the named in-app's", .tags(.inAppTags))
