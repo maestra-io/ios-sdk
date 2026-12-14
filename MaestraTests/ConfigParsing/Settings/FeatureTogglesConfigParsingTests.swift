@@ -21,9 +21,6 @@ fileprivate enum FeatureTogglesConfig: String, Configurable {
     case settingsFeatureTogglesShouldSendInAppShowErrorMissing = "SettingsFeatureTogglesShouldSendInAppShowErrorMissing"
     case settingsFeatureTogglesShouldSendInAppShowErrorTypeError = "SettingsFeatureTogglesShouldSendInAppShowErrorTypeError"
     case settingsFeatureTogglesShouldSendInAppShowErrorFalse = "SettingsFeatureTogglesShouldSendInAppShowErrorFalse"
-
-    case settingsFeatureTogglesShouldSendInAppTagsFalse = "SettingsFeatureTogglesShouldSendInAppTagsFalse"
-    case settingsFeatureTogglesShouldSendInAppTagsTypeError = "SettingsFeatureTogglesShouldSendInAppTagsTypeError"
 }
 
 final class FeatureTogglesConfigParsingTests: XCTestCase {
@@ -90,49 +87,5 @@ final class FeatureTogglesConfigParsingTests: XCTestCase {
         let featureToggleManager = FeatureToggleManager()
         featureToggleManager.applyFeatureToggles(config.featureToggles)
         XCTAssertTrue(featureToggleManager.isFeatureEnabled(.shouldSendInAppShowError))
-    }
-
-    // MARK: - FeatureToggles: MobileSdkShouldSendInAppTags
-
-    func test_SettingsConfig_withFeatureTogglesTagsTrue_shouldParseSuccessfully() {
-        let config = try! FeatureTogglesConfig.configWithSettings.getConfig()
-
-        XCTAssertNotNil(config.featureToggles, "FeatureToggles must be successfully parsed")
-        XCTAssertEqual(config.featureToggles?.shouldSendInAppTags, true, "shouldSendInAppTags must be true")
-
-        let featureToggleManager = FeatureToggleManager()
-        featureToggleManager.applyFeatureToggles(config.featureToggles)
-        XCTAssertTrue(featureToggleManager.isFeatureEnabled(.shouldSendInAppTags))
-    }
-
-    func test_SettingsConfig_withFeatureTogglesTagsFalse_shouldParseSuccessfully() {
-        let config = try! FeatureTogglesConfig.settingsFeatureTogglesShouldSendInAppTagsFalse.getConfig()
-
-        XCTAssertNotNil(config.featureToggles, "FeatureToggles must be successfully parsed")
-        XCTAssertEqual(config.featureToggles?.shouldSendInAppTags, false, "shouldSendInAppTags must be false")
-
-        let featureToggleManager = FeatureToggleManager()
-        featureToggleManager.applyFeatureToggles(config.featureToggles)
-        XCTAssertFalse(featureToggleManager.isFeatureEnabled(.shouldSendInAppTags))
-    }
-
-    func test_SettingsConfig_withFeatureTogglesMissingShouldSendInAppTags_shouldDefaultToTrue() {
-        let config = try! FeatureTogglesConfig.settingsFeatureTogglesShouldSendInAppShowErrorMissing.getConfig()
-
-        XCTAssertNotNil(config.featureToggles, "FeatureToggles must be successfully parsed")
-
-        let featureToggleManager = FeatureToggleManager()
-        featureToggleManager.applyFeatureToggles(config.featureToggles)
-        XCTAssertTrue(featureToggleManager.isFeatureEnabled(.shouldSendInAppTags))
-    }
-
-    func test_SettingsConfig_withFeatureTogglesShouldSendInAppTagsTypeError_shouldDefaultToTrue() {
-        let config = try! FeatureTogglesConfig.settingsFeatureTogglesShouldSendInAppTagsTypeError.getConfig()
-
-        XCTAssertNotNil(config.featureToggles, "FeatureToggles must be successfully parsed")
-
-        let featureToggleManager = FeatureToggleManager()
-        featureToggleManager.applyFeatureToggles(config.featureToggles)
-        XCTAssertTrue(featureToggleManager.isFeatureEnabled(.shouldSendInAppTags))
     }
 }

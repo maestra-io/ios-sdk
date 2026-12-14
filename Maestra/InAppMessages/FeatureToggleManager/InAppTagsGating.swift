@@ -8,13 +8,11 @@
 
 import Foundation
 
-extension FeatureToggleManager {
-    static func gatedTags(_ tags: [String: String]?, isEnabled: Bool) -> [String: String]? {
-        guard isEnabled, let tags, !tags.isEmpty else { return nil }
+enum InAppTagsGating {
+    /// Tags to attach to in-app operations: the in-app's tags when non-empty, otherwise `nil`
+    /// (so the encoder omits the `tags` key).
+    static func gatedTags(_ tags: [String: String]?) -> [String: String]? {
+        guard let tags, !tags.isEmpty else { return nil }
         return tags
-    }
-
-    func gatedTags(_ tags: [String: String]?) -> [String: String]? {
-        Self.gatedTags(tags, isEnabled: isFeatureEnabled(.shouldSendInAppTags))
     }
 }

@@ -11,15 +11,12 @@ import MaestraLogger
 
 enum FeatureFlag {
     case shouldSendInAppShowError
-    case shouldSendInAppTags
     case shouldPrewarmInAppWebView
     case shouldCacheInAppWebView
 
     var defaultValue: Bool {
         switch self {
         case .shouldSendInAppShowError, .shouldPrewarmInAppWebView, .shouldCacheInAppWebView:
-            return true
-        case .shouldSendInAppTags:
             return true
         }
     }
@@ -37,7 +34,6 @@ final class FeatureToggleManager {
 
         let flags: [String] = [
             featureToggles?.shouldSendInAppShowError.map { "MobileSdkShouldSendInAppShowError=\($0)" },
-            featureToggles?.shouldSendInAppTags.map { "MobileSdkShouldSendInAppTags=\($0)" },
             featureToggles?.shouldPrewarmInAppWebView.map { "MobileSdkShouldPrewarmInAppWebView=\($0)" },
             featureToggles?.shouldCacheInAppWebView.map { "MobileSdkShouldCacheInAppWebView=\($0)" }
         ].compactMap { $0 }
@@ -56,8 +52,6 @@ final class FeatureToggleManager {
         switch feature {
         case .shouldSendInAppShowError:
             return featureToggles?.shouldSendInAppShowError ?? feature.defaultValue
-        case .shouldSendInAppTags:
-            return featureToggles?.shouldSendInAppTags ?? feature.defaultValue
         case .shouldPrewarmInAppWebView:
             return featureToggles?.shouldPrewarmInAppWebView ?? feature.defaultValue
         case .shouldCacheInAppWebView:

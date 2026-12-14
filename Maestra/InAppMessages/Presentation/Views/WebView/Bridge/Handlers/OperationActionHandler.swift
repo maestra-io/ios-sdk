@@ -13,27 +13,22 @@ final class OperationActionHandler: WebBridgeActionHandler {
 
     let actions: Set<BridgeMessage.Action> = [.asyncOperation, .syncOperation]
 
-    private lazy var featureToggleManager: FeatureToggleManager = makeFeatureToggleManager()
     private lazy var databaseRepository: DatabaseRepositoryProtocol = makeDatabaseRepository()
     private lazy var eventRepository: EventRepository = makeEventRepository()
     private lazy var inAppEventSender: InappMessageEventSender = makeInAppEventSender()
 
-    private let makeFeatureToggleManager: () -> FeatureToggleManager
     private let makeDatabaseRepository: () -> DatabaseRepositoryProtocol
     private let makeEventRepository: () -> EventRepository
     private let makeInAppEventSender: () -> InappMessageEventSender
     private let inappInCurrentConfig: (_ id: String) -> InApp?
 
-    init(featureToggleManager: @escaping @autoclosure () -> FeatureToggleManager
-         = DI.injectOrFail(FeatureToggleManager.self),
-         databaseRepository: @escaping @autoclosure () -> DatabaseRepositoryProtocol
+    init(databaseRepository: @escaping @autoclosure () -> DatabaseRepositoryProtocol
          = DI.injectOrFail(DatabaseRepositoryProtocol.self),
          eventRepository: @escaping @autoclosure () -> EventRepository
          = DI.injectOrFail(EventRepository.self),
          inAppEventSender: @escaping @autoclosure () -> InappMessageEventSender
          = DI.injectOrFail(InappMessageEventSender.self),
          inappInCurrentConfig: ((_ id: String) -> InApp?)? = nil) {
-        self.makeFeatureToggleManager = featureToggleManager
         self.makeDatabaseRepository = databaseRepository
         self.makeEventRepository = eventRepository
         self.makeInAppEventSender = inAppEventSender
@@ -145,7 +140,7 @@ private extension OperationActionHandler {
             return .failure(.invalidInappId)
         }
 
-        let mergedBody = JSONValue.mergingInAppTags(featureToggleManager.gatedTags(tags), into: body)
+        let mergedBody = JSONValue.mergingInAppTags(InAppTagsGating.gatedTags(tags), into: body)
 
         guard let data = try? JSONEncoder().encode(mergedBody),
               let bodyString = String(data: data, encoding: .utf8) else {

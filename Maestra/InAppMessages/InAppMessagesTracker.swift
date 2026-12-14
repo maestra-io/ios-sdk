@@ -31,15 +31,13 @@ class InAppMessagesTracker: InAppMessagesTrackerProtocol, InappTargetingTrackPro
     }
 
     private let databaseRepository: DatabaseRepositoryProtocol
-    private let featureToggleManager: FeatureToggleManager
 
-    init(databaseRepository: DatabaseRepositoryProtocol, featureToggleManager: FeatureToggleManager) {
+    init(databaseRepository: DatabaseRepositoryProtocol) {
         self.databaseRepository = databaseRepository
-        self.featureToggleManager = featureToggleManager
     }
 
     func trackView(id: String, timeToDisplay: String?, tags: [String: String]?) throws {
-        let encodable = InAppShowBody(inappId: id, timeToDisplay: timeToDisplay, tags: featureToggleManager.gatedTags(tags))
+        let encodable = InAppShowBody(inappId: id, timeToDisplay: timeToDisplay, tags: InAppTagsGating.gatedTags(tags))
         let event = Event(type: .inAppViewEvent, body: BodyEncoder(encodable: encodable).body)
         try databaseRepository.create(event: event)
     }
@@ -53,7 +51,7 @@ class InAppMessagesTracker: InAppMessagesTrackerProtocol, InappTargetingTrackPro
     }
 
     private func track(id: String, tags: [String: String]?, type: Event.Operation) throws {
-        let encodable = InAppBody(inappId: id, tags: featureToggleManager.gatedTags(tags))
+        let encodable = InAppBody(inappId: id, tags: InAppTagsGating.gatedTags(tags))
         let event = Event(type: type, body: BodyEncoder(encodable: encodable).body)
         try databaseRepository.create(event: event)
     }

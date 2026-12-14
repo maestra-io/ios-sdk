@@ -46,7 +46,7 @@ final class InappShowFailureManager: InappShowFailureManagerProtocol {
             return
         }
 
-        let gatedTags = featureToggleManager.gatedTags(tags)
+        let gatedTags = InAppTagsGating.gatedTags(tags)
         let truncatedDetails = truncatedDetails(details, inappId: inappId)
 
         queue.async { [self] in
@@ -118,7 +118,7 @@ final class InappShowFailureManager: InappShowFailureManagerProtocol {
         return makeFailure(inappId: inappId,
                            reason: reason,
                            details: truncatedDetails(details, inappId: inappId),
-                           tags: featureToggleManager.gatedTags(tags))
+                           tags: InAppTagsGating.gatedTags(tags))
     }
 
     private func truncatedDetails(_ details: String?, inappId: String) -> String? {
