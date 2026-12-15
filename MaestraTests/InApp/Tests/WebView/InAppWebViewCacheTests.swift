@@ -27,30 +27,12 @@ struct InAppWebViewDataStoreTests {
     }
 
     @Test
-    func cacheToggleResolvesFromCachedConfig() throws {
-        func config(_ json: String) throws -> ConfigResponse {
-            try JSONDecoder().decode(ConfigResponse.self, from: Data(json.utf8))
-        }
-
-        #expect(InAppWebViewDataStore.isCacheEnabled(in: nil))
-        #expect(InAppWebViewDataStore.isCacheEnabled(in: try config(#"{"settings":{}}"#)))
-        #expect(InAppWebViewDataStore.isCacheEnabled(in: try config(#"{"settings":{"featureToggles":{}}}"#)))
-        #expect(InAppWebViewDataStore.isCacheEnabled(
-            in: try config(#"{"settings":{"featureToggles":{"MobileSdkShouldCacheInAppWebView":true}}}"#)
-        ))
-        #expect(!InAppWebViewDataStore.isCacheEnabled(
-            in: try config(#"{"settings":{"featureToggles":{"MobileSdkShouldCacheInAppWebView":false}}}"#)
-        ))
-    }
-
-    @Test
     func webViewTogglesDecodeFromFeatureTogglesSection() throws {
-        let json = #"{"settings":{"featureToggles":{"MobileSdkShouldPrewarmInAppWebView":false,"MobileSdkShouldCacheInAppWebView":true}}}"#
+        let json = #"{"settings":{"featureToggles":{"MobileSdkShouldPrewarmInAppWebView":false}}}"#
         let config = try JSONDecoder().decode(ConfigResponse.self, from: Data(json.utf8))
 
         let toggles = try #require(config.settings?.featureToggles)
         #expect(toggles.shouldPrewarmInAppWebView == false)
-        #expect(toggles.shouldCacheInAppWebView == true)
     }
 }
 

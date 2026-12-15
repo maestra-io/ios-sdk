@@ -39,10 +39,6 @@ struct InAppWebViewPrewarmHealTests {
     private let service: InAppWebViewPrewarmService
 
     init() throws {
-        self = try Self.init(cacheEnabled: true)
-    }
-
-    private init(cacheEnabled: Bool) throws {
         let spy = SpyWebView(frame: .zero, configuration: WKWebViewConfiguration())
         self.spy = spy
         let purgeSpy = PurgeSpy()
@@ -57,7 +53,6 @@ struct InAppWebViewPrewarmHealTests {
             makeWebView: { spy },
             fetchHTML: { _, completion in completion("<html><body>content</body></html>") },
             loadCachedConfig: { nil },
-            isCacheEnabled: { cacheEnabled },
             purgeCache: { url, completion in purgeSpy.purge(url, completion: completion) }
         )
     }
@@ -159,20 +154,6 @@ struct InAppWebViewPrewarmHealTests {
 
         #expect(purgeSpy.purgedURLs.isEmpty)
         #expect(spy.loadedHTMLCount == 2)
-    }
-
-    @Test("Cache feature off: the page is not retained and the heal is disarmed")
-    func cacheOffDisarmsTheHeal() async throws {
-        let suite = try Self.init(cacheEnabled: false)
-        suite.service.prewarmResources(for: try loadPrewarmTestConfig("InAppWebviewValid"))
-        await suite.drainMainQueue()
-        await suite.drainMainQueue()
-        #expect(suite.spy.loadedHTMLCount == 2)
-
-        suite.service.healPrewarmContentPage(failedURL: poisonedScript)
-
-        #expect(suite.purgeSpy.purgedURLs.isEmpty)
-        #expect(suite.spy.loadedHTMLCount == 2)
     }
 
     @Test("After a borrow the prewarm never heals — the show runs its own retry policy")

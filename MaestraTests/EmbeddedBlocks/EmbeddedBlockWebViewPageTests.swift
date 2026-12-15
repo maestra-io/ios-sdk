@@ -339,15 +339,6 @@ struct EmbeddedBlockWebViewPageTests {
 
         #expect(bed.facade.cacheBypassingRetries.isEmpty)
     }
-
-    @Test("The heal respects the cache kill switch")
-    func healRespectsTheKillSwitch() {
-        let bed = PageBed(isCacheFeatureEnabled: false)
-
-        bed.reportSubresourceError(url: "https://cdn.example/feed.js")
-
-        #expect(bed.facade.cacheBypassingRetries.isEmpty)
-    }
 }
 
 @MainActor
@@ -371,15 +362,14 @@ private final class PageBed {
 
     init(registry: MaestraWebPageRegistry = MaestraWebPageRegistry(),
          actionRegistry: WebBridgeActionRegistry
-         = WebBridgeActionRegistry(handlers: WebBridgeActionHandlerFactory.makeHandlers()),
-         isCacheFeatureEnabled: Bool = true) {
+         = WebBridgeActionRegistry(handlers: WebBridgeActionHandlerFactory.makeHandlers())) {
         TestConfiguration.configure()
 
         page = EmbeddedBlockWebViewPage(content: .stub,
                                         facade: facade,
                                         registry: registry,
                                         actionRegistry: actionRegistry,
-                                        noCacheRetryPolicy: WebViewNoCacheRetryPolicy { isCacheFeatureEnabled })
+                                        noCacheRetryPolicy: WebViewNoCacheRetryPolicy())
         page.onLoadFailure = { [weak self] _ in
             self?.failures += 1
         }

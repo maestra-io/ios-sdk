@@ -447,8 +447,7 @@ struct InAppWebViewPrewarmServiceTests {
         let base = try loadPrewarmTestConfig("InAppWebviewValid")
         let toggles = Settings.FeatureToggles(
             shouldSendInAppShowError: nil,
-            shouldPrewarmInAppWebView: prewarmToggle,
-            shouldCacheInAppWebView: nil
+            shouldPrewarmInAppWebView: prewarmToggle
         )
         let settings = Settings(
             operations: nil, ttl: nil, slidingExpiration: nil,

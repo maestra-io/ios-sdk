@@ -456,7 +456,7 @@ final class TransparentViewJSBridgeTests {
             inAppId: "inapp-1",
             tags: tags,
             actionRegistry: WebBridgeActionRegistry(handlers: handlers ?? [handler]),
-            noCacheRetryPolicy: WebViewNoCacheRetryPolicy { true }
+            noCacheRetryPolicy: WebViewNoCacheRetryPolicy()
         )
         view.facade = facade
         view.webPageRegistry = webPageRegistry
