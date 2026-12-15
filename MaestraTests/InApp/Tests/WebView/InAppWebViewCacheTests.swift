@@ -44,12 +44,11 @@ struct InAppWebViewDataStoreTests {
     }
 
     @Test
-    func webViewTogglesDecodeFromFeatureTogglesSection() throws {
-        let json = #"{"settings":{"featureToggles":{"MobileSdkShouldPrewarmInAppWebView":false,"MobileSdkShouldCacheInAppWebView":true}}}"#
+    func webViewCacheToggleDecodesFromFeatureTogglesSection() throws {
+        let json = #"{"settings":{"featureToggles":{"MobileSdkShouldCacheInAppWebView":true}}}"#
         let config = try JSONDecoder().decode(ConfigResponse.self, from: Data(json.utf8))
 
         let toggles = try #require(config.settings?.featureToggles)
-        #expect(toggles.shouldPrewarmInAppWebView == false)
         #expect(toggles.shouldCacheInAppWebView == true)
     }
 }

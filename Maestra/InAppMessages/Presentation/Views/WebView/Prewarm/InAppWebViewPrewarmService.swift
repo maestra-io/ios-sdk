@@ -97,7 +97,6 @@ final class InAppWebViewPrewarmService: InAppWebViewPrewarmServiceProtocol {
             // Pays the latch's cached-config decode here, off the main thread.
             _ = InAppWebViewDataStore.isCacheFeatureEnabled
             guard let self, let config = self.loadCachedConfig() else { return }
-            guard Self.isPrewarmEnabled(in: config) else { return }
             let layers = InAppWebViewPrewarmPlanner.webviewLayers(in: config)
             guard !layers.isEmpty else { return }
             self.startResourcePrewarm(layers: layers)
@@ -105,21 +104,12 @@ final class InAppWebViewPrewarmService: InAppWebViewPrewarmServiceProtocol {
     }
 
     func prewarmResources(for config: ConfigResponse) {
-        guard Self.isPrewarmEnabled(in: config) else {
-            releaseUnusedWarmWebView(reason: .featureToggleOff)
-            return
-        }
         let layers = InAppWebViewPrewarmPlanner.webviewLayers(in: config)
         guard !layers.isEmpty else {
             releaseUnusedWarmWebView(reason: .noWebviewInApps)
             return
         }
         startResourcePrewarm(layers: layers)
-    }
-
-    private static func isPrewarmEnabled(in config: ConfigResponse) -> Bool {
-        config.settings?.featureToggles?.shouldPrewarmInAppWebView
-            ?? FeatureFlag.shouldPrewarmInAppWebView.defaultValue
     }
 
     func borrowWarmWebView() -> WKWebView? {
@@ -296,7 +286,6 @@ final class InAppWebViewPrewarmService: InAppWebViewPrewarmServiceProtocol {
     }
 
     private enum ReleaseReason: String {
-        case featureToggleOff = "the prewarm feature toggle is off"
         case noWebviewInApps = "no webview in-apps in config"
     }
 
