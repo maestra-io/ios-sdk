@@ -14,8 +14,8 @@ struct WebViewNoCacheRetryPolicyTests {
 
     private let trackerURL = "https://api.example.com/scripts/v1/tracker.js?v=1.0.31"
 
-    private func policy(cacheEnabled: Bool = true) -> WebViewNoCacheRetryPolicy {
-        WebViewNoCacheRetryPolicy { cacheEnabled }
+    private func policy() -> WebViewNoCacheRetryPolicy {
+        WebViewNoCacheRetryPolicy()
     }
 
     @Test
@@ -79,32 +79,5 @@ struct WebViewNoCacheRetryPolicyTests {
             hasReceivedInit: false
         ))
         #expect(policy.lastHTTPErrorDetail == nil)
-    }
-
-    @Test
-    func cacheFeatureOffBlocksTheRetryButKeepsTheTelemetryDetail() {
-        let policy = policy(cacheEnabled: false)
-
-        #expect(!policy.onHTTPError(url: trackerURL, hasReceivedInit: false))
-        #expect(!policy.hasRetried)
-        #expect(policy.lastHTTPErrorDetail == "load failure (no HTTP status on WebKit) for \(trackerURL)")
-    }
-
-    @Test
-    func cacheGateIsConsultedOnlyWhenARetryWouldActuallyFire() {
-        var consulted = 0
-        let policy = WebViewNoCacheRetryPolicy {
-            consulted += 1
-            return true
-        }
-
-        _ = policy.onHTTPError(url: "https://cdn.test/banner.png", hasReceivedInit: false)
-        #expect(consulted == 0)
-
-        _ = policy.onHTTPError(url: trackerURL, hasReceivedInit: true)
-        #expect(consulted == 0)
-
-        _ = policy.onHTTPError(url: trackerURL, hasReceivedInit: false)
-        #expect(consulted == 1)
     }
 }

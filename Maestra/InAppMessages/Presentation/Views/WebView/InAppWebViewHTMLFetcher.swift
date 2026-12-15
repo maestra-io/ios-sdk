@@ -35,7 +35,7 @@ enum InAppWebViewHTMLFetcher {
 
     static func sessionAndRequest(for url: URL) -> (session: URLSession, request: URLRequest) {
         // Before iOS 13 Foundation ignores .reloadRevalidatingCacheData and may serve a stale index.
-        guard #available(iOS 13.0, *), InAppWebViewDataStore.isCacheFeatureEnabled else {
+        guard #available(iOS 13.0, *) else {
             return (ephemeralSession, URLRequest(url: url))
         }
         return (cachingSession, URLRequest(url: url, cachePolicy: .reloadRevalidatingCacheData))

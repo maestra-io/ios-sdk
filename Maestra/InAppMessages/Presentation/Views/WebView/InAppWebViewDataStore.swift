@@ -14,14 +14,6 @@ enum InAppWebViewDataStore {
     // swiftlint:disable:next force_unwrapping
     private static let identifier = UUID(uuidString: "9E350642-BB9F-5D4C-9981-94FFD93C2B57")!
 
-    static let isCacheFeatureEnabled: Bool =
-        isCacheEnabled(in: InAppConfigurationRepository().fetchDecodedConfigFromCache())
-
-    static func isCacheEnabled(in config: ConfigResponse?) -> Bool {
-        config?.settings?.featureToggles?.shouldCacheInAppWebView
-            ?? FeatureFlag.shouldCacheInAppWebView.defaultValue
-    }
-
     private static let instance: WKWebsiteDataStore = {
         if #available(iOS 17.0, *) {
             return WKWebsiteDataStore(forIdentifier: identifier)
@@ -31,8 +23,7 @@ enum InAppWebViewDataStore {
     }()
 
     static func shared() -> WKWebsiteDataStore {
-        guard isCacheFeatureEnabled else { return WKWebsiteDataStore.nonPersistent() }
-        return instance
+        instance
     }
 
     static func purgeCache(forHostOf urlString: String?, completion: @escaping (_ didRemoveAnything: Bool) -> Void) {
@@ -41,7 +32,7 @@ enum InAppWebViewDataStore {
         let trimmedURLString = urlString?.trimmingCharacters(in: .whitespacesAndNewlines)
         let host = trimmedURLString.flatMap(URL.init(string:))?.host?.lowercased()
         let isIsolatedStore: Bool = {
-            if #available(iOS 17.0, *) { return isCacheFeatureEnabled }
+            if #available(iOS 17.0, *) { return true }
             return false
         }()
         let finish: (Bool) -> Void = { didRemoveAnything in

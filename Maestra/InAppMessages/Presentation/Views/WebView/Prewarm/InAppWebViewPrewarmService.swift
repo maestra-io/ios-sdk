@@ -47,7 +47,6 @@ final class InAppWebViewPrewarmService: InAppWebViewPrewarmServiceProtocol {
     private var healPurgeRemovedEntry = false
     private var isHealPurgeInFlight = false
     private static let maxHealAttempts = WebViewNoCacheRetryPolicy.maxAttempts
-    private let isCacheEnabled: () -> Bool
     // Must call completion on main: the reload it sequences navigates the web view.
     private let purgeCache: (_ failedURL: String?, _ completion: @escaping (_ didRemoveAnything: Bool) -> Void) -> Void
     private let httpErrorMonitor = PrewarmHTTPErrorMonitor()
@@ -56,14 +55,12 @@ final class InAppWebViewPrewarmService: InAppWebViewPrewarmServiceProtocol {
          makeWebView: @escaping () -> WKWebView = { InAppWebViewFactory.make() },
          fetchHTML: @escaping (URL, @escaping (String?) -> Void) -> Void = InAppWebViewPrewarmService.defaultFetchHTML,
          loadCachedConfig: @escaping () -> ConfigResponse? = InAppWebViewPrewarmService.defaultLoadCachedConfig,
-         isCacheEnabled: @escaping () -> Bool = { InAppWebViewDataStore.isCacheFeatureEnabled },
          purgeCache: @escaping (_ failedURL: String?, _ completion: @escaping (_ didRemoveAnything: Bool) -> Void) -> Void = InAppWebViewDataStore.purgeCache) {
         self.persistenceStorage = persistenceStorage
         self.learnedHostsStore = InAppWebViewLearnedHostsStore(persistenceStorage: persistenceStorage)
         self.makeWebView = makeWebView
         self.fetchHTML = fetchHTML
         self.loadCachedConfig = loadCachedConfig
-        self.isCacheEnabled = isCacheEnabled
         self.purgeCache = purgeCache
         startMemoryWarningObserver()
         httpErrorMonitor.onHTTPError = { [weak self] url in
@@ -94,8 +91,6 @@ final class InAppWebViewPrewarmService: InAppWebViewPrewarmServiceProtocol {
 
     func prewarmProcess() {
         DispatchQueue.global(qos: .utility).async { [weak self] in
-            // Pays the latch's cached-config decode here, off the main thread.
-            _ = InAppWebViewDataStore.isCacheFeatureEnabled
             guard let self, let config = self.loadCachedConfig() else { return }
             guard Self.isPrewarmEnabled(in: config) else { return }
             let layers = InAppWebViewPrewarmPlanner.webviewLayers(in: config)
@@ -234,7 +229,7 @@ final class InAppWebViewPrewarmService: InAppWebViewPrewarmServiceProtocol {
             from: baseURL, endpoint: endpoint, deviceUUID: deviceUUID
         )
         prewarmNavigationPolicy.allow(prewarmBaseURL)
-        lastPrewarmContentPage = isCacheEnabled() ? (html, prewarmBaseURL) : nil
+        lastPrewarmContentPage = (html, prewarmBaseURL)
         healAttemptsUsed = 0
         healPurgeRemovedEntry = false
         isHealPurgeInFlight = false
